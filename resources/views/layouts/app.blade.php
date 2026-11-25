@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="@yield('meta_description', 'Informasi produk aki mobil, motor, dan industri INDOBATTERY di Banjarmasin.')">
+        <title>@yield('title', 'INDOBATTERY | Toko aki di Banjarmasin')</title>
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="min-h-screen bg-surface-alt font-sans text-base leading-relaxed text-ink antialiased">
+        <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-surface focus:px-4 focus:py-3 focus:text-brand" href="#konten">
+            Lewati ke konten
+        </a>
+
+        @include('components.site-header')
+
+        <main id="konten">
+            @yield('content')
+        </main>
+
+        @include('components.site-footer')
+        @include('components.floating-whatsapp')
+    </body>
+</html>

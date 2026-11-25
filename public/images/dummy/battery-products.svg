@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" fill="none">
+  <rect width="1000" height="800" fill="#F8FAFC"/>
+  <path d="M0 638h1000v162H0z" fill="#0F172A"/>
+  <path d="M126 227h327v380H126z" fill="#1D4ED8"/>
+  <path d="M163 187h72v44h-72zM342 187h72v44h-72z" fill="#0F172A"/>
+  <path d="M164 281h251v27H164zM164 542h251v27H164z" fill="#FACC15"/>
+  <path d="M193 353h73v111h-73zM313 353h73v111h-73z" fill="#F8FAFC"/>
+  <path d="M215 378h29v61h-29zM335 378h29v61h-29z" fill="#1E40AF"/>
+  <path d="M251 214h36v48h-36zM370 214h36v48h-36z" fill="#FACC15"/>
+  <path d="M535 333h316v274H535z" fill="#0F172A"/>
+  <path d="M581 296h68v39h-68zM736 296h68v39h-68z" fill="#1D4ED8"/>
+  <path d="M579 385h226v24H579zM579 542h226v24H579z" fill="#FACC15"/>
+  <path d="M612 438h68v72h-68zM704 438h68v72h-68z" fill="#F8FAFC"/>
+  <path d="M634 455h24v38h-24zM726 455h24v38h-24z" fill="#1D4ED8"/>
+  <circle cx="512" cy="145" r="61" fill="#FACC15"/>
+  <path d="M500 105h24v28h25l-49 77v-51h-25l25-54Z" fill="#0F172A"/>
+  <path d="M126 658h725v23H126zM126 707h725v16H126z" fill="#475569"/>
+  <path d="M0 730h1000v70H0z" fill="#0F172A"/>
+  <text x="500" y="776" fill="#FACC15" font-family="sans-serif" font-size="24" font-weight="800" text-anchor="middle">FOTO DUMMY</text>
+</svg>

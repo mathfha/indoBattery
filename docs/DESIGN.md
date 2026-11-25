@@ -1,0 +1,244 @@
+# DESIGN.md - INDOBATTERY
+
+Panduan visual website toko aki INDOBATTERY (Banjarmasin). Baca file ini sebelum bikin atau mengubah tampilan apa pun. Kalau ada hal yang belum diatur di sini, tanya dulu. Jangan menambah warna, font, efek, atau package baru atas inisiatif sendiri.
+
+## Arah beranda terbaru
+
+Brief pemilik pada 25 November 2026 menjadi acuan khusus untuk route `/` dan menggantikan komposisi beranda di bagian 5 sampai 7. Beranda dibuat mobile-first sebagai pita panel selebar kontainer dengan jarak tipis, radius 24px, warna latar dan tata letak yang bervariasi. Urutan panel: hero foto dummy, pengantar, Produk, Cek Garansi, Tentang toko, Kata pelanggan, ajakan WhatsApp, lalu footer gelap. Beranda hanya memberi pengantar dan tautan ke halaman lain, tanpa katalog, form garansi, peta, testimoni, atau daftar layanan.
+
+Gunakan copy, warna panel, tombol, dan placeholder kontak sesuai brief pemilik. Jangan mengarang nomor WhatsApp, alamat, jam buka, cerita toko, foto, atau ulasan. Sampai nomor resmi tersedia, tautan WhatsApp menuju informasi kontak di footer. Route halaman tujuan yang belum memiliki materi memakai halaman penanda, bukan konten rekaan. Panduan token, tipografi, aksesibilitas, dan performa di dokumen ini tetap berlaku jika tidak diganti oleh brief terbaru.
+
+Dial beranda: ENERGY 3 / RHYTHM 3 / MOTION 1. Biru dan kuning mengikuti palet pemilik, judul besar memberi energi, komposisi pita yang berganti menjaga ritme, dan gerak dibatasi pada umpan balik kontrol.
+
+Asset sementara di hero, produk, dan profil menggunakan ilustrasi SVG lokal bertanda "FOTO DUMMY". Ganti dengan foto asli dari pemilik sebelum rilis.
+
+## 1. Arah desain
+
+**Siapa yang pakai:** orang Banjarmasin yang lagi butuh aki, hampir pasti lewat HP, sering buru-buru (aki soak, mobil nggak mau hidup).
+
+**Tugas utamanya:** (1) tahu toko ini jual apa dan ada di mana, (2) chat WhatsApp, (3) cek garansi.
+
+**Kesan yang dikejar:** tegas, jelas, dan bisa dipercaya, seperti toko otomotif yang rapi. Bukan mewah, bukan "startup".
+
+**Satu ide visual:** biru tua yang kuat sebagai warna toko, kuning hanya untuk menyorot hal yang harus dilihat, foto asli toko dan produk sebagai bukti. Hierarki dibuat dari ukuran, berat font, dan jarak, bukan dari hiasan.
+
+Referensi Battery Shop Indonesia hanya dipakai untuk memahami kebutuhan (hero, cek garansi, testimoni). Jangan salin layout, teks, aset, atau identitasnya.
+
+## 2. Token
+
+Tulis ulang ke konfigurasi Tailwind sesuai versi yang terpasang (v4: blok `@theme` di CSS, v3: `tailwind.config.js`). Jangan hardcode hex di komponen.
+
+```css
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #1D4ED8;        /* utama */
+  --color-brand-dark: #1E40AF;   /* hover, area gelap */
+  --color-brand-tint: #EFF6FF;   /* latar tipis */
+  --color-accent: #FACC15;       /* kuning, penekanan */
+  --color-accent-tint: #FEF9C3;
+  --color-alert: #DC2626;        /* merah, aksen kecil dan error */
+  --color-ink: #0F172A;          /* teks utama */
+  --color-ink-muted: #475569;    /* teks pendukung */
+  --color-line: #E2E8F0;         /* border */
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8FAFC;
+  --color-ok: #15803D;           /* status Aktif */
+  --color-ok-tint: #DCFCE7;
+  --color-alert-tint: #FEE2E2;
+  --color-whatsapp: #25D366;     /* hanya tombol WhatsApp */
+}
+```
+
+### Aturan pemakaian warna
+
+| Warna | Dipakai untuk | Tidak boleh |
+|---|---|---|
+| Biru `brand` | Tombol utama, judul penting, navbar aktif, band Cek Garansi | Latar semua section |
+| Kuning `accent` | Satu sorotan per layar: kata kunci di hero, band ajakan WhatsApp, fokus di atas latar biru | Teks di atas latar putih (kontras rendah), banyak titik kecil |
+| Merah `alert` | Status Habis, pesan error, satu aksen kecil | Latar besar, tombol utama |
+| Hijau `ok` | Status Aktif saja | Dekorasi |
+| Hijau WhatsApp | Tombol WhatsApp saja | Elemen lain |
+
+Kontras yang harus terjaga: teks `ink` di atas putih dan kuning, teks putih di atas `brand`, teks kuning hanya di atas `brand` atau `brand-dark` dan hanya untuk ukuran besar atau tebal.
+
+Tidak ada gradasi sebagai hiasan. Satu-satunya gradasi yang boleh: lapisan gelap di atas foto hero supaya teks terbaca (lihat bagian 6).
+
+## 3. Tipografi
+
+Satu keluarga font: **Plus Jakarta Sans**, bobot 400, 500, 700, 800. Pasang lewat self-host atau preload supaya cepat, dan beri fallback system font.
+
+| Peran | Ukuran | Bobot | Line height |
+|---|---|---|---|
+| H1 (satu per halaman) | `clamp(2.25rem, 5vw, 3.75rem)` | 800 | 1.05 |
+| H2 | `clamp(1.75rem, 3.5vw, 2.5rem)` | 800 | 1.15 |
+| H3 | 1.25rem | 700 | 1.3 |
+| Isi | 1rem (di HP jangan di bawah 16px) | 400 | 1.6 |
+| Teks kecil | 0.875rem | 500 | 1.5 |
+| Tombol | 1rem | 700 | 1 |
+
+- Perataan teks: kiri. Rata tengah hanya untuk hero dan satu band ajakan.
+- Letter-spacing normal. Boleh `-0.02em` di H1 saja. Jangan tracking lebar dan jangan huruf kapital semua untuk label.
+- Lebar baris artikel dan paragraf maksimal sekitar 65 karakter.
+- Judul dan nama produk pakai kalimat biasa, jangan Title Case Semua.
+
+## 4. Layout dan spasi
+
+- Basis spasi 4px. Pakai kelipatan: 8, 12, 16, 24, 32, 48, 64, 80.
+- Container maksimal 1200px, padding samping 20px di HP, 24px di desktop.
+- Jarak antar section: 48px di HP, 80px di desktop.
+- Breakpoint: 640px dan 1024px. **Rancang HP dulu**, desktop menyusul.
+- Dekat berarti berhubungan: jarak dalam satu kelompok lebih kecil daripada jarak antar kelompok. Pakai jarak sebelum pakai kotak.
+
+### Bentuk
+
+- Radius: 8px (tombol, input), 12px (kartu, foto). Lingkaran hanya untuk tombol WhatsApp.
+- Border: 1px `line`.
+- Bayangan: satu tingkat saja. Kartu diam `0 1px 2px rgba(15,23,42,.06)`. Kartu yang bisa diklik saat hover `0 6px 20px rgba(15,23,42,.10)`.
+- Tidak ada efek kaca (glassmorphism), neon, glow, atau blob dekoratif.
+
+## 5. Struktur Beranda (urutan dan bentuk tiap section)
+
+Tiap section sengaja dibuat berbeda bentuknya. **Maksimal dua section memakai grid kartu.** Kalau semuanya kartu, halaman terasa dicetak dari satu template.
+
+| # | Section | Bentuk |
+|---|---|---|
+| 1 | Hero | Foto penuh lebar dengan lapisan gelap, teks rata tengah |
+| 2 | Kategori produk | Tiga blok besar berbasis foto, judul di atas foto, seluruh blok bisa diklik |
+| 3 | Layanan | Daftar dua kolom: judul dan satu kalimat, tanpa kotak, tanpa ikon berlatar warna |
+| 4 | Cek Garansi | Band biru penuh lebar: judul, kolom input besar, tombol |
+| 5 | Lokasi | Dua kolom: peta di kiri, alamat, jam buka, telepon, tombol "Buka Maps" di kanan |
+| 6 | Ulasan | Satu ulasan besar di atas, dua ulasan kecil di bawah |
+| 7 | Ajakan WhatsApp | Band kuning penuh lebar, teks `ink`, tombol hijau WhatsApp |
+| 8 | Footer | Biru gelap, logo, alamat, kontak, tautan menu |
+
+Halaman lain mengikuti prinsip yang sama: satu fokus per layar, satu aksi utama per alur.
+
+## 6. Hero
+
+- Foto toko atau teknisi asli (selama dev pakai foto dummy).
+- Lapisan gelap: `rgba(15, 23, 42, 0.55)` rata, atau gradasi tipis dari bawah ke atas. Tujuannya supaya teks putih terbaca, bukan hiasan.
+- Isi: H1 (nama toko atau kalimat yang memuat kata kunci seperti "Jual aki mobil dan motor di Banjarmasin"), satu kalimat penjelas, dua tombol (Cek Garansi dan Lihat Produk).
+- Nama kota tampil sebagai teks biasa di dalam kalimat atau alamat, bukan label pil di atas judul.
+- Satu kata atau frasa boleh disorot kuning, hanya satu.
+- Tinggi sekitar 80% layar di desktop. Di HP, jangan penuh satu layar kalau isi pentingnya jadi terdorong ke bawah.
+- Foto: 16:9 untuk desktop, 4:5 untuk HP (dipotong terpisah). Format WebP, maksimal sekitar 300 KB.
+
+## 7. Komponen
+
+### Tombol
+- **Utama:** latar `brand`, teks putih, tinggi 48px, radius 8px, bobot 700. Hover `brand-dark`.
+- **Sekunder:** garis `brand` 2px, teks `brand`, latar transparan.
+- **Di atas latar biru atau foto gelap:** utama berlatar `accent` dengan teks `ink`, sekunder berlatar transparan dengan garis putih.
+- **WhatsApp:** latar `whatsapp`, teks `ink` atau putih sesuai kontras, ikon WhatsApp di kiri.
+- Area sentuh minimal 44x44px. Tombol utama di HP selebar kontainer.
+- Fokus keyboard: outline 2px `brand` dengan jarak 2px (di atas latar biru, pakai `accent`). Fokus harus selalu kelihatan.
+
+### Navbar
+- Putih, menempel di atas (sticky), tinggi 72px, border bawah 1px `line`.
+- Logo kiri, enam menu (Beranda, Profile, Layanan/Produk, Cek Garansi, Blog, Ulasan), tombol "Chat WhatsApp" kanan.
+- Menu aktif: teks `brand` dengan garis bawah 2px `accent`.
+- HP: ikon hamburger membuka panel dari samping, bisa dipakai dengan keyboard, tombol tutup jelas.
+
+### Kartu produk
+- Foto 1:1 dengan `object-contain` di atas latar `surface-alt` (supaya aki dengan bentuk berbeda tetap utuh), nama, merek, tombol "Tanya via WhatsApp".
+- Tanpa harga, tanpa label diskon.
+- Pesan WhatsApp terisi otomatis memuat nama aki.
+
+### Ulasan
+- Nama, komentar, jenis layanan, foto bukti pemasangan (kalau ada).
+- Tanpa bintang rating, tanpa angka total ulasan, kecuali klien menyediakan data asli.
+
+### Input dan form Cek Garansi
+- Tinggi 48px, border 1px `line`, radius 8px, label selalu kelihatan (bukan hanya placeholder).
+- Fokus: border `brand` dan ring tipis `brand-tint`.
+- Format kode contoh di bawah kolom: `IB-7K4M-X9PQ`.
+
+### Status garansi
+- **Aktif:** teks `ok` di atas `ok-tint`, ditambah kata "Aktif".
+- **Habis:** teks `alert` di atas `alert-tint`, ditambah kata "Habis".
+- Jangan mengandalkan warna saja: selalu ada teks status.
+- Hanya status ini yang boleh berbentuk lencana (badge).
+
+## 8. Status yang harus ada
+
+| Kondisi | Tampilan |
+|---|---|
+| Memuat (cek garansi) | Tombol nonaktif dan teks "Mencari..." |
+| Hasil ditemukan | Kartu hasil: nama disamarkan, merek aki, tanggal beli, tanggal berakhir, status |
+| Tidak ditemukan | Pesan netral "Kode tidak ditemukan" dan tombol "Tanya via WhatsApp" |
+| Input salah format | Pesan di bawah kolom, teks `alert` dan ikon, bukan warna saja |
+| Terlalu banyak percobaan | "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." |
+| Kategori kosong | "Belum ada produk di kategori ini. Tanya langsung lewat WhatsApp." |
+| Halaman 404 | Pesan singkat, tautan ke Beranda dan Produk |
+
+## 9. Gambar dan ikon
+
+**Gambar**
+- Foto asli toko, produk, dan teknisi dari klien. Selama dev, pakai kotak placeholder bertuliskan jelas **"FOTO DUMMY"**, bukan stok orang tersenyum atau gambar AI yang meniru foto asli.
+- Rasio konsisten: produk 1:1, hero 16:9 (HP 4:5), bukti ulasan 4:3.
+- WebP kualitas sekitar 80. Produk di bawah 80 KB, hero di bawah 300 KB. Lazy load kecuali gambar paling atas.
+- Semua gambar punya teks alt yang menjelaskan isinya (contoh: "Aki mobil Yuasa NS60", "Teknisi memasang aki di Banjarmasin").
+
+**Ikon**
+- Satu set: Heroicons outline 24px (sudah dipakai Filament). Ketebalan garis seragam.
+- Ikon hanya dipakai kalau membawa arti (telepon, lokasi, centang, WhatsApp).
+- Tidak ada emoji sebagai ikon. Tidak ada ikon di dalam kotak atau lingkaran berwarna sebagai hiasan.
+
+## 10. Gerak
+
+- Transisi hover, fokus, dan buka-tutup menu: 150-200ms, hanya warna dan bayangan.
+- Tidak ada animasi saat halaman dimuat, tidak ada marquee logo, tidak ada parallax.
+- Hormati `prefers-reduced-motion`: matikan semua transisi non-esensial.
+- Gerak hanya boleh menjelaskan perubahan keadaan (menu terbuka, tombol ditekan, hasil muncul).
+
+## 11. Nada tulisan
+
+- Bahasa Indonesia yang santai tapi jelas. Kalimat pendek. Bicara ke pembeli langsung.
+- Hindari kata klise: terdepan, inovatif, solusi terbaik, revolusioner, terpercaya se-Indonesia, nomor 1.
+- **Jangan menulis klaim yang tidak dikonfirmasi klien.** Contoh: "100% original", lama garansi, tahun berdiri, jumlah pelanggan, merek yang dijual. Kalau belum ada datanya, pakai penanda `[ISI DARI KLIEN]`.
+- Tidak ada angka statistik, logo klien, rating, atau testimoni buatan.
+- Tombol memakai kata kerja: "Tanya via WhatsApp", "Cek Garansi", "Lihat Produk", "Buka Maps".
+
+## 12. Aksesibilitas dan performa
+
+- Kontras teks minimal 4,5:1 (3:1 untuk teks besar).
+- Semua kontrol bisa dipakai dengan keyboard dan punya label.
+- Satu H1 per halaman, urutan heading tidak loncat.
+- Jangan sampai ada teks yang terpotong atau menumpuk di lebar 360px.
+- Target: Lighthouse mobile untuk performa dan SEO di atas 90.
+- Tombol WhatsApp melayang: lingkaran 56px di pojok kanan bawah, jarak 16px dari tepi. Beri ruang di bawah konten supaya tidak menutupi footer dan tombol lain.
+
+## 13. Halaman admin (Filament)
+
+Pakai tampilan bawaan Filament, jangan didesain ulang. Cukup:
+- Warna utama panel diatur ke `brand` (#1D4ED8).
+- Logo dan favicon toko dipasang.
+- Label menu dan kolom memakai bahasa Indonesia.
+
+## 14. Daftar larangan
+
+Dilarang kecuali klien atau desain yang disetujui meminta:
+
+- Gradasi ungu atau biru-ungu, efek kaca, neon, glow, blob dekoratif
+- Label pil kecil di atas judul (eyebrow), nomor atau garis hias tanpa arti
+- Ikon di kotak berwarna, emoji sebagai ikon
+- Banyak kartu bentuk sama berulang di setiap section
+- Foto orang tersenyum generik, ilustrasi 3D, gambar stok yang terasa palsu
+- Angka statistik, bintang rating, logo mitra, atau testimoni yang tidak asli
+- Semua teks rata tengah
+- Marquee, parallax, animasi muncul-saat-scroll di semua elemen
+
+## 15. Uji sebelum commit tiap halaman
+
+Cek di lebar 360px, 768px, dan 1280px:
+
+1. Apa hal terpenting di layar ini? Apakah langsung kelihatan tanpa hiasan?
+2. Apakah hanya memakai token di bagian 2 dan 3?
+3. Setiap elemen dekoratif: apa tugasnya? Kalau dihapus dan halamannya tetap jelas atau malah lebih jelas, hapus.
+4. Apakah bentuk section berbeda-beda, atau semuanya kartu yang sama?
+5. Apakah semua teks dan klaim berasal dari klien atau jelas berlabel dummy?
+6. Apakah status kosong, memuat, dan error sudah ada?
+7. Apakah fokus keyboard kelihatan dan gambar punya alt?
+
+Kalau satu pun gagal, perbaiki hal yang paling berdampak dulu, lalu ulangi.
