@@ -14,6 +14,10 @@
 
         @include('components.site-header')
 
+        @if ($site['demo_mode'])
+            <p class="demo-notice" role="note">{{ $site['notice'] }}</p>
+        @endif
+
         <main id="konten">
             @yield('content')
         </main>

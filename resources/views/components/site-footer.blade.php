@@ -2,13 +2,17 @@
     <div class="site-footer__main">
         <div>
             <a class="site-footer__logo" href="{{ route('home') }}">INDOBATTERY</a>
-            <p class="site-footer__city">Banjarmasin</p>
+            <p class="site-footer__city">{{ $site['store']['city'] }}</p>
         </div>
 
         <address class="site-footer__details">
-            <p><strong>Alamat</strong><span>[ISI DARI KLIEN]</span></p>
-            <p><strong>Jam buka</strong><span>[ISI DARI KLIEN]</span></p>
-            <p><strong>Telepon dan WhatsApp</strong><span>[ISI DARI KLIEN]</span></p>
+            <p><strong>Alamat</strong><span>{{ $site['store']['address'] }}</span></p>
+            <p><strong>Jam buka</strong><span>{{ $site['store']['hours'] }}</span></p>
+            <p>
+                <strong>Telepon dan WhatsApp</strong>
+                <span>{{ $site['store']['phone'] }}</span>
+                <span>{{ $site['store']['contact_note'] }}</span>
+            </p>
         </address>
 
         <nav class="site-footer__nav" aria-label="Navigasi footer">

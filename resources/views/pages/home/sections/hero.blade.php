@@ -13,14 +13,14 @@
         <h1 id="hero-heading">
             Jual aki mobil dan motor di <span>Banjarmasin</span>
         </h1>
-        <p>Aki mobil, aki motor, dan aki industri.</p>
+        <p>{{ $site['home']['hero_description'] }}</p>
         <div class="hero-actions">
             <a class="action-button action-button--yellow" href="#kontak">Chat WhatsApp</a>
             <a class="action-button action-button--outline-light" href="#produk">Lihat Produk</a>
         </div>
         <p class="hero-details">
-            <span>Alamat: [ISI DARI KLIEN]</span>
-            <span>Jam buka: [ISI DARI KLIEN]</span>
+            <span>Alamat: {{ $site['store']['address'] }}</span>
+            <span>Jam buka: {{ $site['store']['hours'] }}</span>
         </p>
     </div>
 </section>

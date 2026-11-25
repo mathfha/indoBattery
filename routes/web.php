@@ -1,9 +1,16 @@
 <?php
 
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\WarrantyPreviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
-Route::view('/profile', 'pages.pending', ['pageTitle' => 'Profil'])->name('profile');
-Route::view('/produk', 'pages.pending', ['pageTitle' => 'Produk'])->name('products');
-Route::view('/cek-garansi', 'pages.pending', ['pageTitle' => 'Cek Garansi'])->name('warranty');
-Route::view('/ulasan', 'pages.pending', ['pageTitle' => 'Ulasan'])->name('reviews');
+Route::get('/profile', ProfileController::class)->name('profile');
+Route::get('/produk', ProductController::class)->name('products');
+Route::get('/cek-garansi', [WarrantyPreviewController::class, 'show'])->name('warranty');
+Route::post('/cek-garansi', [WarrantyPreviewController::class, 'check'])
+    ->middleware('throttle:10,1')
+    ->name('warranty.check');
+Route::get('/ulasan', ReviewController::class)->name('reviews');

@@ -18,6 +18,7 @@ class HomePageTest extends TestCase
             ->assertSee('<h1', false)
             ->assertSee('Jual aki mobil dan motor di')
             ->assertSee('Banjarmasin')
+            ->assertSee('Pratinjau data contoh.')
             ->assertSee('FOTO DUMMY')
             ->assertSee('images/dummy/hero-workshop.svg')
             ->assertSee('images/dummy/battery-products.svg')
@@ -30,7 +31,9 @@ class HomePageTest extends TestCase
             ->assertSee('id="produk"', false)
             ->assertSee('id="cek-garansi"', false)
             ->assertSee('id="ulasan"', false)
-            ->assertSee('[ISI DARI KLIEN]')
+            ->assertSee('Jl. Contoh No. 00, Banjarmasin')
+            ->assertSee('08xx-xxxx-xxxx')
+            ->assertSee('Bagian ulasan akan diisi setelah tersedia ulasan asli')
             ->assertDontSee('<form', false)
             ->assertDontSee('<blockquote', false)
             ->assertDontSee('iframe', false)
@@ -49,12 +52,55 @@ class HomePageTest extends TestCase
             ->assertSee('aria-controls="menu-ponsel"', false);
     }
 
-    public function test_homepage_destinations_have_real_placeholder_pages_until_content_is_available(): void
+    public function test_public_pages_show_labeled_example_content(): void
     {
-        foreach (['/profile', '/produk', '/cek-garansi', '/ulasan'] as $path) {
-            $this->get($path)
-                ->assertOk()
-                ->assertSee('Konten halaman ini akan ditambahkan setelah materi dari pemilik tersedia.');
-        }
+        $this->get('/profile')
+            ->assertOk()
+            ->assertSee('Jl. Contoh No. 00, Banjarmasin')
+            ->assertSee('PETA DUMMY');
+
+        $this->get('/produk')
+            ->assertOk()
+            ->assertSee('Aki mobil 12V 45Ah')
+            ->assertSee('Aki motor 12V 5Ah')
+            ->assertSee('Aki UPS 12V 7Ah')
+            ->assertSee('Tanya via WhatsApp');
+
+        $this->get('/ulasan')
+            ->assertOk()
+            ->assertSee('Belum ada ulasan untuk ditampilkan')
+            ->assertDontSee('<blockquote', false)
+            ->assertDontSee('Budi S.');
+
+        $this->get('/cek-garansi')
+            ->assertOk()
+            ->assertSee('IB-7K4M-X9PQ')
+            ->assertSee('Data ini hanya pratinjau');
+    }
+
+    public function test_warranty_preview_returns_the_sample_record_for_the_sample_code(): void
+    {
+        $this->post('/cek-garansi', ['code' => 'ib 7k4m-x9pq'])
+            ->assertOk()
+            ->assertSee('Hasil data contoh')
+            ->assertSee('Pelanggan Contoh')
+            ->assertSee('Merek Contoh')
+            ->assertSee('Aktif (data contoh)');
+    }
+
+    public function test_warranty_preview_shows_a_neutral_not_found_state(): void
+    {
+        $this->post('/cek-garansi', ['code' => 'IB-ABCD-EFGH'])
+            ->assertOk()
+            ->assertSee('Kode contoh tidak ditemukan')
+            ->assertDontSee('Pelanggan Contoh');
+    }
+
+    public function test_warranty_preview_validates_the_code_field(): void
+    {
+        $this->from('/cek-garansi')
+            ->post('/cek-garansi', ['code' => str_repeat('x', 40)])
+            ->assertRedirect('/cek-garansi')
+            ->assertSessionHasErrors('code');
     }
 }

@@ -1,0 +1,78 @@
+@extends('layouts.app')
+
+@section('title', 'Cek Garansi | INDOBATTERY Banjarmasin')
+@section('meta_description', 'Contoh pengecekan kode garansi aki INDOBATTERY.')
+
+@section('content')
+    <div class="content-page warranty-page">
+        <section class="page-heading" aria-labelledby="warranty-heading">
+            <h1 id="warranty-heading">Cek Garansi</h1>
+            <p>Masukkan kode contoh di bawah untuk melihat tampilan hasil. Data ini hanya pratinjau, bukan catatan garansi toko.</p>
+        </section>
+
+        <section class="warranty-lookup" aria-label="Form cek garansi contoh">
+            <form class="warranty-form" method="POST" action="{{ route('warranty.check') }}" data-warranty-form>
+                @csrf
+                <label for="warranty-code">Kode garansi</label>
+                <input
+                    id="warranty-code"
+                    name="code"
+                    type="text"
+                    value="{{ old('code', $submittedCode ?? '') }}"
+                    placeholder="{{ $exampleCode }}"
+                    autocomplete="off"
+                    aria-describedby="code-hint @if ($errors->has('code')) code-error @endif"
+                    required
+                >
+                <p id="code-hint" class="form-hint">Kode contoh: <code>{{ $exampleCode }}</code></p>
+
+                @error('code')
+                    <p id="code-error" class="form-error" role="alert">{{ $message }}</p>
+                @enderror
+
+                <button class="action-button action-button--blue" type="submit" data-warranty-submit>
+                    Cek kode contoh
+                </button>
+            </form>
+
+            @if ($notFound)
+                <div class="lookup-message" role="status">
+                    <h2>Kode contoh tidak ditemukan</h2>
+                    <p>Coba masukkan kode contoh yang ditampilkan di atas.</p>
+                </div>
+            @endif
+
+            @if ($warrantyResult)
+                <section class="warranty-result" aria-labelledby="warranty-result-heading" aria-live="polite">
+                    <h2 id="warranty-result-heading">Hasil data contoh</h2>
+                    <dl class="store-facts">
+                        <div>
+                            <dt>Nama pelanggan</dt>
+                            <dd>{{ $warrantyResult['customer_name'] }}</dd>
+                        </div>
+                        <div>
+                            <dt>Produk</dt>
+                            <dd>{{ $warrantyResult['product_name'] }}</dd>
+                        </div>
+                        <div>
+                            <dt>Merek</dt>
+                            <dd>{{ $warrantyResult['brand'] }}</dd>
+                        </div>
+                        <div>
+                            <dt>Tanggal pembelian</dt>
+                            <dd>{{ $warrantyResult['purchase_date'] }}</dd>
+                        </div>
+                        <div>
+                            <dt>Masa berlaku sampai</dt>
+                            <dd>{{ $warrantyResult['expiry_date'] }}</dd>
+                        </div>
+                        <div>
+                            <dt>Status</dt>
+                            <dd>{{ $warrantyResult['status'] }} (data contoh)</dd>
+                        </div>
+                    </dl>
+                </section>
+            @endif
+        </section>
+    </div>
+@endsection

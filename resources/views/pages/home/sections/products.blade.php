@@ -9,7 +9,7 @@
     >
     <div class="ribbon-copy">
         <h2 id="products-heading">Produk</h2>
-        <p>Aki mobil, aki motor, dan aki industri.</p>
+        <p>{{ $site['home']['product_description'] }}</p>
         <a class="action-button action-button--blue" href="{{ route('products') }}">Buka halaman Produk</a>
     </div>
 </section>

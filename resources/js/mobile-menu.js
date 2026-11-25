@@ -25,14 +25,6 @@ function setupMobileMenu() {
         openButton.setAttribute('aria-expanded', 'true');
     });
     closeButton?.addEventListener('click', closeMenu);
-    dialog.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') {
-            return;
-        }
-
-        event.preventDefault();
-        closeMenu();
-    });
     dialog.addEventListener('close', restoreMenuTrigger);
 
     dialog.addEventListener('click', (event) => {

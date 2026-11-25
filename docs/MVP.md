@@ -49,7 +49,7 @@ Baca bersama [PRD.md](PRD.md) dan [DESIGN.md](DESIGN.md). Kalau ada konflik, MVP
 6. Search Console terpasang dan sitemap sudah terkirim.
 7. Lighthouse mobile untuk performa dan SEO di atas 90.
 8. Backup database berjalan dan sudah dicoba dipulihkan sekali.
-9. Tidak ada teks atau klaim yang belum dikonfirmasi klien (semua `[ISI DARI KLIEN]` sudah habis) dan tidak ada foto dummy tersisa.
+9. Tidak ada teks atau klaim yang belum dikonfirmasi klien (semua `[ISI DARI KLIEN]` sudah habis) dan tidak ada foto dummy tersisa. Data contoh pratinjau di `config/indobattery.php` harus diganti atau dihapus sebelum rilis.
 
 ## 5. Yang harus ada dari klien sebelum rilis
 

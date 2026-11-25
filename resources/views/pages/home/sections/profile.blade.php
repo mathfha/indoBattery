@@ -9,7 +9,7 @@
     >
     <div class="ribbon-copy">
         <h2 id="profile-heading">Tentang toko</h2>
-        <p>Profil INDOBATTERY di Banjarmasin: [ISI DARI KLIEN].</p>
+        <p>{{ $site['home']['profile_description'] }}</p>
         <a class="action-button action-button--outline-blue" href="{{ route('profile') }}">Lihat profil dan lokasi</a>
     </div>
 </section>
