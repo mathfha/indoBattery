@@ -32,7 +32,8 @@ Tulis ulang ke konfigurasi Tailwind sesuai versi yang terpasang (v4: blok `@them
 
 ```css
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand: #1D4ED8;        /* utama */
   --color-brand-dark: #1E40AF;   /* hover, area gelap */
@@ -68,19 +69,21 @@ Tidak ada gradasi sebagai hiasan. Satu-satunya gradasi yang boleh: lapisan gelap
 
 ## 3. Tipografi
 
-Satu keluarga font: **Plus Jakarta Sans**, bobot 400, 500, 700, 800. Pasang lewat self-host atau preload supaya cepat, dan beri fallback system font.
+Dua keluarga font self-hosted (lisensi OFL-1.1, subset latin, total 5 file WOFF2 dengan `font-display: swap`): **Barlow Condensed** untuk judul (`700`, `800`) dan **Barlow** untuk isi serta tombol (`400`, `500`, `700`). Preload hanya untuk Barlow Condensed `800` dan Barlow `400`.
 
-| Peran | Ukuran | Bobot | Line height |
+| Peran | Font & Bobot | Ukuran | Line height |
 |---|---|---|---|
-| H1 (satu per halaman) | `clamp(2.25rem, 5vw, 3.75rem)` | 800 | 1.05 |
-| H2 | `clamp(1.75rem, 3.5vw, 2.5rem)` | 800 | 1.15 |
-| H3 | 1.25rem | 700 | 1.3 |
-| Isi | 1rem (di HP jangan di bawah 16px) | 400 | 1.6 |
-| Teks kecil | 0.875rem | 500 | 1.5 |
-| Tombol | 1rem | 700 | 1 |
+| H1 (satu per halaman) | Barlow Condensed 800 | `clamp(2.75rem, 7vw, 5rem)` | 1 |
+| H2 | Barlow Condensed 800 | `clamp(2rem, 4.5vw, 3rem)` | 1.1 |
+| H3 | Barlow Condensed 700 | `1.5rem` | 1.25 |
+| Isi | Barlow 400 | `1.0625rem` (17px; boleh 18px bila perlu di HP) | 1.6 |
+| Teks kecil | Barlow 500 | `0.875rem` | 1.5 |
+| Tombol | Barlow 700 | `1rem` | 1.2 |
+| Kode garansi (input & hasil) | Barlow 500 | `1rem` | 1.4 |
 
 - Perataan teks: kiri. Rata tengah hanya untuk hero dan satu band ajakan.
-- Letter-spacing normal. Boleh `-0.02em` di H1 saja. Jangan tracking lebar dan jangan huruf kapital semua untuk label.
+- Letter-spacing normal di semua elemen; satu-satunya tempat yang memakai tracking (`0.05em`), huruf kapital (`uppercase`), dan `font-variant-numeric: tabular-nums` adalah **kode garansi** (input dan hasil).
+- Jangan memakai `text-transform: uppercase` untuk teks panjang, `text-shadow`, atau teks bergradasi.
 - Lebar baris artikel dan paragraf maksimal sekitar 65 karakter.
 - Judul dan nama produk pakai kalimat biasa, jangan Title Case Semua.
 

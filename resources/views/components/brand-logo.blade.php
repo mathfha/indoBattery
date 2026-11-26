@@ -1,6 +1,6 @@
 @props(['variant' => 'light'])
 
-<span @class(['brand-logo', 'brand-logo--dark' => $variant === 'dark'])>
+<span @class(['brand-logo font-heading', 'brand-logo--dark' => $variant === 'dark'])>
     <span class="brand-logo__indo">INDO</span>
     <svg class="brand-logo__mark" aria-hidden="true" viewBox="0 0 48 44" fill="none">
         <rect class="brand-logo__lid" x="11.5" y="2" width="5" height="4" rx="1.5"/>

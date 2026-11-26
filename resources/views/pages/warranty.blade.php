@@ -26,7 +26,7 @@
                     aria-describedby="code-hint @if ($errors->has('code')) code-error @endif"
                     required
                 >
-                <p id="code-hint" class="form-hint">Kode contoh: <code>{{ $exampleCode }}</code></p>
+                <p id="code-hint" class="form-hint">Kode contoh: <code class="warranty-code">{{ $exampleCode }}</code></p>
 
                 @error('code')
                     <p id="code-error" class="form-error" role="alert">{{ $message }}</p>
@@ -48,6 +48,10 @@
                 <div class="warranty-result" aria-labelledby="warranty-result-heading" aria-live="polite">
                     <h2 id="warranty-result-heading">Hasil data contoh</h2>
                     <dl class="store-facts">
+                        <div>
+                            <dt>Kode garansi</dt>
+                            <dd class="warranty-code">{{ strtoupper((string) ($submittedCode ?? $exampleCode)) }}</dd>
+                        </div>
                         <div>
                             <dt>Nama pelanggan</dt>
                             <dd>{{ $warrantyResult['customer_name'] }}</dd>

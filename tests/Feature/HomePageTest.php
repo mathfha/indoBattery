@@ -133,8 +133,10 @@ class HomePageTest extends TestCase
 
         $this->get('/ulasan')
             ->assertOk()
-            ->assertSee('Belum ada ulasan untuk ditampilkan')
-            ->assertDontSee('<blockquote', false)
+            ->assertSee('ULASAN DUMMY (PRATINJAU)')
+            ->assertSee('Pelanggan Contoh 01')
+            ->assertSee('Pelanggan Contoh 10')
+            ->assertSee('Pemurus Dalam, Banjarmasin')
             ->assertDontSee('Budi S.');
 
         $this->get('/cek-garansi')

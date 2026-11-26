@@ -192,4 +192,66 @@ return [
         'expiry_date' => '15 Oktober 2027',
         'status' => 'Aktif',
     ],
+    'reviews' => [
+        [
+            'author' => 'Pelanggan Contoh 01',
+            'area' => 'Pemurus Dalam, Banjarmasin',
+            'service' => 'Antar pasang gratis 24 jam',
+            'comment' => 'Mobil tidak mau hidup malam-malam di garasi, hubungi lewat WhatsApp tidak lama teknisi datang cek voltase aki dulu baru ganti baru. Aki lama sekalian ditukar tambah.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 02',
+            'area' => 'Sungai Jingah, Banjarmasin',
+            'service' => 'Ganti aki mobil (GS Astra)',
+            'comment' => 'Datang ke toko di Banjar Indah Permai, dicek pakai alat tester sampai keluar hasil print kondisi aki. Jadi yakin memang waktunya ganti.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 03',
+            'area' => 'Kayu Tangi, Banjarmasin',
+            'service' => 'Ganti aki motor (GS GTZ6V)',
+            'comment' => 'Aki motor matik langsung dipasang di toko, cepat selesai dan dapat kode garansi resmi untuk dicek lewat website.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 04',
+            'area' => 'Sultan Adam, Banjarmasin',
+            'service' => 'Perawatan & cek aki',
+            'comment' => 'Awalnya kira aki soak, ternyata setelah dicek cuma butuh isi air aki dan bersihkan kepala aki. Penjelasannya jujur dan tidak memaksa ganti.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 05',
+            'area' => 'Ahmad Yani Km 4, Banjarmasin',
+            'service' => 'Jamper aki mobil',
+            'comment' => 'Lupa mematikan lampu kabin sampai aki tekor di parkiran. Teknisi datang bantu jamper sampai mobil bisa jalan normal lagi.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 06',
+            'area' => 'Banua Anyar, Banjarmasin',
+            'service' => 'Ganti aki mobil (Delkor)',
+            'comment' => 'Cari aki maintenance-free buat mobil harian, stok di toko lengkap tinggal pilih dan langsung dipasangkan.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 07',
+            'area' => 'Teluk Dalam, Banjarmasin',
+            'service' => 'Strum aki',
+            'comment' => 'Titip strum aki mobil yang jarang dipakai, hasil pengisiannya dipantau berkala sampai tegangannya kembali normal.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 08',
+            'area' => 'Kertak Hanyar, Sekitar Banjarmasin',
+            'service' => 'Tukar tambah aki lama (Amaron)',
+            'comment' => 'Pesan antar pasang ke rumah hari Minggu karena toko tetap buka. Pemasangan rapi dan aki lama langsung dihargai untuk potongan harga.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 09',
+            'area' => 'Pelambuan, Banjarmasin',
+            'service' => 'Aki niaga & industri (Delkor N120)',
+            'comment' => 'Beli aki kapasitas besar untuk kebutuhan armada niaga dan genset kantor, pilihannya ada mulai dari Massiv XP, G-Force, sampai Delkor Commercial.',
+        ],
+        [
+            'author' => 'Pelanggan Contoh 10',
+            'area' => 'Veteran, Banjarmasin',
+            'service' => 'Ganti aki mobil Eropa (Varta)',
+            'comment' => 'Senang akhirnya di Banjarmasin ada stok aki Varta yang cocok untuk kelistrikan mobil Eropa, lengkap dengan cek aki pakai tester digital.',
+        ],
+    ],
 ];
