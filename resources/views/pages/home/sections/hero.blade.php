@@ -29,8 +29,8 @@
             <a class="action-button action-button--outline-light" href="#produk">Lihat Produk</a>
         </div>
         <p class="hero-details">
-            <span>Antar pasang 24 jam</span>
-            <span>Toko: {{ $site['store']['hours'] }}</span>
+            <span>Antar pasang gratis 24 jam</span>
+            <span>Toko: {{ $site['store']['store_hours'] }}</span>
             <span>Pemurus Dalam, Banjarmasin Selatan</span>
         </p>
     </div>

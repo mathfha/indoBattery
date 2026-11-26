@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" fill="none">
+  <rect x="2" y="12" width="136" height="32" rx="5" fill="#B91C1C"/>
+  <text x="70" y="35" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-style="italic" font-size="22" fill="#FFFFFF" letter-spacing="0.8">FASTER</text>
+  <rect x="2" y="46" width="136" height="2.5" rx="1.2" fill="#0F172A"/>
+</svg>

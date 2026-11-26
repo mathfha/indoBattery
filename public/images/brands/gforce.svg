@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 56" fill="none">
+  <circle cx="20" cy="28" r="16" fill="#DC2626"/>
+  <text x="20" y="35" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">G</text>
+  <text x="43" y="35" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-style="italic" font-size="22" fill="#0F172A" letter-spacing="0.4">FORCE</text>
+  <rect x="43" y="40" width="82" height="3" rx="1.5" fill="#F59E0B"/>
+</svg>

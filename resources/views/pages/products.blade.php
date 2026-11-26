@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Layanan & Produk Aki Banjarmasin — INDOBATTERY')
-@section('meta_description', 'Layanan antar pasang aki 24 jam, perawatan, strum, jamper, serta pilihan aki mobil, motor, dan industri INDOBATTERY di Banjarmasin.')
+@section('meta_description', 'Jual aki GS Astra, Yuasa, Delkor, Amaron, Varta, Furukawa, Solite, G-Force, Massiv XP, dan Faster bergaransi resmi hingga 12 bulan. Antar pasang gratis 24 jam Banjarmasin Kota dan terima tukar tambah aki lama.')
 
 @section('content')
     <x-section class="page-heading-band" bg="surface" padding="compact" aria-labelledby="products-heading">
         <div class="page-heading">
             <h1 id="products-heading">Layanan &amp; Produk</h1>
-            <p>Pilihan aki mobil, motor, dan industri serta layanan antar pasang 24 jam, perawatan, strum, dan jamper aki di Banjarmasin.</p>
+            <p>Pilihan aki mobil, motor, dan industri bergaransi resmi hingga 12 bulan. Buka setiap hari 09.00-18.00 dengan antar pasang gratis 24 jam area Banjarmasin Kota serta tukar tambah aki lama.</p>
         </div>
     </x-section>
 
@@ -56,5 +56,30 @@
                 </article>
             @endforeach
         </div>
+    </x-section>
+
+    <x-section id="merek" class="product-section" bg="surface-alt" aria-labelledby="brands-heading">
+        <h2 id="brands-heading">Merek aki yang tersedia</h2>
+        <p class="mt-2 max-w-[66ch] text-ink-muted">
+            Pilihan aki basah, kering (MF), EFB, dan AGM untuk mobil Jepang, Eropa, motor, serta kebutuhan komersial di Banjarmasin.
+        </p>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+            @foreach ($site['brands'] as $brand)
+                <li class="flex flex-col gap-3 rounded-[12px] border border-line bg-surface p-4">
+                    <img
+                        class="h-10 w-auto self-start object-contain"
+                        src="{{ asset($brand['logo']) }}"
+                        alt="{{ $brand['alt'] }}"
+                        width="180"
+                        height="56"
+                        loading="lazy"
+                    >
+                    <div>
+                        <p class="text-sm font-bold text-ink">{{ $brand['name'] }}</p>
+                        <p class="mt-0.5 text-xs leading-snug text-ink-muted">{{ $brand['category'] }}</p>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
     </x-section>
 @endsection

@@ -19,11 +19,25 @@
             'latitude' => -3.3462001,
             'longitude' => 114.6224417,
         ],
+        'foundingDate' => '2026-03-10',
         'areaServed' => [
-            '@type' => 'City',
-            'name' => 'Banjarmasin',
+            [
+                '@type' => 'City',
+                'name' => 'Banjarmasin',
+            ],
+            [
+                '@type' => 'Place',
+                'name' => 'Banjarmasin Kota dan sekitarnya',
+            ],
         ],
-        'openingHours' => 'Mo-Sa 08:00-17:00',
+        'openingHours' => 'Mo-Su 09:00-18:00',
+        'brand' => array_map(
+            static fn (array $brand): array => [
+                '@type' => 'Brand',
+                'name' => $brand['name'],
+            ],
+            $site['brands'],
+        ),
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
             'name' => 'Layanan & Kategori Aki INDOBATTERY Banjarmasin',

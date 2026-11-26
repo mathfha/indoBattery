@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil & Lokasi Toko Aki INDOBATTERY Banjarmasin')
-@section('meta_description', 'Alamat toko aki INDOBATTERY di Banjar Indah Permai, Banjarmasin Selatan, jam buka, peta Google Maps, dan layanan antar pasang 24 jam.')
+@section('meta_description', 'INDOBATTERY berdiri sejak 10 Maret 2026 di Banjarmasin Selatan. Buka setiap hari 09.00-18.00, layanan antar pasang gratis 24 jam, garansi resmi hingga 12 bulan, dan tukar tambah aki lama.')
 
 @section('content')
     <x-section bg="surface" padding="compact" aria-labelledby="profile-heading">
@@ -37,6 +37,12 @@
                 <div>
                     <dt>Jam buka</dt>
                     <dd>{{ $site['store']['hours'] }}</dd>
+                </div>
+                <div>
+                    <dt>Layanan &amp; ketentuan</dt>
+                    @foreach ($site['store']['highlights'] as $highlight)
+                        <dd>{{ $highlight }}</dd>
+                    @endforeach
                 </div>
                 <div>
                     <dt>Telepon dan WhatsApp</dt>
