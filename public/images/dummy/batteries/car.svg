@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" fill="none">
+  <rect width="1000" height="800" fill="#F8FAFC"/>
+  <path d="M0 620h1000v180H0z" fill="#0F172A"/>
+  <path d="M292 234h416v371H292z" fill="#1D4ED8"/>
+  <path d="M333 190h92v47h-92zM574 190h92v47h-92z" fill="#0F172A"/>
+  <path d="M347 277h306v26H347zM347 544h306v24H347z" fill="#FACC15"/>
+  <path d="M362 332h122v147H362zM516 332h122v147H516z" fill="#F8FAFC"/>
+  <path d="M395 354h55v102h-55zM549 354h55v102h-55z" fill="#1E40AF"/>
+  <path d="M412 371h22v68h-22zM566 371h22v68h-22z" fill="#FACC15"/>
+  <path d="M145 651h710v21H145zM145 696h710v13H145z" fill="#475569"/>
+  <text x="500" y="766" fill="#FACC15" font-family="sans-serif" font-size="32" font-weight="800" text-anchor="middle">FOTO DUMMY - AKI MOBIL</text>
+</svg>

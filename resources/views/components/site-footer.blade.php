@@ -18,7 +18,7 @@
         <nav class="site-footer__nav" aria-label="Navigasi footer">
             <a href="{{ route('home') }}">Beranda</a>
             <a href="{{ route('profile') }}">Profil</a>
-            <a href="{{ route('products') }}">Produk</a>
+            <a href="{{ route('products') }}">Layanan &amp; Produk</a>
             <a href="{{ route('warranty') }}">Cek Garansi</a>
             <a href="{{ route('reviews') }}">Ulasan</a>
         </nav>

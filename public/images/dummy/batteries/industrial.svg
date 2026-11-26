@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" fill="none">
+  <rect width="1000" height="800" fill="#F8FAFC"/>
+  <path d="M0 620h1000v180H0z" fill="#0F172A"/>
+  <path d="M202 315h265v286H202z" fill="#1D4ED8"/>
+  <path d="M230 280h61v37h-61zM375 280h61v37h-61z" fill="#0F172A"/>
+  <path d="M530 229h268v372H530z" fill="#0F172A"/>
+  <path d="M562 193h67v38h-67zM700 193h67v38h-67z" fill="#1D4ED8"/>
+  <path d="M232 361h205v23H232zM232 544h205v22H232zM562 283h204v24H562zM562 544h204v22H562z" fill="#FACC15"/>
+  <path d="M257 411h65v91h-65zM345 411h65v91h-65zM589 340h67v145h-67zM675 340h67v145h-67z" fill="#F8FAFC"/>
+  <path d="M278 431h23v50h-23zM366 431h23v50h-23zM611 366h23v91h-23zM697 366h23v91h-23z" fill="#1E40AF"/>
+  <path d="M130 650h740v21H130zM130 696h740v13H130z" fill="#475569"/>
+  <text x="500" y="766" fill="#FACC15" font-family="sans-serif" font-size="32" font-weight="800" text-anchor="middle">FOTO DUMMY - AKI INDUSTRI</text>
+</svg>

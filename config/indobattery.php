@@ -8,7 +8,9 @@ return [
     'store' => [
         'name' => 'INDOBATTERY',
         'city' => 'Banjarmasin',
-        'address' => 'Jl. Contoh No. 00, Banjarmasin',
+        'address' => 'Jalan Raya Banjar Indah Permai, Komp. 7F RW No. KM. 5 RW No. 7, Pemurus Dalam, Kec. Banjarmasin Selatan, Kota Banjarmasin, Kalimantan Selatan 70248',
+        'maps_url' => 'https://www.google.com/maps/place/Toko+Aki+Indo+Battery+-+Banjar+Indah+Permai/@-3.337926,114.6059503,15z/data=!4m10!1m2!2m1!1sindobattery+maps!3m6!1s0x2de427a0a0a432cb:0x20e82418e157173!8m2!3d-3.3462001!4d114.6224417!15sChBpbmRvYmF0dGVyeSBtYXBzkgEKY2FyX3JlcGFpcuABAA!16s%2Fg%2F11z4br3rs5?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
+        'maps_embed_url' => 'https://maps.google.com/maps?q=-3.3462001%2C114.6224417&z=15&output=embed',
         'hours' => 'Senin-Sabtu, 08.00-17.00',
         'phone' => '08xx-xxxx-xxxx',
         'contact_note' => 'Nomor contoh, belum dapat dihubungi.',
@@ -17,51 +19,33 @@ return [
     ],
     'home' => [
         'hero_description' => 'Aki mobil, aki motor, dan aki industri. Informasi kontak pada halaman ini masih berupa data contoh.',
-        'product_description' => 'Contoh kategori aki yang akan ditampilkan di halaman Produk.',
+        'product_description' => 'Aki mobil, motor, dan industri. Lihat pilihan produk serta layanan INDOBATTERY.',
         'warranty_description' => 'Punya kode garansi? Cek statusnya di halaman khusus.',
         'profile_description' => 'Teks profil dan alamat berikut hanya contoh untuk pratinjau.',
         'review_description' => 'Bagian ulasan akan diisi setelah tersedia ulasan asli dan izin untuk menampilkannya.',
         'contact_heading' => 'Tanyakan kebutuhan aki Anda setelah nomor WhatsApp toko dikonfirmasi.',
     ],
+    'services' => [
+        'Perawatan aki berkala',
+        'Layanan antar pasang 24 jam',
+        'Strum aki',
+        'Jamper aki',
+    ],
     'categories' => [
         [
             'name' => 'Aki mobil',
-            'products' => [
-                [
-                    'name' => 'Aki mobil 12V 45Ah',
-                    'description' => 'Contoh nama dan spesifikasi produk. Kecocokan dengan kendaraan perlu dikonfirmasi.',
-                ],
-                [
-                    'name' => 'Aki mobil 12V 60Ah',
-                    'description' => 'Contoh nama dan spesifikasi produk. Kecocokan dengan kendaraan perlu dikonfirmasi.',
-                ],
-            ],
+            'image' => 'images/dummy/batteries/car.svg',
+            'image_alt' => 'Ilustrasi dummy aki mobil',
         ],
         [
             'name' => 'Aki motor',
-            'products' => [
-                [
-                    'name' => 'Aki motor 12V 5Ah',
-                    'description' => 'Contoh nama dan spesifikasi produk. Kecocokan dengan motor perlu dikonfirmasi.',
-                ],
-                [
-                    'name' => 'Aki motor 12V 7Ah',
-                    'description' => 'Contoh nama dan spesifikasi produk. Kecocokan dengan motor perlu dikonfirmasi.',
-                ],
-            ],
+            'image' => 'images/dummy/batteries/motorcycle.svg',
+            'image_alt' => 'Ilustrasi dummy aki motor',
         ],
         [
             'name' => 'Aki industri',
-            'products' => [
-                [
-                    'name' => 'Aki UPS 12V 7Ah',
-                    'description' => 'Contoh nama dan spesifikasi produk untuk kategori aki industri.',
-                ],
-                [
-                    'name' => 'Aki genset 12V 45Ah',
-                    'description' => 'Contoh nama dan spesifikasi produk untuk kategori aki industri.',
-                ],
-            ],
+            'image' => 'images/dummy/batteries/industrial.svg',
+            'image_alt' => 'Ilustrasi dummy aki industri',
         ],
     ],
     'warranty' => [

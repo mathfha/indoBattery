@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" fill="none">
+  <rect width="1000" height="800" fill="#F8FAFC"/>
+  <path d="M0 620h1000v180H0z" fill="#0F172A"/>
+  <path d="M367 279h266v322H367z" fill="#1E40AF"/>
+  <path d="M404 240h66v42h-66zM530 240h66v42h-66z" fill="#0F172A"/>
+  <path d="M397 328h206v24H397zM397 542h206v23H397z" fill="#FACC15"/>
+  <path d="M416 390h70v94h-70zM514 390h70v94h-70z" fill="#F8FAFC"/>
+  <path d="M439 410h24v55h-24zM537 410h24v55h-24z" fill="#1D4ED8"/>
+  <path d="M150 650h700v21H150zM150 696h700v13H150z" fill="#475569"/>
+  <text x="500" y="766" fill="#FACC15" font-family="sans-serif" font-size="32" font-weight="800" text-anchor="middle">FOTO DUMMY - AKI MOTOR</text>
+</svg>

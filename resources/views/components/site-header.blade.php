@@ -7,7 +7,7 @@
         <nav class="site-nav" aria-label="Navigasi utama">
             <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
             <a href="{{ route('profile') }}" @if (request()->routeIs('profile')) aria-current="page" @endif>Profil</a>
-            <a href="{{ route('products') }}" @if (request()->routeIs('products')) aria-current="page" @endif>Produk</a>
+            <a href="{{ route('products') }}" @if (request()->routeIs('products')) aria-current="page" @endif>Layanan &amp; Produk</a>
             <a href="{{ route('warranty') }}" @if (request()->routeIs('warranty')) aria-current="page" @endif>Cek Garansi</a>
             <a href="{{ route('reviews') }}" @if (request()->routeIs('reviews')) aria-current="page" @endif>Ulasan</a>
         </nav>
@@ -42,7 +42,7 @@
     <nav class="menu-dialog__nav" aria-label="Navigasi ponsel">
         <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
         <a href="{{ route('profile') }}">Profil</a>
-        <a href="{{ route('products') }}">Produk</a>
+        <a href="{{ route('products') }}">Layanan &amp; Produk</a>
         <a href="{{ route('warranty') }}">Cek Garansi</a>
         <a href="{{ route('reviews') }}">Ulasan</a>
         <a class="menu-dialog__chat" href="#kontak">Chat WhatsApp</a>

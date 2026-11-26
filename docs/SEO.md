@@ -57,8 +57,8 @@ pages:
     status: "planned"
     priority: 1
     keyword: "katalog aki mobil motor banjarmasin"
-    title: "Katalog Produk & Layanan Aki — INDOBATTERY"
-    description: "Katalog aki original bergaransi untuk mobil, motor, genset, dan industri di Banjarmasin."
+    title: "Layanan & Produk Aki — INDOBATTERY"
+    description: "Informasi layanan dan kategori aki mobil, motor, dan industri INDOBATTERY di Banjarmasin."
   - id: "cek-garansi"
     url: "/cek-garansi"
     status: "planned"

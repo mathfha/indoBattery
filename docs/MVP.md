@@ -9,7 +9,7 @@ Baca bersama [PRD.md](PRD.md) dan [DESIGN.md](DESIGN.md). Kalau ada konflik, MVP
 | Bagian | Isi |
 |---|---|
 | Halaman publik | Beranda, Produk, Cek Garansi, Profile, Ulasan |
-| Produk | Katalog per kategori, tombol "Tanya via WhatsApp" per aki (pesan terisi otomatis berisi nama aki), tanpa harga |
+| Layanan & Produk | Daftar layanan dan kategori aki mobil, motor, serta industri. Katalog detail dan tombol tanya stok ditampilkan setelah data produk serta nomor WhatsApp dikonfirmasi; tanpa harga |
 | Cek Garansi | Kode acak dari sistem, hasil dengan nama disamarkan, status Aktif atau Habis, rate limit, pesan "tidak ditemukan" dengan tombol WhatsApp |
 | Admin | Login, kelola Produk dan Garansi, kode garansi dibuat otomatis, tombol "Kirim ke WhatsApp" setelah garansi disimpan |
 | Ulasan | 3-6 testimoni asli, diisi developer lewat seeder atau langsung di database |
@@ -45,7 +45,7 @@ Baca bersama [PRD.md](PRD.md) dan [DESIGN.md](DESIGN.md). Kalau ada konflik, MVP
 2. Admin bisa login, tambah produk, input garansi, dan kodenya terbentuk otomatis.
 3. Kode valid menampilkan hasil yang benar. Kode salah menampilkan pesan netral.
 4. Percobaan cek garansi berulang cepat kena rate limit.
-5. Tombol WhatsApp di tiap produk membuka chat dengan nama aki terisi.
+5. Layanan dan tiga kategori aki tampil jelas di halaman Layanan & Produk.
 6. Search Console terpasang dan sitemap sudah terkirim.
 7. Lighthouse mobile untuk performa dan SEO di atas 90.
 8. Backup database berjalan dan sudah dicoba dipulihkan sekali.

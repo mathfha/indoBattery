@@ -1,14 +1,21 @@
 <section id="beranda" class="home-panel hero-panel" aria-labelledby="hero-heading">
-    <img
-        class="hero-photo-placeholder"
-        src="{{ asset('images/dummy/hero-workshop.svg') }}"
-        alt="FOTO DUMMY, ilustrasi toko aki dan baterai"
-        width="1600"
-        height="900"
-        fetchpriority="high"
-    >
+    <picture class="hero-photo">
+        <source
+            media="(min-width: 640px)"
+            srcset="{{ asset('images/storefront/hero-interior-desktop.webp') }}"
+            width="768"
+            height="432"
+        >
+        <img
+            class="hero-photo__image"
+            src="{{ asset('images/storefront/hero-interior-mobile.webp') }}"
+            alt="Bagian dalam toko INDOBATTERY dengan rak aki dan area pelayanan"
+            width="768"
+            height="960"
+            fetchpriority="high"
+        >
+    </picture>
     <div class="hero-shade" aria-hidden="true"></div>
-    <span class="hero-photo-label" aria-hidden="true">FOTO DUMMY</span>
     <div class="hero-content">
         <h1 id="hero-heading">
             Jual aki mobil dan motor di <span>Banjarmasin</span>

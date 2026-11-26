@@ -11,16 +11,15 @@
         </section>
 
         <section class="profile-detail" aria-label="Informasi toko">
-            <div class="page-image">
+            <figure class="page-image">
                 <img
-                    src="{{ asset('images/dummy/storefront.svg') }}"
-                    alt="FOTO DUMMY, ilustrasi fasad toko"
-                    width="1000"
+                    src="{{ asset('images/service/battery-installation.webp') }}"
+                    alt="Mobil dengan kap mesin terbuka, kotak aki dan perlengkapan kerja di lantai"
+                    width="640"
                     height="800"
                     loading="lazy"
                 >
-                <span>FOTO DUMMY</span>
-            </div>
+            </figure>
 
             <div class="profile-detail__copy">
                 <h2>Alamat dan jam buka</h2>
@@ -39,10 +38,25 @@
                         <dd>{{ $site['store']['contact_note'] }}</dd>
                     </div>
                 </dl>
-                <div class="map-placeholder" role="img" aria-label="Peta dummy, lokasi toko belum diisi">
-                    PETA DUMMY
-                </div>
-                <a class="action-button action-button--blue" href="{{ route('products') }}">Lihat contoh produk</a>
+                <iframe
+                    class="store-map"
+                    src="{{ $site['store']['maps_embed_url'] }}"
+                    title="Peta lokasi INDOBATTERY di Banjar Indah Permai, Banjarmasin"
+                    width="600"
+                    height="450"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                ></iframe>
+                <a
+                    class="action-button action-button--outline-blue"
+                    href="{{ $site['store']['maps_url'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Buka petunjuk arah di Google Maps
+                </a>
+                <a class="action-button action-button--blue" href="{{ route('products') }}">Lihat layanan &amp; produk</a>
             </div>
         </section>
     </div>

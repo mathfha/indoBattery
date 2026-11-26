@@ -4,13 +4,15 @@ Panduan visual website toko aki INDOBATTERY (Banjarmasin). Baca file ini sebelum
 
 ## Arah beranda terbaru
 
-Brief pemilik pada 25 November 2026 menjadi acuan khusus untuk route `/` dan menggantikan komposisi beranda di bagian 5 sampai 7. Beranda dibuat mobile-first sebagai pita panel selebar kontainer dengan jarak tipis, radius 24px, warna latar dan tata letak yang bervariasi. Urutan panel: hero foto dummy, pengantar, Produk, Cek Garansi, Tentang toko, Kata pelanggan, ajakan WhatsApp, lalu footer gelap. Beranda hanya memberi pengantar dan tautan ke halaman lain, tanpa katalog, form garansi, peta, testimoni, atau daftar layanan.
+Brief pemilik pada 25 November 2026 menjadi acuan khusus untuk route `/` dan menggantikan komposisi beranda di bagian 5 sampai 7. Beranda dibuat mobile-first sebagai pita panel selebar kontainer dengan jarak tipis, radius 24px, warna latar dan tata letak yang bervariasi. Urutan panel: hero dengan foto toko dari pemilik, pengantar, Produk, Cek Garansi, Tentang toko, Kata pelanggan, ajakan WhatsApp, lalu footer gelap. Beranda hanya memberi pengantar dan tautan ke halaman lain, tanpa katalog, form garansi, peta, testimoni, atau daftar layanan.
 
 Gunakan copy, warna panel, tombol, dan placeholder kontak sesuai brief pemilik. Jangan tampilkan nomor WhatsApp, alamat, jam buka, atau cerita toko yang belum dikonfirmasi sebagai fakta. Selama pratinjau, data contoh disimpan terpusat di `config/indobattery.php` dan diberi pemberitahuan yang terlihat pada setiap halaman. Data tersebut bukan data produksi. Tautan WhatsApp menuju informasi kontak di footer selama nomor resmi belum tersedia. Jangan membuat ulasan contoh; halaman Ulasan tetap menampilkan keadaan kosong sampai tersedia ulasan asli dan izin publikasi. Panduan token, tipografi, aksesibilitas, dan performa di dokumen ini tetap berlaku jika tidak diganti oleh brief terbaru.
 
 Dial beranda: ENERGY 3 / RHYTHM 3 / MOTION 1. Biru dan kuning mengikuti palet pemilik, judul besar memberi energi, komposisi pita yang berganti menjaga ritme, dan gerak dibatasi pada umpan balik kontrol.
 
-Asset sementara di hero, produk, dan profil menggunakan ilustrasi SVG lokal bertanda "FOTO DUMMY". Ganti dengan foto asli dari pemilik sebelum rilis.
+Foto hero memakai gambar bagian dalam toko yang diberikan pemilik, dengan crop WebP terpisah untuk ponsel dan layar lebar. Halaman Profile memakai foto aktivitas servis aki tanpa orang yang terlihat serta peta Google Maps dari tautan lokasi yang diberikan pemilik. Peta hanya tampil di Profile, bukan Beranda. Placeholder ilustrasi SVG bertanda "FOTO DUMMY" masih dipakai pada pita Profile di Beranda dan foto produk, lalu perlu diganti sebelum rilis.
+
+Halaman `/produk` menggabungkan daftar layanan dengan kategori aki mobil, motor, dan industri. Layanan memakai daftar teks sederhana, sedangkan setiap kategori memakai ilustrasi SVG berbeda yang ditandai "FOTO DUMMY". Hindari nama atau spesifikasi produk yang belum dikonfirmasi.
 
 ## 1. Arah desain
 
