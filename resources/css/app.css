@@ -11,6 +11,8 @@
     --color-brand: #1D4ED8;
     --color-brand-dark: #1E40AF;
     --color-brand-tint: #EFF6FF;
+    --color-brand-red: #B91C1C;
+    --color-brand-red-dark: #991B1B;
     --color-accent: #F5BE2E;
     --color-accent-dark: #D9981E;
     --color-accent-tint: #FEF9C3;
@@ -102,9 +104,12 @@
         outline-color: var(--color-accent);
     }
 
-    .action-button--whatsapp:focus-visible,
-    .floating-whatsapp:focus-visible {
+    .action-button--whatsapp:focus-visible {
         outline-color: var(--color-ink);
+    }
+
+    .hero-panel .action-button--whatsapp:focus-visible {
+        outline-color: var(--color-accent);
     }
 
     a:active,
@@ -177,12 +182,6 @@
 
 .site-header--overlay:not(.is-scrolled) .header-chat {
     display: none;
-}
-
-.site-header--overlay:not(.is-scrolled) ~ .floating-whatsapp {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(8px);
 }
 
 .site-header--overlay:not(.is-scrolled) .menu-open {
@@ -282,17 +281,26 @@
     gap: clamp(16px, 2vw, 32px);
 }
 
-.site-nav a,
-.site-footer__nav a {
+.site-nav a {
     color: var(--color-ink);
     font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none;
 }
 
-.site-nav a:hover,
-.site-footer__nav a:hover {
+.site-footer__nav a {
+    color: var(--color-surface);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav a:hover {
     color: var(--color-brand);
+}
+
+.site-footer__nav a:hover {
+    color: var(--color-accent);
 }
 
 .site-nav a[aria-current='page'] {
@@ -317,11 +325,11 @@
     justify-content: center;
     border-radius: 8px;
     padding: 0 18px;
-    background: var(--color-brand);
-    color: var(--color-surface);
+    background: var(--color-whatsapp);
+    color: var(--color-ink);
     font-weight: 700;
     text-decoration: none;
-    transition: background-color 180ms ease, color 180ms ease;
+    transition: background-color 180ms ease, color 180ms ease, filter 160ms ease;
 }
 
 .header-chat {
@@ -332,8 +340,9 @@
     white-space: nowrap;
 }
 
-.header-chat:hover {
-    background: var(--color-brand-dark);
+.header-chat:hover,
+.menu-dialog__chat:hover {
+    filter: brightness(0.94);
 }
 
 .menu-open,
@@ -435,6 +444,14 @@
     color: var(--color-ink-muted);
 }
 
+.section-band--dark .page-heading h1 {
+    color: var(--color-surface);
+}
+
+.section-band--dark .page-heading p {
+    color: rgb(255 255 255 / 92%);
+}
+
 .page-image {
     position: relative;
     overflow: hidden;
@@ -479,16 +496,16 @@
     grid-template-columns: auto 1fr;
     align-items: start;
     gap: 16px;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid rgb(15 23 42 / 14%);
     padding: 20px 0;
 }
 
 .profile-advantage-item:first-child {
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid rgb(15 23 42 / 14%);
 }
 
 .profile-advantage-item__num {
-    color: var(--color-brand);
+    color: var(--color-brand-red);
     font-size: 1.75rem;
     font-weight: 800;
     line-height: 1;
@@ -599,12 +616,12 @@
 .service-item {
     display: grid;
     gap: 16px;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid rgb(15 23 42 / 14%);
     padding: 20px 0;
 }
 
 .service-item:first-child {
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid rgb(15 23 42 / 14%);
 }
 
 .service-item__image {
@@ -961,6 +978,10 @@
     object-fit: cover;
 }
 
+.products-photo-placeholder {
+    aspect-ratio: 1 / 1;
+}
+
 .ribbon-copy {
     padding: 8px 4px 12px;
 }
@@ -1064,27 +1085,6 @@
     padding-top: 16px;
     color: var(--color-surface);
     font-size: 0.8rem;
-}
-
-.floating-whatsapp {
-    position: fixed;
-    z-index: 35;
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    display: grid;
-    width: 56px;
-    height: 56px;
-    place-items: center;
-    border: 2px solid var(--color-surface);
-    border-radius: 50%;
-    background: var(--color-whatsapp);
-    color: var(--color-ink);
-    box-shadow: 0 4px 14px rgb(15 23 42 / 22%);
-    transition: opacity 180ms ease, transform 180ms ease, filter 160ms ease;
-}
-
-.floating-whatsapp:hover {
-    filter: brightness(0.94);
 }
 
 @media (min-width: 640px) {

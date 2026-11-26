@@ -4,14 +4,14 @@
 @section('meta_description', 'Jual aki GS Astra, Yuasa, Delkor, Amaron, Varta, Furukawa, Solite, G-Force, Massiv XP, dan Faster bergaransi resmi hingga 12 bulan. Antar pasang gratis 24 jam Banjarmasin Kota dan terima tukar tambah aki lama.')
 
 @section('content')
-    <x-section class="page-heading-band" bg="surface" padding="compact" aria-labelledby="products-heading">
+    <x-section class="page-heading-band" bg="brand" padding="compact" aria-labelledby="products-heading">
         <div class="page-heading">
             <h1 id="products-heading">Layanan &amp; Produk</h1>
             <p>Pilihan aki mobil, motor, dan industri bergaransi resmi hingga 12 bulan. Buka setiap hari 09.00-18.00 dengan antar pasang gratis 24 jam area Banjarmasin Kota serta tukar tambah aki lama.</p>
         </div>
     </x-section>
 
-    <x-section class="service-section" bg="surface-alt" aria-labelledby="services-heading">
+    <x-section class="service-section" bg="surface" aria-labelledby="services-heading">
         <h2 id="services-heading">Layanan</h2>
         <ul class="service-list">
             @foreach ($site['services'] as $service)
@@ -33,7 +33,7 @@
         </ul>
     </x-section>
 
-    <x-section class="product-section" bg="surface" aria-labelledby="category-heading">
+    <x-section class="product-section" bg="surface-alt" aria-labelledby="category-heading">
         <h2 id="category-heading">Kategori aki</h2>
         <div class="product-grid">
             @foreach ($site['categories'] as $category)
@@ -58,7 +58,7 @@
         </div>
     </x-section>
 
-    <x-section id="merek" class="product-section" bg="surface-alt" aria-labelledby="brands-heading">
+    <x-section id="merek" class="product-section" bg="surface" aria-labelledby="brands-heading">
         <h2 id="brands-heading">Merek aki yang tersedia</h2>
         <p class="mt-2 max-w-[66ch] text-ink-muted">
             Pilihan aki basah, kering (MF), EFB, dan AGM untuk mobil Jepang, Eropa, motor, serta kebutuhan komersial di Banjarmasin.

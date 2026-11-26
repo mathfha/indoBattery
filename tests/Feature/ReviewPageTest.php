@@ -23,7 +23,7 @@ class ReviewPageTest extends TestCase
             ->assertSee('Toyota Avanza')
             ->assertSee('GS Astra Hybrid / MF')
             ->assertSee('images/storefront/intro-technician.webp')
-            ->assertSee('images/storefront/intro-print-check.webp')
+            ->assertDontSee('Keluhan:')
             ->assertSee('Sudah pernah ganti atau cek aki di INDOBATTERY?')
             ->assertSee('Kirim ulasan via WhatsApp');
     }

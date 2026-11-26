@@ -22,7 +22,12 @@
         </h1>
         <p>{{ $site['home']['hero_description'] }}</p>
         <div class="hero-actions">
-            <a class="action-button action-button--yellow gap-2" href="#kontak">
+            <a
+                class="action-button action-button--whatsapp gap-2"
+                href="{{ $site['store']['whatsapp_url'] }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 <x-whatsapp-icon size="h-[18px] w-[18px]" />
                 <span>Chat WhatsApp</span>
             </a>

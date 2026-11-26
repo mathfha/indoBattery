@@ -17,7 +17,12 @@
         </nav>
 
         <div class="site-header__actions">
-            <a class="header-chat gap-1.5" href="#kontak">
+            <a
+                class="header-chat gap-1.5"
+                href="{{ $site['store']['whatsapp_url'] }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 <x-whatsapp-icon size="h-4 w-4" />
                 <span>Chat WhatsApp</span>
             </a>
@@ -54,7 +59,12 @@
         <a href="{{ route('products') }}" @if (request()->routeIs('products')) aria-current="page" @endif>Layanan &amp; Produk</a>
         <a href="{{ route('warranty') }}" @if (request()->routeIs('warranty')) aria-current="page" @endif>Cek Garansi</a>
         <a href="{{ route('reviews') }}" @if (request()->routeIs('reviews')) aria-current="page" @endif>Ulasan</a>
-        <a class="menu-dialog__chat gap-2" href="#kontak">
+        <a
+            class="menu-dialog__chat gap-2"
+            href="{{ $site['store']['whatsapp_url'] }}"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
             <x-whatsapp-icon size="h-[18px] w-[18px]" />
             <span>Chat WhatsApp</span>
         </a>

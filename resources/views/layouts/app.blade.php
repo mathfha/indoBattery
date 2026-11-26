@@ -33,6 +33,5 @@
         </main>
 
         @include('components.site-footer')
-        @include('components.floating-whatsapp')
     </body>
 </html>

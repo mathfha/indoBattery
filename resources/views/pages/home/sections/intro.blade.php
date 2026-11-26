@@ -1,7 +1,7 @@
 <x-section
     id="pengantar"
     class="intro-panel"
-    bg="ink"
+    bg="brand-dark"
     padding="intro"
     inner-class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
     data-photo-strip

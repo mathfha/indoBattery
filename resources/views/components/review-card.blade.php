@@ -19,22 +19,11 @@
         'flex flex-col gap-4' => ! $featured,
     ])>
         <div class="flex flex-col gap-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                <span class="text-brand">{{ $review['service'] }}</span>
-                @if (! empty($review['time_context']))
-                    <span class="text-ink-muted">{{ $review['time_context'] }}</span>
-                @endif
-            </div>
+            <span class="text-xs font-bold text-brand">{{ $review['service'] }}</span>
 
             @if (! empty($review['vehicle']) || ! empty($review['battery']))
                 <p class="text-xs font-medium text-ink-muted">
                     {{ collect([$review['vehicle'] ?? null, $review['battery'] ?? null])->filter()->implode(' · ') }}
-                </p>
-            @endif
-
-            @if (! empty($review['problem']))
-                <p class="border-l-2 border-accent pl-3 text-xs font-bold text-ink">
-                    Keluhan: <span class="font-normal text-ink-muted">{{ $review['problem'] }}</span>
                 </p>
             @endif
 

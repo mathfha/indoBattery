@@ -35,21 +35,23 @@ Tulis ulang ke konfigurasi Tailwind sesuai versi yang terpasang (v4: blok `@them
   --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand: #1D4ED8;        /* utama */
-  --color-brand-dark: #1E40AF;   /* hover, area gelap */
-  --color-brand-tint: #EFF6FF;   /* latar tipis */
-  --color-accent: #FACC15;       /* kuning, penekanan */
-  --color-accent-tint: #FEF9C3;
-  --color-alert: #DC2626;        /* merah, aksen kecil dan error */
-  --color-ink: #0F172A;          /* teks utama */
-  --color-ink-muted: #475569;    /* teks pendukung */
-  --color-line: #E2E8F0;         /* border */
-  --color-surface: #FFFFFF;
+  --color-brand: #1D4ED8;          /* biru utama */
+  --color-brand-dark: #1E40AF;     /* biru gelap */
+  --color-brand-tint: #EFF6FF;     /* biru lembut hover/fokus */
+  --color-brand-red: #B91C1C;      /* merah utama */
+  --color-brand-red-dark: #991B1B; /* merah gelap untuk footer & band gelap */
+  --color-accent: #F5BE2E;         /* kuning, penekanan */
+  --color-accent-tint: #FEF9C3;    /* kuning tipis */
+  --color-alert: #DC2626;          /* merah, pesan error & status habis */
+  --color-ink: #0F172A;            /* teks utama */
+  --color-ink-muted: #475569;      /* teks pendukung */
+  --color-line: #E2E8F0;           /* border */
+  --color-surface: #FFFFFF;        /* latar section & kartu putih bersih */
   --color-surface-alt: #F8FAFC;
-  --color-ok: #15803D;           /* status Aktif */
+  --color-ok: #15803D;             /* status Aktif */
   --color-ok-tint: #DCFCE7;
   --color-alert-tint: #FEE2E2;
-  --color-whatsapp: #25D366;     /* hanya tombol WhatsApp */
+  --color-whatsapp: #25D366;       /* hanya tombol WhatsApp */
 }
 ```
 
@@ -57,11 +59,11 @@ Tulis ulang ke konfigurasi Tailwind sesuai versi yang terpasang (v4: blok `@them
 
 | Warna | Dipakai untuk | Tidak boleh |
 |---|---|---|
-| Biru `brand` | Tombol utama, judul penting, navbar aktif, band Cek Garansi | Latar semua section |
-| Kuning `accent` | Satu sorotan per layar: kata kunci di hero, band ajakan WhatsApp, fokus di atas latar biru | Teks di atas latar putih (kontras rendah), banyak titik kecil |
-| Merah `alert` | Status Habis, pesan error, satu aksen kecil | Latar besar, tombol utama |
-| Hijau `ok` | Status Aktif saja | Dekorasi |
-| Hijau WhatsApp | Tombol WhatsApp saja | Elemen lain |
+| Biru `brand` & `brand-dark` | Judul halaman, band Cek Garansi, band pengantar, band ajakan WhatsApp, tombol utama | Dicampur gradasi ungu |
+| Merah `brand-red` & `brand-red-dark` | Footer (`brand-red-dark`), band alur layanan, penomoran keunggulan, logo `INDO` | Menurunkan kontras teks (pakai putih atau kuning di atas merah gelap) |
+| Kuning `accent` | Garis pemisah header/footer, sorotan hero, band ulasan, tombol di atas biru | Teks kuning tipis di atas latar putih |
+| Putih `surface` & `surface-alt` | Latar konten/kartu agar nyaman dibaca di antara band biru, kuning, dan merah | Memakai warna pastel krem pucat |
+| Hijau `ok` & `whatsapp` | Status Aktif (`ok`) dan tombol WhatsApp (`whatsapp`) saja | Elemen dekorasi |
 
 Kontras yang harus terjaga: teks `ink` di atas putih dan kuning, teks putih di atas `brand`, teks kuning hanya di atas `brand` atau `brand-dark` dan hanya untuk ukuran besar atau tebal.
 

@@ -1,5 +1,5 @@
 <x-section
-    bg="surface-alt"
+    bg="surface"
     inner-class="grid gap-8 lg:grid-cols-[1fr_1.45fr] lg:items-start lg:gap-16"
     aria-labelledby="advantages-heading"
 >

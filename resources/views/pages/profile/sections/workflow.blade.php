@@ -1,4 +1,4 @@
-<x-section bg="brand" aria-labelledby="workflow-heading">
+<x-section bg="brand-red" aria-labelledby="workflow-heading">
     <div class="max-w-[68ch]">
         <h2 id="workflow-heading">Cara kerja layanan di toko &amp; 24 jam</h2>
         <p class="mt-3 text-white/90">

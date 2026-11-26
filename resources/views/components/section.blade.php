@@ -11,8 +11,11 @@
         'ink' => 'section-band--dark bg-ink text-white',
         'brand' => 'section-band--dark bg-brand text-white',
         'brand-dark' => 'section-band--dark bg-brand-dark text-white',
+        'brand-red' => 'section-band--dark bg-brand-red text-white',
+        'brand-red-dark' => 'section-band--dark bg-brand-red-dark text-white',
         'brand-tint' => 'bg-brand-tint text-ink',
         'accent' => 'bg-accent text-ink',
+        'accent-tint' => 'bg-accent-tint text-ink',
     ];
 
     $paddings = [

@@ -1,9 +1,9 @@
-<footer id="kontak" class="site-footer w-full bg-ink text-white">
-    <div class="mx-auto w-full max-w-[1200px] px-5 pt-12 pb-24 lg:px-6 lg:pt-16 lg:pb-24">
+<footer id="kontak" class="site-footer w-full bg-brand-red-dark text-white">
+    <div class="mx-auto w-full max-w-[1200px] px-5 py-12 lg:px-6 lg:py-14">
         <div class="site-footer__main">
             <div>
-                <a class="site-footer__logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
-                    <x-brand-logo variant="dark" />
+                <a class="site-footer__logo inline-flex rounded-[8px] bg-surface px-3 py-1.5" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
+                    <x-brand-logo />
                 </a>
                 <p class="site-footer__city">{{ $site['store']['city'] }}</p>
             </div>
@@ -13,7 +13,7 @@
                 <p><strong>Jam buka</strong><span>{{ $site['store']['hours'] }}</span></p>
                 <p>
                     <strong>Telepon dan WhatsApp</strong>
-                    <span>{{ $site['store']['phone'] }}</span>
+                    <span><a class="underline decoration-white/40 underline-offset-4 hover:text-accent" href="tel:+6282395128078">{{ $site['store']['phone'] }}</a></span>
                     <span>{{ $site['store']['contact_note'] }}</span>
                 </p>
             </address>

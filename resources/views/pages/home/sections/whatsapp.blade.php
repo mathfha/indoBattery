@@ -5,7 +5,12 @@
     aria-labelledby="contact-heading"
 >
     <h2 id="contact-heading">{{ $site['home']['contact_heading'] }}</h2>
-    <a class="action-button action-button--whatsapp gap-2" href="#kontak">
+    <a
+        class="action-button action-button--whatsapp gap-2"
+        href="{{ $site['store']['whatsapp_url'] }}"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
         <x-whatsapp-icon size="h-[18px] w-[18px]" />
         <span>Chat WhatsApp</span>
     </a>

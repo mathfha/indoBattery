@@ -4,14 +4,14 @@
 @section('meta_description', 'Cek status dan masa berlaku garansi resmi pembelian aki INDOBATTERY di Banjarmasin secara online dengan kode garansi.')
 
 @section('content')
-    <x-section bg="surface" padding="compact" aria-labelledby="warranty-heading">
+    <x-section bg="brand" padding="compact" aria-labelledby="warranty-heading">
         <div class="page-heading">
             <h1 id="warranty-heading">Cek Garansi</h1>
             <p>Masukkan kode contoh di bawah untuk melihat tampilan hasil. Data ini hanya pratinjau, bukan catatan garansi toko.</p>
         </div>
     </x-section>
 
-    <x-section bg="surface" aria-label="Form cek garansi contoh">
+    <x-section bg="surface-alt" aria-label="Form cek garansi contoh">
         <div class="warranty-lookup rounded-[12px] border border-line bg-surface p-5 sm:p-8 lg:max-w-[900px]">
             <form class="warranty-form" method="POST" action="{{ route('warranty.check') }}" data-warranty-form>
                 @csrf
@@ -81,4 +81,6 @@
             @endif
         </div>
     </x-section>
+
+    @include('pages.home.sections.whatsapp')
 @endsection

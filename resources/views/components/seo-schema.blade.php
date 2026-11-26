@@ -5,6 +5,7 @@
         'name' => $site['store']['name'],
         'description' => $site['home']['hero_description'],
         'url' => url('/'),
+        'telephone' => '+62-823-9512-8078',
         'image' => asset('images/storefront/storefront-exterior.webp'),
         'address' => [
             '@type' => 'PostalAddress',

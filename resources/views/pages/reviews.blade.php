@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Ulasan Pelanggan Toko Aki INDOBATTERY Banjarmasin')
-@section('meta_description', 'Pengalaman penggantian, perawatan, jamper, dan antar pasang aki 24 jam di INDOBATTERY Banjarmasin lengkap dengan detail kendaraan dan tipe aki.')
+@section('meta_description', 'Kesan singkat dan komentar positif pelanggan setelah ganti, cek, dan antar pasang aki 24 jam di INDOBATTERY Banjarmasin.')
 
 @php
     $featuredReview = $reviews[0] ?? null;
@@ -9,10 +9,10 @@
 @endphp
 
 @section('content')
-    <x-section bg="surface" padding="compact" aria-labelledby="reviews-heading">
+    <x-section bg="brand" padding="compact" aria-labelledby="reviews-heading">
         <div class="page-heading">
             <h1 id="reviews-heading">Ulasan pelanggan</h1>
-            <p>Pengalaman layanan ganti aki mobil, motor, niaga, hingga perawatan darurat 24 jam di Banjarmasin—lengkap dengan keluhan awal, pengecekan teknisi, dan tipe aki yang dipasang.</p>
+            <p>Kesan singkat pelanggan setelah menggunakan layanan cek, ganti, dan antar pasang aki di INDOBATTERY Banjarmasin.</p>
         </div>
     </x-section>
 
@@ -80,7 +80,7 @@
         @endif
     </x-section>
 
-    <x-section bg="brand" inner-class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center" aria-labelledby="reviews-cta-heading">
+    <x-section bg="brand-dark" inner-class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center" aria-labelledby="reviews-cta-heading">
         <div class="max-w-[60ch]">
             <h2 id="reviews-cta-heading">Sudah pernah ganti atau cek aki di INDOBATTERY?</h2>
             <p class="mt-3 text-white/90">
@@ -88,7 +88,12 @@
             </p>
         </div>
         <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a class="action-button action-button--yellow gap-2" href="#kontak">
+            <a
+                class="action-button action-button--whatsapp gap-2"
+                href="{{ $site['store']['whatsapp_review_url'] }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 <x-whatsapp-icon size="h-[18px] w-[18px]" />
                 <span>Kirim ulasan via WhatsApp</span>
             </a>
