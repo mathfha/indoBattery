@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="@yield('meta_description', 'Informasi produk aki mobil, motor, dan industri INDOBATTERY di Banjarmasin.')">
         <title>@yield('title', 'INDOBATTERY | Toko aki di Banjarmasin')</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo/indobattery-mark.svg') }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-surface-alt font-sans text-base leading-relaxed text-ink antialiased">

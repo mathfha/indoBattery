@@ -1,7 +1,7 @@
 <header class="site-header">
     <div class="site-header__inner">
         <a class="site-logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
-            INDOBATTERY
+            <x-brand-logo />
         </a>
 
         <nav class="site-nav" aria-label="Navigasi utama">
@@ -32,7 +32,9 @@
 
 <dialog id="menu-ponsel" class="menu-dialog" aria-label="Menu navigasi" data-mobile-menu>
     <div class="menu-dialog__header">
-        <a class="site-logo" href="{{ route('home') }}">INDOBATTERY</a>
+        <a class="site-logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
+            <x-brand-logo />
+        </a>
         <button class="menu-close" type="button" aria-label="Tutup menu" data-mobile-menu-close>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>

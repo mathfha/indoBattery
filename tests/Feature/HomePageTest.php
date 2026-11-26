@@ -15,6 +15,9 @@ class HomePageTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('<html lang="id">', false)
+            ->assertSee('images/logo/indobattery-mark.svg')
+            ->assertSee('brand-logo__mark')
+            ->assertSee('brand-logo--dark')
             ->assertSee('<h1', false)
             ->assertSee('Jual aki mobil dan motor di')
             ->assertSee('Banjarmasin')
@@ -74,12 +77,16 @@ class HomePageTest extends TestCase
             ->assertSee('Layanan antar pasang 24 jam')
             ->assertSee('Strum aki')
             ->assertSee('Jamper aki')
+            ->assertSee('images/service/perawatan-aki.webp')
+            ->assertSee('images/service/antar-pasang-24-jam.webp')
+            ->assertSee('images/service/strum-aki.webp')
+            ->assertSee('images/service/jamper-aki.webp')
             ->assertSee('Aki mobil')
             ->assertSee('Aki motor')
             ->assertSee('Aki industri')
-            ->assertSee('images/dummy/batteries/car.svg')
+            ->assertSee('images/products/aki-mobil.webp')
             ->assertSee('images/dummy/batteries/motorcycle.svg')
-            ->assertSee('images/dummy/batteries/industrial.svg')
+            ->assertSee('images/products/aki-industri.webp')
             ->assertSee('FOTO DUMMY')
             ->assertDontSee('Aki mobil 12V 45Ah');
 

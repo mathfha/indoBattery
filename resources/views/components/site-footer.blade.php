@@ -1,7 +1,9 @@
 <footer id="kontak" class="site-footer">
     <div class="site-footer__main">
         <div>
-            <a class="site-footer__logo" href="{{ route('home') }}">INDOBATTERY</a>
+            <a class="site-footer__logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
+                <x-brand-logo variant="dark" />
+            </a>
             <p class="site-footer__city">{{ $site['store']['city'] }}</p>
         </div>
 

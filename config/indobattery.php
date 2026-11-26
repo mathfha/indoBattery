@@ -26,26 +26,49 @@ return [
         'contact_heading' => 'Tanyakan kebutuhan aki Anda setelah nomor WhatsApp toko dikonfirmasi.',
     ],
     'services' => [
-        'Perawatan aki berkala',
-        'Layanan antar pasang 24 jam',
-        'Strum aki',
-        'Jamper aki',
+        [
+            'name' => 'Perawatan aki berkala',
+            'description' => 'Pemeriksaan tegangan terminal dan pembersihan kepala aki agar aliran listrik tetap stabil.',
+            'image' => 'images/service/perawatan-aki.webp',
+            'image_alt' => 'Teknisi bersarung tangan memeriksa terminal aki mobil dengan multimeter digital',
+        ],
+        [
+            'name' => 'Layanan antar pasang 24 jam',
+            'description' => 'Pengantaran dan pemasangan aki di lokasi sesuai ketersediaan teknisi.',
+            'image' => 'images/service/antar-pasang-24-jam.webp',
+            'image_alt' => 'Teknisi memasang aki baru di ruang mesin mobil pada malam hari di bawah lampu kerja',
+        ],
+        [
+            'name' => 'Strum aki',
+            'description' => 'Pengisian ulang daya aki dengan charger bengkel yang dipantau berkala.',
+            'image' => 'images/service/strum-aki.webp',
+            'image_alt' => 'Aki mobil di meja bengkel terhubung dengan klem merah dan hitam pada unit charger',
+        ],
+        [
+            'name' => 'Jamper aki',
+            'description' => 'Bantuan jumper aki kendaraan dengan penjepit kabel yang terpasang ke terminal positif dan titik massa.',
+            'image' => 'images/service/jamper-aki.webp',
+            'image_alt' => 'Dua mobil berhadapan dengan kap mesin terbuka terhubung kabel jumper',
+        ],
     ],
     'categories' => [
         [
             'name' => 'Aki mobil',
-            'image' => 'images/dummy/batteries/car.svg',
-            'image_alt' => 'Ilustrasi dummy aki mobil',
+            'image' => 'images/products/aki-mobil.webp',
+            'image_alt' => 'Aki mobil 12V maintenance-free tampak tiga perempat di studio',
+            'is_dummy' => false,
         ],
         [
             'name' => 'Aki motor',
             'image' => 'images/dummy/batteries/motorcycle.svg',
             'image_alt' => 'Ilustrasi dummy aki motor',
+            'is_dummy' => true,
         ],
         [
             'name' => 'Aki industri',
-            'image' => 'images/dummy/batteries/industrial.svg',
-            'image_alt' => 'Ilustrasi dummy aki industri',
+            'image' => 'images/products/aki-industri.webp',
+            'image_alt' => 'Dua aki UPS SLA di depan dan satu aki industri besar di belakang',
+            'is_dummy' => false,
         ],
     ],
     'warranty' => [

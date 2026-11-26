@@ -28,6 +28,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandLogo(asset('images/logo/indobattery-logo.svg'))
+            ->darkModeBrandLogo(asset('images/logo/indobattery-logo-dark.svg'))
+            ->brandLogoHeight('1.6rem')
+            ->favicon(asset('images/logo/indobattery-mark.svg'))
             ->colors([
                 'primary' => Color::hex('#1D4ED8'),
             ])
