@@ -1,4 +1,10 @@
-<section id="produk" class="home-panel products-panel" aria-labelledby="products-heading">
+<x-section
+    id="produk"
+    class="products-panel"
+    bg="surface"
+    inner-class="grid items-center gap-6 sm:grid-cols-2 lg:gap-16"
+    aria-labelledby="products-heading"
+>
     <img
         class="products-photo-placeholder"
         src="{{ asset('images/dummy/battery-products.svg') }}"
@@ -12,4 +18,4 @@
         <p>{{ $site['home']['product_description'] }}</p>
         <a class="action-button action-button--blue" href="{{ route('products') }}">Buka layanan &amp; produk</a>
     </div>
-</section>
+</x-section>

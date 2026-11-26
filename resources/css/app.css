@@ -54,12 +54,21 @@
         outline-offset: 3px;
     }
 
-    .header-chat:focus-visible {
+    .header-chat:focus-visible,
+    .menu-dialog__chat:focus-visible {
         outline-color: var(--color-ink);
     }
 
+    .site-header--overlay:not(.is-scrolled) :focus-visible {
+        outline-color: var(--color-accent);
+    }
+
+    .site-header--overlay:not(.is-scrolled) .header-chat:focus-visible {
+        outline-color: var(--color-surface);
+    }
+
     .hero-panel :focus-visible,
-    .contact-panel :focus-visible,
+    .section-band--dark :focus-visible,
     .site-footer :focus-visible {
         outline-color: var(--color-accent);
     }
@@ -72,6 +81,10 @@
     a:active,
     button:active {
         transform: translateY(1px);
+    }
+
+    dialog::backdrop {
+        background: rgb(15 23 42 / 58%);
     }
 
     dialog::backdrop {
@@ -98,17 +111,65 @@
     position: sticky;
     z-index: 40;
     top: 0;
-    background: var(--color-surface);
     border-bottom: 1px solid var(--color-line);
+    background: var(--color-surface);
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.site-header--overlay {
+    position: fixed;
+    right: 0;
+    left: 0;
+}
+
+.site-header--overlay:not(.is-scrolled) {
+    border-bottom-color: transparent;
+    background: transparent;
+}
+
+.site-header--overlay:not(.is-scrolled) .brand-logo__indo,
+.site-header--overlay:not(.is-scrolled) .brand-logo__battery {
+    color: var(--color-surface);
+}
+
+.site-header--overlay:not(.is-scrolled) .brand-logo__lid,
+.site-header--overlay:not(.is-scrolled) .brand-logo__body {
+    fill: transparent;
+    stroke: var(--color-surface);
+}
+
+.site-header--overlay:not(.is-scrolled) .brand-logo__signs {
+    stroke: var(--color-surface);
+}
+
+.site-header--overlay:not(.is-scrolled) .site-nav a {
+    color: var(--color-surface);
+}
+
+.site-header--overlay:not(.is-scrolled) .header-chat {
+    background: var(--color-accent);
+    color: var(--color-ink);
+}
+
+.site-header--overlay:not(.is-scrolled) .header-chat:hover {
+    background: var(--color-accent-dark);
+}
+
+.site-header--overlay:not(.is-scrolled) .menu-open {
+    border-color: rgb(255 255 255 / 35%);
+    background: transparent;
+    color: var(--color-surface);
+}
+
+.site-header--overlay:not(.is-scrolled) .menu-open:hover {
+    background: rgb(255 255 255 / 14%);
 }
 
 .site-header__inner {
     display: flex;
-    width: min(100% - 32px, 1440px);
     height: 68px;
     align-items: center;
     justify-content: space-between;
-    margin-inline: auto;
 }
 
 .demo-notice {
@@ -242,94 +303,117 @@
     gap: 12px;
 }
 
-.header-chat {
-    display: inline-flex;
-    min-height: 42px;
+.header-chat,
+.menu-dialog__chat {
+    display: none;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    padding: 0 12px;
+    padding: 0 18px;
     background: var(--color-brand);
     color: var(--color-surface);
-    font-size: 0.78rem;
     font-weight: 700;
     text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.header-chat {
+    display: inline-flex;
+    min-height: 42px;
+    padding-inline: 12px;
+    font-size: 0.78rem;
 }
 
 .header-chat:hover {
     background: var(--color-brand-dark);
 }
 
-.mobile-bottom-nav {
-    position: fixed;
-    z-index: 45;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-top: 1px solid var(--color-line);
+.menu-open,
+.menu-close {
+    display: inline-grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
     background: var(--color-surface);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color: var(--color-ink);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.mobile-bottom-nav a {
-    position: relative;
+.menu-open:hover,
+.menu-close:hover {
+    background: var(--color-surface-alt);
+}
+
+.menu-open svg,
+.menu-close svg {
+    width: 22px;
+    height: 22px;
+}
+
+.menu-dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(390px, 88vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+    border: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+}
+
+.menu-dialog:not([open]) {
+    display: none;
+}
+
+.menu-dialog[open] {
     display: flex;
-    min-height: 60px;
     flex-direction: column;
+}
+
+.menu-dialog__header {
+    display: flex;
+    min-height: 72px;
     align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 6px 2px;
-    color: var(--color-ink-muted);
-    font-size: 0.6875rem;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-line);
+    padding-inline: 20px;
+}
+
+.menu-dialog__nav {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 20px;
+}
+
+.menu-dialog__nav a:not(.menu-dialog__chat) {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font-size: 1.05rem;
     font-weight: 700;
-    line-height: 1.1;
     text-decoration: none;
 }
 
-.mobile-bottom-nav svg {
-    width: 22px;
-    height: 22px;
-    flex: none;
-}
-
-.mobile-bottom-nav a[aria-current='page'] {
+.menu-dialog__nav a:hover {
     color: var(--color-brand);
 }
 
-.mobile-bottom-nav a[aria-current='page']::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    width: 28px;
-    height: 3px;
-    border-radius: 0 0 3px 3px;
-    background: var(--color-accent);
-}
-
-.home-panels {
-    width: min(100%, 1472px);
-    margin-inline: auto;
-    padding: 10px 8px 0;
-}
-
-.home-panel {
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 12px;
-    border-radius: 24px;
-}
-
-.content-page {
-    width: min(100% - 24px, 1200px);
-    margin: 24px auto 56px;
+.menu-dialog__chat {
+    display: flex;
+    margin-top: 20px;
 }
 
 .page-heading {
     max-width: 760px;
-    margin: 0 0 32px;
+    margin: 0;
 }
 
 .page-heading h1 {
@@ -346,14 +430,6 @@
     max-width: 66ch;
     margin: 18px 0 0;
     color: var(--color-ink-muted);
-}
-
-.profile-detail {
-    display: grid;
-    gap: 28px;
-    border-radius: 20px;
-    background: var(--color-surface);
-    padding: 16px;
 }
 
 .page-image {
@@ -420,13 +496,8 @@
     border-radius: 12px;
 }
 
-.service-section,
-.product-section {
-    margin-top: 40px;
-}
-
-.service-section > h2,
-.product-section > h2 {
+.service-section h2,
+.product-section h2 {
     margin: 0 0 18px;
     color: var(--color-ink);
     font-size: clamp(1.5rem, 5vw, 2rem);
@@ -540,16 +611,9 @@
     width: 100%;
 }
 
-.warranty-page {
-    max-width: 900px;
-}
-
 .warranty-lookup {
     display: grid;
     gap: 24px;
-    border-radius: 20px;
-    background: var(--color-surface);
-    padding: 20px;
 }
 
 .warranty-form {
@@ -613,9 +677,9 @@
 }
 
 .review-empty {
-    min-height: 260px;
-    align-content: center;
-    background: var(--color-surface);
+    display: grid;
+    justify-items: start;
+    gap: 16px;
 }
 
 .review-empty p {
@@ -624,9 +688,11 @@
 }
 
 .hero-panel {
+    position: relative;
     display: grid;
-    min-height: min(690px, calc(100svh - 88px));
+    min-height: min(760px, 92svh);
     place-items: center;
+    overflow: hidden;
     isolation: isolate;
     background: var(--color-brand-dark);
     color: var(--color-surface);
@@ -655,14 +721,12 @@
 }
 
 .hero-shade {
-    background: rgb(15 23 42 / 68%);
+    background: linear-gradient(180deg, rgb(15 23 42 / 74%) 0%, rgb(15 23 42 / 46%) 34%, rgb(15 23 42 / 64%) 100%);
 }
 
 .hero-content {
     position: relative;
     z-index: 1;
-    width: min(100%, 1050px);
-    padding: 54px 22px 42px;
 }
 
 .hero-content h1 {
@@ -773,22 +837,13 @@
     line-height: 1.5;
 }
 
-.intro-panel {
-    display: flex;
-    min-height: 290px;
-    align-items: center;
-    background: var(--color-ink);
-    color: var(--color-surface);
-    padding: clamp(30px, 7vw, 84px);
-}
-
 .intro-panel p {
     max-width: 1000px;
     margin: 0;
-    font-size: clamp(2rem, 6.5vw, 5.2rem);
+    font-size: clamp(1.75rem, 4.8vw, 3.75rem);
     font-weight: 800;
-    letter-spacing: -0.055em;
-    line-height: 1.04;
+    letter-spacing: -0.05em;
+    line-height: 1.06;
     text-wrap: balance;
 }
 
@@ -796,17 +851,10 @@
     color: var(--color-accent);
 }
 
-.products-panel,
-.profile-panel {
-    display: grid;
-    gap: 24px;
-    background: var(--color-surface);
-    padding: 16px;
-}
-
 .products-photo-placeholder,
 .profile-photo-placeholder {
     display: grid;
+    width: 100%;
     min-height: 230px;
     aspect-ratio: 4 / 3;
     place-items: center;
@@ -843,16 +891,6 @@
     width: 100%;
 }
 
-.warranty-panel {
-    display: grid;
-    min-height: 350px;
-    place-items: center;
-    background: var(--color-brand);
-    color: var(--color-surface);
-    padding: 42px 24px;
-    text-align: center;
-}
-
 .warranty-panel .ribbon-copy {
     max-width: 800px;
     padding: 0;
@@ -864,19 +902,6 @@
 
 .warranty-panel .action-button {
     width: auto;
-}
-
-.profile-panel {
-    background: var(--color-surface-alt);
-}
-
-.reviews-panel {
-    display: flex;
-    min-height: 340px;
-    align-items: center;
-    background: var(--color-accent);
-    color: var(--color-ink);
-    padding: clamp(28px, 6vw, 72px);
 }
 
 .reviews-panel .ribbon-copy {
@@ -892,16 +917,6 @@
     width: auto;
 }
 
-.contact-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    background: var(--color-brand-dark);
-    color: var(--color-surface);
-    padding: clamp(30px, 6vw, 72px);
-}
-
 .contact-panel h2 {
     max-width: 900px;
     font-size: clamp(2rem, 5.5vw, 4.25rem);
@@ -910,15 +925,6 @@
 
 .contact-panel .action-button {
     width: 100%;
-}
-
-.site-footer {
-    width: min(calc(100% - 16px), 1456px);
-    margin: 20px auto 12px;
-    border-radius: 24px;
-    background: var(--color-ink);
-    color: var(--color-surface);
-    padding: 30px 24px calc(100px + env(safe-area-inset-bottom, 0px));
 }
 
 .site-footer__main {
@@ -975,7 +981,7 @@
     position: fixed;
     z-index: 35;
     right: 16px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom));
     display: grid;
     width: 56px;
     height: 56px;
@@ -996,30 +1002,6 @@
 }
 
 @media (min-width: 640px) {
-    .home-panels {
-        padding-inline: 16px;
-    }
-
-    .hero-content {
-        padding-inline: 40px;
-    }
-
-    .content-page {
-        width: min(100% - 48px, 1200px);
-        margin-block: 48px 80px;
-    }
-
-    .page-heading {
-        margin-bottom: 40px;
-    }
-
-    .profile-detail {
-        align-items: center;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(24px, 5vw, 64px);
-        padding: clamp(24px, 5vw, 56px);
-    }
-
     .service-item {
         align-items: center;
         grid-template-columns: minmax(220px, 280px) 1fr;
@@ -1030,22 +1012,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .warranty-lookup {
-        padding: clamp(24px, 5vw, 48px);
-    }
-
     .warranty-form .action-button {
         width: auto;
         min-width: 200px;
-    }
-
-    .products-panel,
-    .profile-panel {
-        min-height: 430px;
-        align-items: center;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(24px, 5vw, 72px);
-        padding: clamp(28px, 5vw, 64px);
     }
 
     .products-photo-placeholder {
@@ -1078,20 +1047,10 @@
         width: auto;
     }
 
-    .contact-panel {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-
     .contact-panel .action-button {
         flex: 0 0 auto;
         width: auto;
         min-width: 190px;
-    }
-
-    .site-footer {
-        padding: 40px 40px calc(112px + env(safe-area-inset-bottom, 0px));
     }
 
     .site-footer__main {
@@ -1108,7 +1067,6 @@
 
 @media (min-width: 1024px) {
     .site-header__inner {
-        width: min(100% - 48px, 1440px);
         height: 76px;
     }
 
@@ -1123,20 +1081,8 @@
         font-size: 0.875rem;
     }
 
-    .mobile-bottom-nav {
+    .menu-open {
         display: none;
-    }
-
-    .floating-whatsapp {
-        bottom: max(16px, env(safe-area-inset-bottom));
-    }
-
-    .site-footer {
-        padding: 40px 40px 88px;
-    }
-
-    .home-panels {
-        padding: 14px 20px 0;
     }
 
     .product-grid {
@@ -1148,32 +1094,9 @@
         width: auto;
     }
 
-    .home-panel {
-        margin-bottom: 18px;
-        border-radius: 28px;
-    }
-
-    .hero-content {
-        padding-block: 70px;
-    }
-
     .hero-details {
         gap: 8px 28px;
         font-size: 0.9rem;
-    }
-
-    .products-panel,
-    .profile-panel {
-        min-height: 560px;
-        padding: 56px clamp(56px, 9vw, 132px);
-    }
-
-    .warranty-panel {
-        min-height: 420px;
-    }
-
-    .reviews-panel {
-        min-height: 400px;
     }
 
     .site-footer__main {
@@ -1190,10 +1113,6 @@
 }
 
 @media (max-width: 420px) {
-    .site-header__inner {
-        width: calc(100% - 24px);
-    }
-
     .brand-logo {
         gap: 3px;
         font-size: 1.04rem;
@@ -1206,18 +1125,6 @@
 
     .site-header__actions {
         gap: 8px;
-    }
-
-    .home-panels {
-        padding-inline: 6px;
-    }
-
-    .home-panel {
-        border-radius: 21px;
-    }
-
-    .hero-content {
-        padding-inline: 16px;
     }
 
     .hero-content h1 {

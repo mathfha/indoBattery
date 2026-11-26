@@ -1,4 +1,10 @@
-<section id="profil" class="home-panel profile-panel" aria-labelledby="profile-heading">
+<x-section
+    id="profil"
+    class="profile-panel"
+    bg="surface-alt"
+    inner-class="grid items-center gap-6 sm:grid-cols-2 lg:gap-16"
+    aria-labelledby="profile-heading"
+>
     <img
         class="profile-photo-placeholder"
         src="{{ asset('images/storefront/storefront-exterior.webp') }}"
@@ -12,4 +18,4 @@
         <p>{{ $site['home']['profile_description'] }}</p>
         <a class="action-button action-button--outline-blue" href="{{ route('profile') }}">Lihat profil dan lokasi</a>
     </div>
-</section>
+</x-section>

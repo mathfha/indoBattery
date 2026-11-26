@@ -1,10 +1,10 @@
-<section id="beranda" class="home-panel hero-panel" aria-labelledby="hero-heading">
+<section id="beranda" class="hero-panel w-full" aria-labelledby="hero-heading">
     <picture class="hero-photo">
         <source
             media="(min-width: 640px)"
             srcset="{{ asset('images/storefront/hero-interior-desktop.webp') }}"
-            width="768"
-            height="432"
+            width="1365"
+            height="768"
         >
         <img
             class="hero-photo__image"
@@ -16,7 +16,7 @@
         >
     </picture>
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-content">
+    <div class="hero-content mx-auto w-full max-w-[1200px] px-5 pt-[104px] pb-12 lg:px-6 lg:pt-[120px] lg:pb-[70px]">
         <h1 id="hero-heading">
             Jual aki mobil dan motor di <span>Banjarmasin</span>
         </h1>

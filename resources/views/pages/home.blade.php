@@ -4,8 +4,13 @@
 @section('meta_description', 'INDOBATTERY menjual aki mobil, aki motor, dan aki industri di Banjarmasin.')
 
 @section('content')
-    <div class="home-panels">
-        @include('pages.home.sections.hero')
+    @include('pages.home.sections.hero')
+
+    @if ($site['demo_mode'])
+        <p class="demo-notice" role="note">{{ $site['notice'] }}</p>
+    @endif
+
+    <div class="w-full">
         @include('pages.home.sections.intro')
         @include('pages.home.sections.products')
         @include('pages.home.sections.warranty')

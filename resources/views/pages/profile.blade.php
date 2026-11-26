@@ -4,60 +4,65 @@
 @section('meta_description', 'Contoh informasi profile dan kontak INDOBATTERY di Banjarmasin.')
 
 @section('content')
-    <div class="content-page">
-        <section class="page-heading" aria-labelledby="profile-heading">
+    <x-section bg="surface" padding="compact" aria-labelledby="profile-heading">
+        <div class="page-heading">
             <h1 id="profile-heading">Tentang INDOBATTERY</h1>
             <p>{{ $site['store']['profile'] }}</p>
-        </section>
+        </div>
+    </x-section>
 
-        <section class="profile-detail" aria-label="Informasi toko">
-            <figure class="page-image">
-                <img
-                    src="{{ asset('images/service/battery-installation.webp') }}"
-                    alt="Mobil dengan kap mesin terbuka, kotak aki dan perlengkapan kerja di lantai"
-                    width="640"
-                    height="800"
-                    loading="lazy"
-                >
-            </figure>
+    <x-section
+        class="profile-detail"
+        bg="surface-alt"
+        inner-class="grid gap-7 sm:grid-cols-2 sm:items-center lg:gap-16"
+        aria-label="Informasi toko"
+    >
+        <figure class="page-image">
+            <img
+                src="{{ asset('images/service/battery-installation.webp') }}"
+                alt="Mobil dengan kap mesin terbuka, kotak aki dan perlengkapan kerja di lantai"
+                width="640"
+                height="800"
+                loading="lazy"
+            >
+        </figure>
 
-            <div class="profile-detail__copy">
-                <h2>Alamat dan jam buka</h2>
-                <dl class="store-facts">
-                    <div>
-                        <dt>Alamat</dt>
-                        <dd>{{ $site['store']['address'] }}</dd>
-                    </div>
-                    <div>
-                        <dt>Jam buka</dt>
-                        <dd>{{ $site['store']['hours'] }}</dd>
-                    </div>
-                    <div>
-                        <dt>Telepon dan WhatsApp</dt>
-                        <dd>{{ $site['store']['phone'] }}</dd>
-                        <dd>{{ $site['store']['contact_note'] }}</dd>
-                    </div>
-                </dl>
-                <iframe
-                    class="store-map"
-                    src="{{ $site['store']['maps_embed_url'] }}"
-                    title="Peta lokasi INDOBATTERY di Banjar Indah Permai, Banjarmasin"
-                    width="600"
-                    height="450"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                ></iframe>
-                <a
-                    class="action-button action-button--outline-blue"
-                    href="{{ $site['store']['maps_url'] }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Buka petunjuk arah di Google Maps
-                </a>
-                <a class="action-button action-button--blue" href="{{ route('products') }}">Lihat layanan &amp; produk</a>
-            </div>
-        </section>
-    </div>
+        <div class="profile-detail__copy">
+            <h2>Alamat dan jam buka</h2>
+            <dl class="store-facts">
+                <div>
+                    <dt>Alamat</dt>
+                    <dd>{{ $site['store']['address'] }}</dd>
+                </div>
+                <div>
+                    <dt>Jam buka</dt>
+                    <dd>{{ $site['store']['hours'] }}</dd>
+                </div>
+                <div>
+                    <dt>Telepon dan WhatsApp</dt>
+                    <dd>{{ $site['store']['phone'] }}</dd>
+                    <dd>{{ $site['store']['contact_note'] }}</dd>
+                </div>
+            </dl>
+            <iframe
+                class="store-map"
+                src="{{ $site['store']['maps_embed_url'] }}"
+                title="Peta lokasi INDOBATTERY di Banjar Indah Permai, Banjarmasin"
+                width="600"
+                height="450"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+            ></iframe>
+            <a
+                class="action-button action-button--outline-blue"
+                href="{{ $site['store']['maps_url'] }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Buka petunjuk arah di Google Maps
+            </a>
+            <a class="action-button action-button--blue" href="{{ route('products') }}">Lihat layanan &amp; produk</a>
+        </div>
+    </x-section>
 @endsection

@@ -14,7 +14,7 @@ return [
         'hours' => 'Senin-Sabtu, 08.00-17.00',
         'phone' => '08xx-xxxx-xxxx',
         'contact_note' => 'Nomor contoh, belum dapat dihubungi.',
-        'intro' => 'Contoh profil: INDOBATTERY menjual aki mobil, aki motor, dan aki industri di Banjarmasin.',
+        'intro' => 'Aki mobil, motor, dan industri di Banjarmasin.',
         'profile' => 'INDOBATTERY adalah toko aki di Banjarmasin. Toko ini menjual aki mobil, aki motor, dan aki industri. Teks profil ini hanya contoh dan perlu disesuaikan dengan cerita toko yang sebenarnya.',
     ],
     'home' => [
@@ -24,6 +24,32 @@ return [
         'profile_description' => 'Teks profil dan alamat berikut hanya contoh untuk pratinjau.',
         'review_description' => 'Bagian ulasan akan diisi setelah tersedia ulasan asli dan izin untuk menampilkannya.',
         'contact_heading' => 'Tanyakan kebutuhan aki Anda setelah nomor WhatsApp toko dikonfirmasi.',
+        'intro_gallery' => [
+            [
+                'image' => 'images/storefront/intro-service.webp',
+                'alt' => 'Mobil pelanggan dengan pelat INDOBATTERY dan perlengkapan cek aki Delkor',
+            ],
+            [
+                'image' => 'images/storefront/intro-technician.webp',
+                'alt' => 'Teknisi INDOBATTERY siap pasang aki mobil di lokasi pelanggan',
+            ],
+            [
+                'image' => 'images/storefront/intro-lounge.webp',
+                'alt' => 'Ruang tunggu pelanggan dan rak aki GS di toko INDOBATTERY',
+            ],
+            [
+                'image' => 'images/storefront/intro-racks-fb.webp',
+                'alt' => 'Rak stok aki Furukawa Battery dan aki motor di toko INDOBATTERY',
+            ],
+            [
+                'image' => 'images/storefront/intro-racks-solite.webp',
+                'alt' => 'Rak aki Solite, G-Force, Massiv XP, dan air aki di toko INDOBATTERY',
+            ],
+            [
+                'image' => 'images/storefront/intro-car-m3.webp',
+                'alt' => 'Layanan pemasangan aki mobil di Banjarmasin dengan pelat INDOBATTERY',
+            ],
+        ],
     ],
     'services' => [
         [

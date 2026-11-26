@@ -4,13 +4,15 @@
 @section('meta_description', 'Contoh pengecekan kode garansi aki INDOBATTERY.')
 
 @section('content')
-    <div class="content-page warranty-page">
-        <section class="page-heading" aria-labelledby="warranty-heading">
+    <x-section bg="surface" padding="compact" aria-labelledby="warranty-heading">
+        <div class="page-heading">
             <h1 id="warranty-heading">Cek Garansi</h1>
             <p>Masukkan kode contoh di bawah untuk melihat tampilan hasil. Data ini hanya pratinjau, bukan catatan garansi toko.</p>
-        </section>
+        </div>
+    </x-section>
 
-        <section class="warranty-lookup" aria-label="Form cek garansi contoh">
+    <x-section bg="surface-alt" aria-label="Form cek garansi contoh">
+        <div class="warranty-lookup rounded-[12px] border border-line bg-surface p-5 sm:p-8 lg:max-w-[900px]">
             <form class="warranty-form" method="POST" action="{{ route('warranty.check') }}" data-warranty-form>
                 @csrf
                 <label for="warranty-code">Kode garansi</label>
@@ -43,7 +45,7 @@
             @endif
 
             @if ($warrantyResult)
-                <section class="warranty-result" aria-labelledby="warranty-result-heading" aria-live="polite">
+                <div class="warranty-result" aria-labelledby="warranty-result-heading" aria-live="polite">
                     <h2 id="warranty-result-heading">Hasil data contoh</h2>
                     <dl class="store-facts">
                         <div>
@@ -71,8 +73,8 @@
                             <dd>{{ $warrantyResult['status'] }} (data contoh)</dd>
                         </div>
                     </dl>
-                </section>
+                </div>
             @endif
-        </section>
-    </div>
+        </div>
+    </x-section>
 @endsection

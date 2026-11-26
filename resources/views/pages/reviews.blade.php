@@ -4,16 +4,18 @@
 @section('meta_description', 'Informasi ulasan pelanggan INDOBATTERY di Banjarmasin.')
 
 @section('content')
-    <div class="content-page">
-        <section class="page-heading" aria-labelledby="reviews-heading">
+    <x-section bg="surface" padding="compact" aria-labelledby="reviews-heading">
+        <div class="page-heading">
             <h1 id="reviews-heading">Ulasan pelanggan</h1>
             <p>Ulasan asli akan ditampilkan setelah tersedia dan pemiliknya memberi izin untuk dipublikasikan.</p>
-        </section>
+        </div>
+    </x-section>
 
-        <section class="review-empty" aria-label="Belum ada ulasan">
+    <x-section bg="surface-alt" aria-label="Belum ada ulasan">
+        <div class="review-empty rounded-[12px] border border-line bg-surface p-6 sm:p-8">
             <h2>Belum ada ulasan untuk ditampilkan</h2>
             <p>Halaman ini tidak memakai ulasan contoh agar tidak menyerupai pengalaman pelanggan yang sebenarnya.</p>
             <a class="action-button action-button--blue" href="{{ route('home') }}">Kembali ke Beranda</a>
-        </section>
-    </div>
+        </div>
+    </x-section>
 @endsection
