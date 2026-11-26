@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Profile | INDOBATTERY Banjarmasin')
-@section('meta_description', 'Contoh informasi profile dan kontak INDOBATTERY di Banjarmasin.')
+@section('title', 'Profil & Lokasi Toko Aki INDOBATTERY Banjarmasin')
+@section('meta_description', 'Alamat toko aki INDOBATTERY di Banjar Indah Permai, Banjarmasin Selatan, jam buka, peta Google Maps, dan layanan antar pasang 24 jam.')
 
 @section('content')
     <x-section bg="surface" padding="compact" aria-labelledby="profile-heading">

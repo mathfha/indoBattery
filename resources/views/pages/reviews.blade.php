@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Ulasan | INDOBATTERY Banjarmasin')
-@section('meta_description', 'Informasi ulasan pelanggan INDOBATTERY di Banjarmasin.')
+@section('title', 'Ulasan Pelanggan Toko Aki INDOBATTERY Banjarmasin')
+@section('meta_description', 'Ulasan pelanggan mengenai pembelian aki dan layanan antar pasang 24 jam INDOBATTERY di Banjarmasin.')
 
 @section('content')
     <x-section bg="surface" padding="compact" aria-labelledby="reviews-heading">

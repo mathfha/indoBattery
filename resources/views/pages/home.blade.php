@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'INDOBATTERY | Toko aki di Banjarmasin')
-@section('meta_description', 'INDOBATTERY menjual aki mobil, aki motor, dan aki industri di Banjarmasin.')
+@section('title', 'INDOBATTERY — Jual Aki Mobil, Motor & Antar Pasang 24 Jam Banjarmasin')
+@section('meta_description', 'Toko aki mobil, motor, dan industri di Banjarmasin. Sedia cek kesehatan aki digital, strum, jamper, dan layanan antar pasang 24 jam ke lokasi Anda.')
 
 @section('content')
     @include('pages.home.sections.hero')

@@ -22,12 +22,16 @@
         </h1>
         <p>{{ $site['home']['hero_description'] }}</p>
         <div class="hero-actions">
-            <a class="action-button action-button--yellow" href="#kontak">Chat WhatsApp</a>
+            <a class="action-button action-button--yellow gap-2" href="#kontak">
+                <x-whatsapp-icon size="h-[18px] w-[18px]" />
+                <span>Chat WhatsApp</span>
+            </a>
             <a class="action-button action-button--outline-light" href="#produk">Lihat Produk</a>
         </div>
         <p class="hero-details">
-            <span>Alamat: {{ $site['store']['address'] }}</span>
-            <span>Jam buka: {{ $site['store']['hours'] }}</span>
+            <span>Antar pasang 24 jam</span>
+            <span>Toko: {{ $site['store']['hours'] }}</span>
+            <span>Pemurus Dalam, Banjarmasin Selatan</span>
         </p>
     </div>
 </section>

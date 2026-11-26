@@ -147,12 +147,13 @@
 }
 
 .site-header--overlay:not(.is-scrolled) .header-chat {
-    background: var(--color-accent);
-    color: var(--color-ink);
+    display: none;
 }
 
-.site-header--overlay:not(.is-scrolled) .header-chat:hover {
-    background: var(--color-accent-dark);
+.site-header--overlay:not(.is-scrolled) ~ .floating-whatsapp {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
 }
 
 .site-header--overlay:not(.is-scrolled) .menu-open {
@@ -300,6 +301,7 @@
     min-height: 42px;
     padding-inline: 12px;
     font-size: 0.78rem;
+    white-space: nowrap;
 }
 
 .header-chat:hover {
@@ -553,11 +555,8 @@
     width: 100%;
     height: auto;
     aspect-ratio: 3 / 2;
+    padding: 8px;
     background: var(--color-surface-alt);
-    object-fit: cover;
-}
-
-.product-card img.product-card__image--dummy {
     object-fit: contain;
 }
 
@@ -698,7 +697,7 @@
 }
 
 .hero-shade {
-    background: linear-gradient(180deg, rgb(15 23 42 / 74%) 0%, rgb(15 23 42 / 46%) 34%, rgb(15 23 42 / 64%) 100%);
+    background: linear-gradient(180deg, rgb(15 23 42 / 82%) 0%, rgb(15 23 42 / 70%) 44%, rgb(15 23 42 / 84%) 100%);
 }
 
 .hero-content {
@@ -721,6 +720,7 @@
 }
 
 .hero-content > p:not(.hero-details) {
+    max-width: 62ch;
     margin: 22px auto 0;
     font-size: clamp(1rem, 2.2vw, 1.25rem);
     line-height: 1.5;
@@ -765,13 +765,14 @@
 }
 
 .action-button--outline-light {
-    border-color: var(--color-surface);
-    background: transparent;
+    border-color: rgb(255 255 255 / 80%);
+    background: rgb(15 23 42 / 74%);
     color: var(--color-surface);
 }
 
 .action-button--outline-light:hover {
-    background: rgb(255 255 255 / 12%);
+    border-color: var(--color-surface);
+    background: rgb(15 23 42 / 88%);
 }
 
 .action-button--blue {
@@ -986,15 +987,12 @@
     border-radius: 50%;
     background: var(--color-whatsapp);
     color: var(--color-ink);
+    box-shadow: 0 4px 14px rgb(15 23 42 / 22%);
+    transition: opacity 180ms ease, transform 180ms ease, filter 160ms ease;
 }
 
 .floating-whatsapp:hover {
     filter: brightness(0.94);
-}
-
-.floating-whatsapp svg {
-    width: 27px;
-    height: 27px;
 }
 
 @media (min-width: 640px) {
@@ -1077,6 +1075,10 @@
         font-size: 0.875rem;
     }
 
+    .site-header--overlay:not(.is-scrolled) .header-chat {
+        display: none;
+    }
+
     .menu-open {
         display: none;
     }
@@ -1110,17 +1112,29 @@
 
 @media (max-width: 420px) {
     .brand-logo {
-        gap: 3px;
-        font-size: 1.04rem;
+        gap: 2px;
+        font-size: 0.9rem;
     }
 
     .header-chat {
-        padding-inline: 10px;
-        font-size: 0.72rem;
+        gap: 4px;
+        min-height: 40px;
+        padding-inline: 9px;
+        font-size: 0.7rem;
+    }
+
+    .header-chat svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .menu-open {
+        width: 44px;
+        height: 44px;
     }
 
     .site-header__actions {
-        gap: 8px;
+        gap: 6px;
     }
 
     .hero-content h1 {

@@ -22,9 +22,13 @@ class HomePageTest extends TestCase
             ->assertSee('<h1', false)
             ->assertSee('Jual aki mobil dan motor di')
             ->assertSee('Banjarmasin')
-            ->assertSee('Cek, pasang, dan antar aki di Banjarmasin.')
+            ->assertSee('layanan antar pasang 24 jam di Banjarmasin')
+            ->assertSee('Antar pasang 24 jam')
+            ->assertSee('Pemurus Dalam, Banjarmasin Selatan')
+            ->assertSee('Cek, pasang, dan antar aki 24 jam ke lokasi Anda di Banjarmasin.')
             ->assertDontSee('Pratinjau data contoh.')
             ->assertDontSee('demo-notice')
+            ->assertDontSee('Informasi kontak pada halaman ini masih berupa data contoh.')
             ->assertSee('FOTO DUMMY')
             ->assertSee('images/storefront/hero-interior-mobile.webp')
             ->assertSee('images/storefront/hero-interior-desktop.webp')
@@ -53,7 +57,7 @@ class HomePageTest extends TestCase
             ->assertSee('id="ulasan"', false)
             ->assertSee('Jalan Raya Banjar Indah Permai')
             ->assertSee('08xx-xxxx-xxxx')
-            ->assertSee('Bagian ulasan akan diisi setelah tersedia ulasan asli')
+            ->assertSee('Ulasan asli pelanggan INDOBATTERY di Banjarmasin akan ditampilkan di halaman ini')
             ->assertDontSee('<form', false)
             ->assertDontSee('<blockquote', false)
             ->assertDontSee('iframe', false)
@@ -101,9 +105,10 @@ class HomePageTest extends TestCase
             ->assertSee('Aki motor')
             ->assertSee('Aki industri')
             ->assertSee('images/products/aki-mobil.webp')
-            ->assertSee('images/dummy/batteries/motorcycle.svg')
+            ->assertSee('images/products/aki-motor.webp')
             ->assertSee('images/products/aki-industri.webp')
-            ->assertSee('FOTO DUMMY')
+            ->assertDontSee('images/dummy/batteries/motorcycle.svg')
+            ->assertDontSee('FOTO DUMMY')
             ->assertDontSee('Aki mobil 12V 45Ah');
 
         $this->get('/ulasan')
@@ -142,5 +147,22 @@ class HomePageTest extends TestCase
             ->post('/cek-garansi', ['code' => str_repeat('x', 40)])
             ->assertRedirect('/cek-garansi')
             ->assertSessionHasErrors('code');
+    }
+
+    public function test_sitemap_and_local_seo_schema_are_present(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<link rel="canonical"', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('AutoPartsStore')
+            ->assertSee('Banjarmasin Selatan');
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<urlset', false)
+            ->assertSee('/produk')
+            ->assertSee('/cek-garansi');
     }
 }

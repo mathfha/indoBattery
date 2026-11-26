@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WarrantyPreviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,3 +15,4 @@ Route::post('/cek-garansi', [WarrantyPreviewController::class, 'check'])
     ->middleware('throttle:10,1')
     ->name('warranty.check');
 Route::get('/ulasan', ReviewController::class)->name('reviews');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

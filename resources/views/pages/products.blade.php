@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan & Produk | INDOBATTERY Banjarmasin')
-@section('meta_description', 'Informasi layanan dan kategori aki mobil, motor, dan industri INDOBATTERY di Banjarmasin.')
+@section('title', 'Layanan & Produk Aki Banjarmasin — INDOBATTERY')
+@section('meta_description', 'Layanan antar pasang aki 24 jam, perawatan, strum, jamper, serta pilihan aki mobil, motor, dan industri INDOBATTERY di Banjarmasin.')
 
 @section('content')
     <x-section class="page-heading-band" bg="surface" padding="compact" aria-labelledby="products-heading">
         <div class="page-heading">
             <h1 id="products-heading">Layanan &amp; Produk</h1>
-            <p>Layanan dan kategori aki yang tersedia di INDOBATTERY. Foto aki motor masih berupa ilustrasi dummy.</p>
+            <p>Pilihan aki mobil, motor, dan industri serta layanan antar pasang 24 jam, perawatan, strum, dan jamper aki di Banjarmasin.</p>
         </div>
     </x-section>
 
@@ -48,6 +48,7 @@
                     >
                     <div class="product-card__copy">
                         <h3>{{ $category['name'] }}</h3>
+                        <p>{{ $category['description'] }}</p>
                         @if ($category['is_dummy'])
                             <p>FOTO DUMMY</p>
                         @endif
