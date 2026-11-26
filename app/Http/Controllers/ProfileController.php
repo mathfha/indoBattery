@@ -10,6 +10,10 @@ class ProfileController extends Controller
 {
     public function __invoke(): View
     {
-        return view('pages.profile');
+        $store = config('indobattery.store');
+
+        return view('pages.profile', [
+            'store' => $store,
+        ]);
     }
 }

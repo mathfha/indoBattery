@@ -10,7 +10,7 @@ Gunakan copy, warna panel, tombol, dan placeholder kontak sesuai brief pemilik. 
 
 Dial beranda: ENERGY 3 / RHYTHM 3 / MOTION 1. Biru dan kuning mengikuti palet pemilik, judul besar memberi energi, komposisi pita yang berganti menjaga ritme, dan gerak dibatasi pada umpan balik kontrol.
 
-Foto hero memakai gambar bagian dalam toko yang diberikan pemilik, dengan crop WebP terpisah untuk ponsel dan layar lebar. Halaman Profile memakai foto aktivitas servis aki tanpa orang yang terlihat serta peta Google Maps dari tautan lokasi yang diberikan pemilik. Peta hanya tampil di Profile, bukan Beranda. Pita Produk di Beranda menampilkan foto rak stok produk toko dan pita Profil menampilkan foto tampak depan toko.
+Foto hero memakai gambar bagian dalam toko yang diberikan pemilik, dengan crop WebP terpisah untuk ponsel dan layar lebar. Halaman Profile menampilkan foto tampak depan toko, standar layanan, alur pengerjaan, foto fasilitas serta pengecekan, dan peta Google Maps dari tautan lokasi yang diberikan pemilik (sedangkan alamat lengkap, jam buka, dan kontak ditempatkan terpusat di footer). Peta hanya tampil di Profile, bukan Beranda. Pita Produk di Beranda menampilkan foto rak stok produk toko dan pita Profil menampilkan foto tampak depan toko.
 
 Halaman `/produk` menggabungkan daftar layanan dengan kategori aki mobil, motor, dan industri. Layanan memakai daftar teks sederhana, sedangkan setiap kategori memakai ilustrasi SVG berbeda yang ditandai "FOTO DUMMY". Hindari nama atau spesifikasi produk yang belum dikonfirmasi.
 
@@ -151,7 +151,7 @@ Halaman lain mengikuti prinsip yang sama: satu fokus per layar, satu aksi utama 
 - Pesan WhatsApp terisi otomatis memuat nama aki.
 
 ### Ulasan
-- Nama, komentar, jenis layanan, foto bukti pemasangan (kalau ada).
+- Nama, komentar (keluhan, pengecekan/tindakan, hasil), jenis layanan, konteks kendaraan/aki, dan foto bukti pemasangan (kalau ada).
 - Tanpa bintang rating, tanpa angka total ulasan, kecuali klien menyediakan data asli.
 
 ### Input dan form Cek Garansi

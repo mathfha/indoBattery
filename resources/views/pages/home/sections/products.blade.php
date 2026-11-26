@@ -7,8 +7,8 @@
 >
     <img
         class="products-photo-placeholder"
-        src="{{ asset('images/products/products-showcase.webp') }}"
-        alt="Rak stok aki mobil, motor, dan komersial Furukawa Battery, GS, Solite, G-Force, Massiv XP, dan Faster di toko INDOBATTERY"
+        src="{{ asset('images/products/gs-calcium.webp') }}"
+        alt="Aki GS Calcium 65B24L 12V-55Ah Hi-Durability, salah satu produk unggulan di INDOBATTERY Banjarmasin"
         width="680"
         height="680"
         loading="lazy"

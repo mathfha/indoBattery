@@ -11,7 +11,7 @@
         </div>
     </x-section>
 
-    <x-section bg="surface-alt" aria-label="Form cek garansi contoh">
+    <x-section bg="surface" aria-label="Form cek garansi contoh">
         <div class="warranty-lookup rounded-[12px] border border-line bg-surface p-5 sm:p-8 lg:max-w-[900px]">
             <form class="warranty-form" method="POST" action="{{ route('warranty.check') }}" data-warranty-form>
                 @csrf

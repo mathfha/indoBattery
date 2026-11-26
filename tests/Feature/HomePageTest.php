@@ -54,7 +54,7 @@ class HomePageTest extends TestCase
             ->assertSee('data-photo-strip', false)
             ->assertSee('alt="Bagian dalam toko INDOBATTERY dengan rak aki dan area pelayanan"', false)
             ->assertDontSee('images/dummy/battery-products.svg')
-            ->assertSee('images/products/products-showcase.webp')
+            ->assertSee('images/products/gs-calcium.webp')
             ->assertSee('images/storefront/storefront-exterior.webp')
             ->assertSee('alt="Tampak depan toko aki INDOBATTERY dengan rak aki dan spanduk toko"', false)
             ->assertSee('fetchpriority="high"', false)
@@ -95,7 +95,7 @@ class HomePageTest extends TestCase
             ->assertSee('Berdiri sejak 10 Maret 2026')
             ->assertSee('Setiap hari, 09.00-18.00 (Layanan tetap 24 jam)')
             ->assertSee('Garansi resmi hingga 12 bulan')
-            ->assertSee('Terima tukar tambah aki lama')
+            ->assertSee('tukar tambah aki lama')
             ->assertSee('images/service/battery-installation.webp')
             ->assertSee('alt="Mobil dengan kap mesin terbuka, kotak aki dan perlengkapan kerja di lantai"', false)
             ->assertSee('maps.google.com/maps?q=-3.3462001%2C114.6224417&amp;z=15&amp;output=embed', false)
@@ -139,8 +139,8 @@ class HomePageTest extends TestCase
         $this->get('/ulasan')
             ->assertOk()
             ->assertSee('ULASAN DUMMY (PRATINJAU)')
-            ->assertSee('Pelanggan Contoh 01')
-            ->assertSee('Pelanggan Contoh 10')
+            ->assertSee('Hendra W. (Contoh)')
+            ->assertSee('Kevin T. (Contoh)')
             ->assertSee('Pemurus Dalam, Banjarmasin')
             ->assertDontSee('Budi S.');
 
