@@ -27,7 +27,8 @@ class HomePageTest extends TestCase
             ->assertSee('images/storefront/hero-interior-desktop.webp')
             ->assertSee('alt="Bagian dalam toko INDOBATTERY dengan rak aki dan area pelayanan"', false)
             ->assertSee('images/dummy/battery-products.svg')
-            ->assertSee('images/dummy/storefront.svg')
+            ->assertSee('images/storefront/storefront-exterior.webp')
+            ->assertSee('alt="Tampak depan toko aki INDOBATTERY dengan rak aki dan spanduk toko"', false)
             ->assertSee('fetchpriority="high"', false)
             ->assertSee('Buka layanan &amp; produk', false)
             ->assertSee('Buka halaman Cek Garansi')
@@ -46,15 +47,19 @@ class HomePageTest extends TestCase
             ->assertDontSee('user-scalable=no');
     }
 
-    public function test_mobile_menu_uses_a_native_dialog_and_named_controls(): void
+    public function test_mobile_navigation_uses_a_bottom_navigation_bar(): void
     {
         $response = $this->get('/');
 
         $response
             ->assertOk()
-            ->assertSee('<dialog id="menu-ponsel"', false)
-            ->assertSee('aria-label="Tutup menu"', false)
-            ->assertSee('aria-controls="menu-ponsel"', false);
+            ->assertSee('<nav class="mobile-bottom-nav" aria-label="Navigasi ponsel">', false)
+            ->assertSee('Beranda')
+            ->assertSee('Profil')
+            ->assertSee('Produk')
+            ->assertSee('Garansi')
+            ->assertSee('Ulasan')
+            ->assertDontSee('<dialog id="menu-ponsel"', false);
     }
 
     public function test_public_pages_show_labeled_example_content(): void

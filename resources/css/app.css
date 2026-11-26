@@ -9,7 +9,8 @@
     --color-brand: #1D4ED8;
     --color-brand-dark: #1E40AF;
     --color-brand-tint: #EFF6FF;
-    --color-accent: #FACC15;
+    --color-accent: #F5BE2E;
+    --color-accent-dark: #D9981E;
     --color-accent-tint: #FEF9C3;
     --color-alert: #DC2626;
     --color-ink: #0F172A;
@@ -53,8 +54,7 @@
         outline-offset: 3px;
     }
 
-    .header-chat:focus-visible,
-    .menu-dialog__chat:focus-visible {
+    .header-chat:focus-visible {
         outline-color: var(--color-ink);
     }
 
@@ -113,13 +113,25 @@
 
 .demo-notice {
     margin: 0;
-    background: var(--color-accent);
-    padding: 10px 16px;
-    color: var(--color-ink);
-    font-size: 0.875rem;
-    font-weight: 700;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-surface-alt);
+    padding: 8px 16px;
+    color: var(--color-ink-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
     line-height: 1.4;
     text-align: center;
+}
+
+.demo-notice::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--color-accent-dark);
+    vertical-align: 1px;
 }
 
 .site-logo,
@@ -140,7 +152,7 @@
 }
 
 .brand-logo__indo {
-    color: #e11d1d;
+    color: var(--color-alert);
 }
 
 .brand-logo__battery {
@@ -155,13 +167,13 @@
 }
 
 .brand-logo__lid {
-    fill: #f2b830;
+    fill: var(--color-accent);
     stroke: var(--color-ink);
     stroke-width: 2.4;
 }
 
 .brand-logo__body {
-    fill: #d9981e;
+    fill: var(--color-accent-dark);
     stroke: var(--color-ink);
     stroke-width: 2.4;
     stroke-linejoin: round;
@@ -230,110 +242,71 @@
     gap: 12px;
 }
 
-.header-chat,
-.menu-dialog__chat {
-    display: none;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    padding: 0 18px;
-    background: var(--color-brand);
-    color: var(--color-surface);
-    font-weight: 700;
-    text-decoration: none;
-}
-
 .header-chat {
     display: inline-flex;
     min-height: 42px;
-    padding-inline: 10px;
-    font-size: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: var(--color-brand);
+    color: var(--color-surface);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
 }
 
 .header-chat:hover {
     background: var(--color-brand-dark);
 }
 
-.menu-open,
-.menu-close {
-    display: inline-grid;
-    width: 46px;
-    height: 46px;
-    place-items: center;
-    border: 1px solid var(--color-line);
-    border-radius: 8px;
-    background: var(--color-surface);
-    color: var(--color-ink);
-}
-
-.menu-open:hover,
-.menu-close:hover {
-    background: var(--color-surface-alt);
-}
-
-.menu-open svg,
-.menu-close svg {
-    width: 22px;
-    height: 22px;
-}
-
-.menu-dialog {
+.mobile-bottom-nav {
     position: fixed;
-    inset: 0 0 0 auto;
-    width: min(390px, 88vw);
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: 0 0 env(safe-area-inset-bottom, 0px);
-    border: 0;
+    z-index: 45;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--color-line);
     background: var(--color-surface);
-    color: var(--color-ink);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.menu-dialog:not([open]) {
-    display: none;
-}
-
-.menu-dialog[open] {
+.mobile-bottom-nav a {
+    position: relative;
     display: flex;
+    min-height: 60px;
     flex-direction: column;
-}
-
-.menu-dialog__header {
-    display: flex;
-    min-height: 72px;
     align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--color-line);
-    padding-inline: 20px;
-}
-
-.menu-dialog__nav {
-    display: flex;
-    flex-direction: column;
-    padding: 12px 20px;
-}
-
-.menu-dialog__nav a:not(.menu-dialog__chat) {
-    display: flex;
-    min-height: 56px;
-    align-items: center;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-ink);
-    font-size: 1.05rem;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    color: var(--color-ink-muted);
+    font-size: 0.6875rem;
     font-weight: 700;
+    line-height: 1.1;
     text-decoration: none;
 }
 
-.menu-dialog__nav a:hover {
+.mobile-bottom-nav svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+}
+
+.mobile-bottom-nav a[aria-current='page'] {
     color: var(--color-brand);
 }
 
-.menu-dialog__chat {
-    display: flex;
-    margin-top: 20px;
+.mobile-bottom-nav a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--color-accent);
 }
 
 .home-panels {
@@ -745,6 +718,11 @@
     color: var(--color-ink);
 }
 
+.action-button--yellow:hover {
+    background: var(--color-accent-dark);
+    filter: none;
+}
+
 .action-button--outline-light {
     border-color: var(--color-surface);
     background: transparent;
@@ -940,7 +918,7 @@
     border-radius: 24px;
     background: var(--color-ink);
     color: var(--color-surface);
-    padding: 30px 24px 88px;
+    padding: 30px 24px calc(100px + env(safe-area-inset-bottom, 0px));
 }
 
 .site-footer__main {
@@ -997,7 +975,7 @@
     position: fixed;
     z-index: 35;
     right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     display: grid;
     width: 56px;
     height: 56px;
@@ -1113,7 +1091,7 @@
     }
 
     .site-footer {
-        padding: 40px 40px 88px;
+        padding: 40px 40px calc(112px + env(safe-area-inset-bottom, 0px));
     }
 
     .site-footer__main {
@@ -1145,8 +1123,16 @@
         font-size: 0.875rem;
     }
 
-    .menu-open {
+    .mobile-bottom-nav {
         display: none;
+    }
+
+    .floating-whatsapp {
+        bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .site-footer {
+        padding: 40px 40px 88px;
     }
 
     .home-panels {
@@ -1203,22 +1189,23 @@
     }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
     .site-header__inner {
         width: calc(100% - 24px);
     }
 
     .brand-logo {
-        font-size: 1.08rem;
+        gap: 3px;
+        font-size: 1.04rem;
     }
 
     .header-chat {
-        padding-inline: 8px;
-        font-size: 0.7rem;
+        padding-inline: 10px;
+        font-size: 0.72rem;
     }
 
     .site-header__actions {
-        gap: 6px;
+        gap: 8px;
     }
 
     .home-panels {

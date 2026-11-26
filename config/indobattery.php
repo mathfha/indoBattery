@@ -28,7 +28,7 @@ return [
     'services' => [
         [
             'name' => 'Perawatan aki berkala',
-            'description' => 'Pemeriksaan tegangan terminal dan pembersihan kepala aki agar aliran listrik tetap stabil.',
+            'description' => 'Pemeriksaan tegangan aki, terminal, dan kebersihan kepala aki.',
             'image' => 'images/service/perawatan-aki.webp',
             'image_alt' => 'Teknisi bersarung tangan memeriksa terminal aki mobil dengan multimeter digital',
         ],
@@ -46,7 +46,7 @@ return [
         ],
         [
             'name' => 'Jamper aki',
-            'description' => 'Bantuan jumper aki kendaraan dengan penjepit kabel yang terpasang ke terminal positif dan titik massa.',
+            'description' => 'Bantuan jumper aki kendaraan ke terminal positif dan titik massa.',
             'image' => 'images/service/jamper-aki.webp',
             'image_alt' => 'Dua mobil berhadapan dengan kap mesin terbuka terhubung kabel jumper',
         ],

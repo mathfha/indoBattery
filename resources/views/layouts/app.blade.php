@@ -25,5 +25,6 @@
 
         @include('components.site-footer')
         @include('components.floating-whatsapp')
+        @include('components.mobile-bottom-nav')
     </body>
 </html>

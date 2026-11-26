@@ -1,10 +1,10 @@
 <section id="profil" class="home-panel profile-panel" aria-labelledby="profile-heading">
     <img
         class="profile-photo-placeholder"
-        src="{{ asset('images/dummy/storefront.svg') }}"
-        alt="FOTO DUMMY, ilustrasi fasad toko INDOBATTERY"
-        width="1000"
-        height="800"
+        src="{{ asset('images/storefront/storefront-exterior.webp') }}"
+        alt="Tampak depan toko aki INDOBATTERY dengan rak aki dan spanduk toko"
+        width="768"
+        height="768"
         loading="lazy"
     >
     <div class="ribbon-copy">

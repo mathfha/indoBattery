@@ -14,39 +14,6 @@
 
         <div class="site-header__actions">
             <a class="header-chat" href="#kontak">Chat WhatsApp</a>
-            <button
-                class="menu-open"
-                type="button"
-                aria-controls="menu-ponsel"
-                aria-expanded="false"
-                aria-label="Buka menu"
-                data-mobile-menu-open
-            >
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
-                </svg>
-            </button>
         </div>
     </div>
 </header>
-
-<dialog id="menu-ponsel" class="menu-dialog" aria-label="Menu navigasi" data-mobile-menu>
-    <div class="menu-dialog__header">
-        <a class="site-logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
-            <x-brand-logo />
-        </a>
-        <button class="menu-close" type="button" aria-label="Tutup menu" data-mobile-menu-close>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/>
-            </svg>
-        </button>
-    </div>
-    <nav class="menu-dialog__nav" aria-label="Navigasi ponsel">
-        <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
-        <a href="{{ route('profile') }}">Profil</a>
-        <a href="{{ route('products') }}">Layanan &amp; Produk</a>
-        <a href="{{ route('warranty') }}">Cek Garansi</a>
-        <a href="{{ route('reviews') }}">Ulasan</a>
-        <a class="menu-dialog__chat" href="#kontak">Chat WhatsApp</a>
-    </nav>
-</dialog>
