@@ -70,6 +70,10 @@ class HomePageTest extends TestCase
             ->assertSee('Jalan Raya Banjar Indah Permai')
             ->assertSee('+62 823-9512-8078')
             ->assertSee('https://wa.me/6282395128078')
+            ->assertSee('https://www.instagram.com/indobattery/')
+            ->assertSee('https://www.tiktok.com/@indobattery')
+            ->assertSee('images/social/instagram.svg')
+            ->assertSee('images/social/tiktok.svg')
             ->assertDontSee('08xx-xxxx-xxxx')
             ->assertDontSee('Nomor contoh, belum dapat dihubungi.')
             ->assertSee('Ulasan asli pelanggan INDOBATTERY di Banjarmasin akan ditampilkan di halaman ini')
@@ -97,6 +101,7 @@ class HomePageTest extends TestCase
     {
         $this->get('/profile')
             ->assertOk()
+            ->assertSee('site-header__backdrop')
             ->assertSee('Jalan Raya Banjar Indah Permai')
             ->assertSee('Berdiri sejak 10 Maret 2026')
             ->assertSee('Setiap hari, 09.00-18.00 (Layanan tetap 24 jam)')

@@ -90,11 +90,11 @@
         outline-color: var(--color-ink);
     }
 
-    .site-header--overlay:not(.is-scrolled) :focus-visible {
+    .site-header :focus-visible {
         outline-color: var(--color-accent);
     }
 
-    .site-header--overlay:not(.is-scrolled) .header-chat:focus-visible {
+    .site-header .header-chat:focus-visible {
         outline-color: var(--color-surface);
     }
 
@@ -145,9 +145,11 @@
     position: sticky;
     z-index: 40;
     top: 0;
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-surface);
-    transition: background-color 180ms ease, border-color 180ms ease;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    background: var(--color-ink);
+    transition: border-color 180ms ease;
 }
 
 .site-header--overlay {
@@ -156,41 +158,83 @@
     left: 0;
 }
 
+.site-header__backdrop {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+
+.site-header__photo,
+.site-header__shade {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.site-header__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+}
+
+.site-header__shade {
+    background: linear-gradient(180deg, rgb(15 23 42 / 84%) 0%, rgb(15 23 42 / 78%) 100%);
+}
+
 .site-header--overlay:not(.is-scrolled) {
     border-bottom-color: transparent;
     background: transparent;
 }
 
-.site-header--overlay:not(.is-scrolled) .brand-logo__indo,
-.site-header--overlay:not(.is-scrolled) .brand-logo__battery {
-    color: var(--color-surface);
+.site-header--overlay:not(.is-scrolled) .site-header__backdrop {
+    opacity: 0;
 }
 
-.site-header--overlay:not(.is-scrolled) .brand-logo__lid,
-.site-header--overlay:not(.is-scrolled) .brand-logo__body {
-    fill: transparent;
-    stroke: var(--color-surface);
+.site-header__inner .brand-logo__indo {
+    color: #ef4444;
 }
 
-.site-header--overlay:not(.is-scrolled) .brand-logo__signs {
-    stroke: var(--color-surface);
+.site-header__inner .brand-logo__battery {
+    color: #3b82f6;
 }
 
-.site-header--overlay:not(.is-scrolled) .site-nav a {
-    color: var(--color-surface);
+.site-header__inner .brand-logo__lid {
+    fill: #fde047;
+    stroke: var(--color-ink);
+    stroke-width: 2.2;
 }
 
-.site-header--overlay:not(.is-scrolled) .header-chat {
+.site-header__inner .brand-logo__body {
+    fill: var(--color-accent);
+    stroke: var(--color-ink);
+    stroke-width: 2.2;
+}
+
+.site-header__inner .brand-logo__signs {
+    stroke: var(--color-ink);
+}
+
+.site-header .site-nav a {
+    color: rgb(255 255 255 / 88%);
+    transition: color 160ms ease;
+}
+
+.site-header:not(.is-scrolled) .header-chat {
     display: none;
 }
 
-.site-header--overlay:not(.is-scrolled) .menu-open {
+.site-header .menu-open {
     border-color: rgb(255 255 255 / 35%);
     background: transparent;
     color: var(--color-surface);
 }
 
-.site-header--overlay:not(.is-scrolled) .menu-open:hover {
+.site-header .menu-open:hover {
     background: rgb(255 255 255 / 14%);
 }
 
@@ -252,22 +296,22 @@
 }
 
 .brand-logo--dark .brand-logo__indo {
-    color: #f87171;
+    color: var(--color-surface);
 }
 
 .brand-logo--dark .brand-logo__battery {
-    color: #60a5fa;
+    color: var(--color-surface);
 }
 
 .brand-logo--dark .brand-logo__lid {
     fill: #fde047;
-    stroke: var(--color-surface);
+    stroke: var(--color-ink);
     stroke-width: 2.2;
 }
 
 .brand-logo--dark .brand-logo__body {
     fill: var(--color-accent);
-    stroke: var(--color-surface);
+    stroke: var(--color-ink);
     stroke-width: 2.2;
 }
 
@@ -288,23 +332,39 @@
     text-decoration: none;
 }
 
-.site-footer__nav a {
-    color: var(--color-surface);
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-decoration: none;
+.site-footer__nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.site-nav a:hover {
-    color: var(--color-brand);
+.site-footer__nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--color-surface);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+@media (min-width: 640px) {
+    .site-footer__nav a {
+        min-height: 36px;
+    }
+}
+
+.site-header .site-nav a:hover {
+    color: var(--color-accent);
 }
 
 .site-footer__nav a:hover {
     color: var(--color-accent);
 }
 
-.site-nav a[aria-current='page'] {
-    color: var(--color-brand);
+.site-header .site-nav a[aria-current='page'] {
+    color: var(--color-surface);
     text-decoration: underline;
     text-decoration-color: var(--color-accent);
     text-decoration-thickness: 3px;
@@ -1037,56 +1097,6 @@
     width: 100%;
 }
 
-.site-footer__main {
-    display: grid;
-    gap: 28px;
-}
-
-.site-footer__logo {
-    color: var(--color-surface);
-}
-
-.site-footer__city {
-    margin: 8px 0 0;
-    color: var(--color-accent);
-    font-weight: 700;
-}
-
-.site-footer__details {
-    display: grid;
-    gap: 14px;
-    font-size: 0.9rem;
-    font-style: normal;
-}
-
-.site-footer__details p {
-    display: grid;
-    gap: 4px;
-    margin: 0;
-}
-
-.site-footer__details strong {
-    color: var(--color-accent);
-}
-
-.site-footer__nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.site-footer__nav a {
-    color: var(--color-surface);
-}
-
-.site-footer__copyright {
-    margin: 26px 0 0;
-    border-top: 1px solid rgb(255 255 255 / 24%);
-    padding-top: 16px;
-    color: var(--color-surface);
-    font-size: 0.8rem;
-}
-
 @media (min-width: 640px) {
     .service-item {
         align-items: center;
@@ -1138,17 +1148,6 @@
         width: auto;
         min-width: 190px;
     }
-
-    .site-footer__main {
-        grid-template-columns: 1fr 1.2fr;
-        gap: 32px;
-    }
-
-    .site-footer__nav {
-        grid-column: 1 / -1;
-        grid-template-columns: repeat(5, auto);
-        justify-content: start;
-    }
 }
 
 @media (min-width: 1024px) {
@@ -1187,18 +1186,6 @@
     .hero-details {
         gap: 8px 28px;
         font-size: 0.9rem;
-    }
-
-    .site-footer__main {
-        grid-template-columns: 1fr 1.3fr auto;
-        align-items: start;
-        gap: 56px;
-    }
-
-    .site-footer__nav {
-        grid-column: auto;
-        grid-template-columns: 1fr;
-        gap: 10px;
     }
 }
 

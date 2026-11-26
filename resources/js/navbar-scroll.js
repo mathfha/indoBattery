@@ -1,5 +1,5 @@
 function setupNavbarScroll() {
-    const header = document.querySelector('[data-site-header].site-header--overlay');
+    const header = document.querySelector('[data-site-header]');
     if (!(header instanceof HTMLElement)) {
         return;
     }

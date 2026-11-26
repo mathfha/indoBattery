@@ -14,6 +14,8 @@ return [
         'phone' => '+62 823-9512-8078',
         'whatsapp_url' => 'https://wa.me/6282395128078?text=Halo%20INDOBATTERY%20Banjarmasin%2C%20saya%20mau%20tanya%20aki.',
         'whatsapp_review_url' => 'https://wa.me/6282395128078?text=Halo%20INDOBATTERY%20Banjarmasin%2C%20saya%20mau%20kirim%20ulasan%20layanan.',
+        'instagram_url' => 'https://www.instagram.com/indobattery/',
+        'tiktok_url' => 'https://www.tiktok.com/@indobattery',
         'contact_note' => 'Aktif untuk konsultasi & layanan antar pasang 24 jam.',
         'intro' => 'Cek, pasang, dan antar aki 24 jam ke lokasi Anda di Banjarmasin.',
         'profile' => 'Berdiri sejak 10 Maret 2026 di Banjarmasin Selatan, INDOBATTERY melayani kebutuhan aki kendaraan dan industri dengan pengecekan digital yang transparan, garansi resmi hingga 12 bulan, tukar tambah aki lama, serta antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.',

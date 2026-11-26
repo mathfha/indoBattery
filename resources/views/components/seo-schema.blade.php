@@ -6,6 +6,10 @@
         'description' => $site['home']['hero_description'],
         'url' => url('/'),
         'telephone' => '+62-823-9512-8078',
+        'sameAs' => [
+            $site['store']['instagram_url'],
+            $site['store']['tiktok_url'],
+        ],
         'image' => asset('images/storefront/storefront-exterior.webp'),
         'address' => [
             '@type' => 'PostalAddress',

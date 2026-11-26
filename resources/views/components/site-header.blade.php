@@ -3,13 +3,29 @@
 @endphp
 
 <header @class(['site-header w-full', 'site-header--overlay' => $isOverlay]) data-site-header>
+    <div class="site-header__backdrop" aria-hidden="true">
+        <picture class="site-header__photo">
+            <source
+                media="(min-width: 640px)"
+                srcset="{{ asset('images/storefront/hero-interior-desktop.webp') }}"
+                width="1365"
+                height="768"
+            >
+            <img
+                src="{{ asset('images/storefront/hero-interior-mobile.webp') }}"
+                alt=""
+                width="768"
+                height="960"
+            >
+        </picture>
+        <div class="site-header__shade"></div>
+    </div>
     <div class="site-header__inner mx-auto w-full max-w-[1200px] px-5 lg:px-6">
         <a class="site-logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
             <x-brand-logo />
         </a>
 
         <nav class="site-nav" aria-label="Navigasi utama">
-            <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
             <a href="{{ route('profile') }}" @if (request()->routeIs('profile')) aria-current="page" @endif>Profil</a>
             <a href="{{ route('products') }}" @if (request()->routeIs('products')) aria-current="page" @endif>Layanan &amp; Produk</a>
             <a href="{{ route('warranty') }}" @if (request()->routeIs('warranty')) aria-current="page" @endif>Cek Garansi</a>
@@ -54,7 +70,6 @@
         </button>
     </div>
     <nav class="menu-dialog__nav" aria-label="Navigasi ponsel">
-        <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
         <a href="{{ route('profile') }}" @if (request()->routeIs('profile')) aria-current="page" @endif>Profil</a>
         <a href="{{ route('products') }}" @if (request()->routeIs('products')) aria-current="page" @endif>Layanan &amp; Produk</a>
         <a href="{{ route('warranty') }}" @if (request()->routeIs('warranty')) aria-current="page" @endif>Cek Garansi</a>
