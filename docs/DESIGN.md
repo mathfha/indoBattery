@@ -10,7 +10,7 @@ Gunakan copy, warna panel, tombol, dan placeholder kontak sesuai brief pemilik. 
 
 Dial beranda: ENERGY 3 / RHYTHM 3 / MOTION 1. Biru dan kuning mengikuti palet pemilik, judul besar memberi energi, komposisi pita yang berganti menjaga ritme, dan gerak dibatasi pada umpan balik kontrol.
 
-Foto hero memakai gambar bagian dalam toko yang diberikan pemilik, dengan crop WebP terpisah untuk ponsel dan layar lebar. Halaman Profile memakai foto aktivitas servis aki tanpa orang yang terlihat serta peta Google Maps dari tautan lokasi yang diberikan pemilik. Peta hanya tampil di Profile, bukan Beranda. Placeholder ilustrasi SVG bertanda "FOTO DUMMY" masih dipakai pada pita Profile di Beranda dan foto produk, lalu perlu diganti sebelum rilis.
+Foto hero memakai gambar bagian dalam toko yang diberikan pemilik, dengan crop WebP terpisah untuk ponsel dan layar lebar. Halaman Profile memakai foto aktivitas servis aki tanpa orang yang terlihat serta peta Google Maps dari tautan lokasi yang diberikan pemilik. Peta hanya tampil di Profile, bukan Beranda. Pita Produk di Beranda menampilkan foto rak stok produk toko dan pita Profil menampilkan foto tampak depan toko.
 
 Halaman `/produk` menggabungkan daftar layanan dengan kategori aki mobil, motor, dan industri. Layanan memakai daftar teks sederhana, sedangkan setiap kategori memakai ilustrasi SVG berbeda yang ditandai "FOTO DUMMY". Hindari nama atau spesifikasi produk yang belum dikonfirmasi.
 

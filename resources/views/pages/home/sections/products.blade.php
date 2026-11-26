@@ -7,10 +7,10 @@
 >
     <img
         class="products-photo-placeholder"
-        src="{{ asset('images/dummy/battery-products.svg') }}"
-        alt="FOTO DUMMY, ilustrasi aki mobil dan aki industri"
-        width="1000"
-        height="800"
+        src="{{ asset('images/products/products-showcase.webp') }}"
+        alt="Rak stok aki mobil, motor, dan komersial Furukawa Battery, GS, Solite, G-Force, Massiv XP, dan Faster di toko INDOBATTERY"
+        width="680"
+        height="680"
         loading="lazy"
     >
     <div class="ribbon-copy">
