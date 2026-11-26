@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'demo_mode' => true,
-    'notice' => 'Pratinjau data contoh. Ganti semua informasi ini dengan data yang sudah disetujui sebelum situs dipublikasikan.',
     'store' => [
         'name' => 'INDOBATTERY',
         'city' => 'Banjarmasin',
@@ -14,7 +12,7 @@ return [
         'hours' => 'Senin-Sabtu, 08.00-17.00',
         'phone' => '08xx-xxxx-xxxx',
         'contact_note' => 'Nomor contoh, belum dapat dihubungi.',
-        'intro' => 'Aki mobil, motor, dan industri di Banjarmasin.',
+        'intro' => 'Cek, pasang, dan antar aki di Banjarmasin.',
         'profile' => 'INDOBATTERY adalah toko aki di Banjarmasin. Toko ini menjual aki mobil, aki motor, dan aki industri. Teks profil ini hanya contoh dan perlu disesuaikan dengan cerita toko yang sebenarnya.',
     ],
     'home' => [
@@ -25,6 +23,22 @@ return [
         'review_description' => 'Bagian ulasan akan diisi setelah tersedia ulasan asli dan izin untuk menampilkannya.',
         'contact_heading' => 'Tanyakan kebutuhan aki Anda setelah nomor WhatsApp toko dikonfirmasi.',
         'intro_gallery' => [
+            [
+                'image' => 'images/storefront/intro-print-check.webp',
+                'alt' => 'Teknisi INDOBATTERY mencetak hasil cek aki digital langsung di mobil pelanggan',
+            ],
+            [
+                'image' => 'images/storefront/intro-water-check.webp',
+                'alt' => 'Teknisi INDOBATTERY memeriksa dan menambah air aki di ruang mesin mobil',
+            ],
+            [
+                'image' => 'images/storefront/intro-charging.webp',
+                'alt' => 'Teknisi berseragam INDOBATTERY memeriksa tegangan dan mengisi daya aki di toko',
+            ],
+            [
+                'image' => 'images/storefront/intro-jumper.webp',
+                'alt' => 'Teknisi INDOBATTERY melakukan jumper aki kendaraan di lokasi pelanggan',
+            ],
             [
                 'image' => 'images/storefront/intro-service.webp',
                 'alt' => 'Mobil pelanggan dengan pelat INDOBATTERY dan perlengkapan cek aki Delkor',

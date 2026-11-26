@@ -19,10 +19,6 @@
 
         @include('components.site-header', ['overlay' => $isHome])
 
-        @if (! $isHome && $site['demo_mode'])
-            <p class="demo-notice" role="note">{{ $site['notice'] }}</p>
-        @endif
-
         <main id="konten" class="flex-1 bg-surface-alt">
             @yield('content')
         </main>

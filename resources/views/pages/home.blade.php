@@ -6,10 +6,6 @@
 @section('content')
     @include('pages.home.sections.hero')
 
-    @if ($site['demo_mode'])
-        <p class="demo-notice" role="note">{{ $site['notice'] }}</p>
-    @endif
-
     <div class="w-full">
         @include('pages.home.sections.intro')
         @include('pages.home.sections.products')
