@@ -5,8 +5,8 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Barlow', 'Barlow Fallback', ui-sans-serif, system-ui, sans-serif;
-    --font-heading: 'Barlow Condensed', 'Barlow Condensed Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
 
     --color-brand: #1D4ED8;
     --color-brand-dark: #1E40AF;
@@ -49,15 +49,15 @@
     }
 
     h1 {
-        font-size: clamp(2.75rem, 7vw, 5rem);
-        font-weight: 800;
-        line-height: 1;
+        font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+        font-weight: 700;
+        line-height: 1.1;
     }
 
     h2 {
-        font-size: clamp(2rem, 4.5vw, 3rem);
-        font-weight: 800;
-        line-height: 1.1;
+        font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
     }
 
     h3 {
@@ -849,7 +849,7 @@
     place-items: center;
     overflow: hidden;
     isolation: isolate;
-    background: var(--color-brand-dark);
+    background: var(--color-brand);
     color: var(--color-surface);
     text-align: center;
 }
@@ -994,9 +994,9 @@
     max-width: 1000px;
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 4.5vw, 3rem);
-    font-weight: 800;
-    line-height: 1.1;
+    font-size: clamp(1.625rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
     text-wrap: balance;
 }
 

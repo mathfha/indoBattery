@@ -32,8 +32,8 @@ Tulis ulang ke konfigurasi Tailwind sesuai versi yang terpasang (v4: blok `@them
 
 ```css
 @theme {
-  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand: #1D4ED8;          /* biru utama */
   --color-brand-dark: #1E40AF;     /* biru gelap */
@@ -71,17 +71,17 @@ Tidak ada gradasi sebagai hiasan. Satu-satunya gradasi yang boleh: lapisan gelap
 
 ## 3. Tipografi
 
-Dua keluarga font self-hosted (lisensi OFL-1.1, subset latin, total 5 file WOFF2 dengan `font-display: swap`): **Barlow Condensed** untuk judul (`700`, `800`) dan **Barlow** untuk isi serta tombol (`400`, `500`, `700`). Preload hanya untuk Barlow Condensed `800` dan Barlow `400`.
+Satu keluarga font self-hosted (lisensi OFL-1.1, subset latin, total 4 file WOFF2 dengan `font-display: swap`): **Inter** (`400`, `500`, `700`, `800`). Preload hanya untuk bobot `700` dan `400`.
 
 | Peran | Font & Bobot | Ukuran | Line height |
 |---|---|---|---|
-| H1 (satu per halaman) | Barlow Condensed 800 | `clamp(2.75rem, 7vw, 5rem)` | 1 |
-| H2 | Barlow Condensed 800 | `clamp(2rem, 4.5vw, 3rem)` | 1.1 |
-| H3 | Barlow Condensed 700 | `1.5rem` | 1.25 |
-| Isi | Barlow 400 | `1.0625rem` (17px; boleh 18px bila perlu di HP) | 1.6 |
-| Teks kecil | Barlow 500 | `0.875rem` | 1.5 |
-| Tombol | Barlow 700 | `1rem` | 1.2 |
-| Kode garansi (input & hasil) | Barlow 500 | `1rem` | 1.4 |
+| H1 (satu per halaman) | Inter 700 | `clamp(2.25rem, 5.2vw, 3.75rem)` | 1.1 |
+| H2 | Inter 700 | `clamp(1.75rem, 3.8vw, 2.5rem)` | 1.15 |
+| H3 | Inter 700 | `1.5rem` | 1.25 |
+| Isi | Inter 400 | `1.0625rem` (17px; boleh 18px bila perlu di HP) | 1.6 |
+| Teks kecil | Inter 500 | `0.875rem` | 1.5 |
+| Tombol | Inter 700 | `1rem` | 1.2 |
+| Kode garansi (input & hasil) | Inter 500 | `1rem` | 1.4 |
 
 - Perataan teks: kiri. Rata tengah hanya untuk hero dan satu band ajakan.
 - Letter-spacing normal di semua elemen; satu-satunya tempat yang memakai tracking (`0.05em`), huruf kapital (`uppercase`), dan `font-variant-numeric: tabular-nums` adalah **kode garansi** (input dan hasil).
@@ -130,6 +130,8 @@ Halaman lain mengikuti prinsip yang sama: satu fokus per layar, satu aksi utama 
 - Satu kata atau frasa boleh disorot kuning, hanya satu.
 - Tinggi sekitar 80% layar di desktop. Di HP, jangan penuh satu layar kalau isi pentingnya jadi terdorong ke bawah.
 - Foto: 16:9 untuk desktop, 4:5 untuk HP (dipotong terpisah). Format WebP, maksimal sekitar 300 KB.
+
+**Tekstur hero:** Di atas dasar warna `brand` (atau di atas foto dan lapisan gelap saat foto tersedia), tampilkan satu pola garis kontur topografi SVG statis melalui komponen `hero-pattern`. Tugasnya memberi kedalaman saat foto belum ada dan mengangkat visual hero tanpa menambah elemen baru atau mengganggu teks. Opasitas garis dibatasi 8-14% pada varian `solid` dan 5-8% pada varian `photo` (memakai warna `surface` atau biru terang tanpa gradasi warna dan tanpa kuning), dengan mask tipis yang memudarkan garis ke arah judul dan tombol. Pola bersifat statis sepenuhnya (tanpa animasi dan tanpa parallax) dan hanya dipakai di hero.
 
 ## 7. Komponen
 
@@ -228,7 +230,7 @@ Pakai tampilan bawaan Filament, jangan didesain ulang. Cukup:
 Dilarang kecuali klien atau desain yang disetujui meminta:
 
 - Gradasi ungu atau biru-ungu, efek kaca, neon, glow, blob dekoratif
-- Label pil kecil di atas judul (eyebrow), nomor atau garis hias tanpa arti
+- Label pil kecil di atas judul (eyebrow), nomor, pola, atau bentuk dekoratif tanpa arti (kecuali satu pola garis kontur di hero)
 - Ikon di kotak berwarna, emoji sebagai ikon
 - Banyak kartu bentuk sama berulang di setiap section
 - Foto orang tersenyum generik, ilustrasi 3D, gambar stok yang terasa palsu
@@ -247,5 +249,6 @@ Cek di lebar 360px, 768px, dan 1280px:
 5. Apakah semua teks dan klaim berasal dari klien atau jelas berlabel dummy?
 6. Apakah status kosong, memuat, dan error sudah ada?
 7. Apakah fokus keyboard kelihatan dan gambar punya alt?
+8. Apakah pola di hero mengganggu keterbacaan teks?
 
 Kalau satu pun gagal, perbaiki hal yang paling berdampak dulu, lalu ulangi.

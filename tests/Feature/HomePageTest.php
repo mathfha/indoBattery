@@ -17,8 +17,8 @@ class HomePageTest extends TestCase
             ->assertSee('<html lang="id">', false)
             ->assertSee('site-header--overlay')
             ->assertSee('rel="preload"', false)
-            ->assertSee('barlow-condensed-latin-800', false)
-            ->assertSee('barlow-latin-400', false)
+            ->assertSee('inter-latin-700', false)
+            ->assertSee('inter-latin-400', false)
             ->assertDontSee('fonts.googleapis.com', false)
             ->assertSee('images/logo/indobattery-mark.svg')
             ->assertSee('brand-logo__mark')
@@ -26,10 +26,10 @@ class HomePageTest extends TestCase
             ->assertSee('bg-brand-dark')
             ->assertSee('bg-accent')
             ->assertSee('<h1', false)
-            ->assertSee('Jual aki mobil dan motor di')
-            ->assertSee('Banjarmasin')
-            ->assertSee('Antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.')
-            ->assertSee('Antar pasang gratis 24 jam')
+            ->assertSee('Aki mobil soak di Banjarmasin?')
+            ->assertSee('Kami siap datang 24 jam')
+            ->assertSee('INDOBATTERY Banjarmasin menyediakan aki mobil, motor, dan industri bergaransi resmi hingga 12 bulan. Antar pasang gratis area Banjarmasin Kota dan terima tukar tambah aki lama.')
+            ->assertSee('Cek digital + struk cetak')
             ->assertSee('Toko: Setiap hari, 09.00-18.00')
             ->assertSee('Pemurus Dalam, Banjarmasin Selatan')
             ->assertSee('Setiap hari, 09.00-18.00 (Layanan tetap 24 jam)')
@@ -60,6 +60,10 @@ class HomePageTest extends TestCase
             ->assertSee('images/storefront/storefront-exterior.webp')
             ->assertSee('alt="Tampak depan toko aki INDOBATTERY dengan rak aki dan spanduk toko"', false)
             ->assertSee('fetchpriority="high"', false)
+            ->assertSee('preserveAspectRatio="xMidYMid slice"', false)
+            ->assertSee('vector-effect="non-scaling-stroke"', false)
+            ->assertSee('stroke-surface/6', false)
+            ->assertSee('stroke-surface/8', false)
             ->assertSee('Buka layanan &amp; produk', false)
             ->assertSee('Buka halaman Cek Garansi')
             ->assertSee('Chat WhatsApp')
@@ -206,5 +210,26 @@ class HomePageTest extends TestCase
             ->assertSee('<urlset', false)
             ->assertSee('/produk')
             ->assertSee('/cek-garansi');
+    }
+
+    public function test_hero_pattern_supports_solid_and_photo_variants_without_inline_styles(): void
+    {
+        $solidHtml = (string) $this->blade('<x-hero-pattern variant="solid" />');
+        $photoHtml = (string) $this->blade('<x-hero-pattern variant="photo" />');
+
+        $this->assertStringContainsString('stroke-surface/10', $solidHtml);
+        $this->assertStringContainsString('stroke-surface/14', $solidHtml);
+        $this->assertStringNotContainsString('style=', $solidHtml);
+        $this->assertSame(14, substr_count($solidHtml, '<path'));
+        $this->assertLessThanOrEqual(15360, strlen($solidHtml));
+
+        $this->assertStringContainsString('stroke-surface/6', $photoHtml);
+        $this->assertStringContainsString('stroke-surface/8', $photoHtml);
+        $this->assertStringNotContainsString('style=', $photoHtml);
+
+        $this->get('/profile')->assertDontSee('hero-contour-mask', false);
+        $this->get('/produk')->assertDontSee('hero-contour-mask', false);
+        $this->get('/cek-garansi')->assertDontSee('hero-contour-mask', false);
+        $this->get('/ulasan')->assertDontSee('hero-contour-mask', false);
     }
 }

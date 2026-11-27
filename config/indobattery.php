@@ -91,7 +91,7 @@ return [
         ],
     ],
     'home' => [
-        'hero_description' => 'Aki mobil, motor, dan industri bergaransi resmi hingga 12 bulan. Antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.',
+        'hero_description' => 'INDOBATTERY Banjarmasin menyediakan aki mobil, motor, dan industri bergaransi resmi hingga 12 bulan. Antar pasang gratis area Banjarmasin Kota dan terima tukar tambah aki lama.',
         'product_description' => 'Pilihan aki GS Astra, Yuasa, Delkor, Amaron, Varta, Furukawa, Solite, G-Force, Massiv XP, dan Faster untuk mobil, motor, serta industri di Banjarmasin.',
         'warranty_description' => 'Garansi resmi hingga 12 bulan. Masukkan kode garansi INDOBATTERY Anda untuk melihat status perlindungan aki.',
         'profile_description' => 'Berdiri sejak 10 Maret 2026 di Banjar Indah Permai, Pemurus Dalam. Terima tukar tambah aki lama, buka setiap hari pukul 09.00-18.00.',
