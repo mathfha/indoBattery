@@ -62,18 +62,34 @@ class WarrantyPageTest extends TestCase
             'code' => 'IB-TEST-1234',
             'customer_name' => 'Rifki',
             'phone' => '081234567890',
+            'customer_address' => 'Jl. Banjar Indah Permai',
+            'license_plate' => 'da 1234 ab',
+            'mileage' => '45.000',
             'product_name' => 'Delkor DIN66',
             'brand' => 'Delkor',
+            'qty' => 1,
+            'unit_price' => 950000,
+            'discount' => 150000,
+            'warranty_months' => 12,
             'purchase_date' => today(),
             'expiry_date' => today()->addMonths(12),
         ]);
+
+        $this->assertSame(800000, $warranty->total_amount);
+        $this->assertSame('DA 1234 AB', $warranty->license_plate);
 
         $this->actingAs($admin)
             ->get('/admin/warranties')
             ->assertOk()
             ->assertSee('IB-TEST-1234')
+            ->assertSee('DA 1234 AB')
+            ->assertSee('Rp 800.000')
             ->assertSee('Share PDF ke WA');
-        $this->actingAs($admin)->get('/admin/warranties/create')->assertOk()->assertSee('Kode Garansi');
+        $this->actingAs($admin)
+            ->get('/admin/warranties/create')
+            ->assertOk()
+            ->assertSee('Data Pembeli')
+            ->assertSee('Detail Barang');
         $this->actingAs($admin)
             ->get('/admin/warranties/'.$warranty->id.'/edit')
             ->assertOk()

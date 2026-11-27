@@ -29,23 +29,23 @@ class WarrantiesTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('customer_name')
-                    ->label('Pelanggan')
+                    ->label('Pembeli')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('product_name')
-                    ->label('Produk Aki')
+                TextColumn::make('license_plate')
+                    ->label('No. Polisi')
+                    ->placeholder('-')
                     ->searchable(),
-                TextColumn::make('brand')
-                    ->label('Merek')
-                    ->searchable()
+                TextColumn::make('product_name')
+                    ->label('Nama Barang')
+                    ->searchable(),
+                TextColumn::make('total_amount')
+                    ->label('Total')
+                    ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
                     ->sortable(),
-                TextColumn::make('purchase_date')
-                    ->label('Tgl Beli')
-                    ->date('d M Y')
-                    ->sortable(),
-                TextColumn::make('expiry_date')
-                    ->label('Berlaku s/d')
-                    ->date('d M Y')
+                TextColumn::make('warranty_months')
+                    ->label('Garansi')
+                    ->formatStateUsing(static fn (int $state): string => "{$state} bln")
                     ->sortable(),
                 TextColumn::make('status')
                     ->label('Status')

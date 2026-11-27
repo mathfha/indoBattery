@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Warranties\Schemas;
 
+use App\Models\Product;
 use App\Models\Warranty;
+use Carbon\Carbon;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 
 class WarrantyForm
@@ -19,50 +24,167 @@ class WarrantyForm
             ->pluck('name', 'name')
             ->all();
 
+        $recalculateTotal = static function (Get $get, Set $set): void {
+            $qty = max(1, (int) $get('qty'));
+            $price = max(0, (int) $get('unit_price'));
+            $discount = max(0, (int) $get('discount'));
+            $set('total_amount', max(0, ($qty * $price) - $discount));
+        };
+
+        $recalculateExpiry = static function (Get $get, Set $set): void {
+            $purchase = $get('purchase_date');
+            $months = (int) ($get('warranty_months') ?? 12);
+            if ($purchase && $months > 0) {
+                $set('expiry_date', Carbon::parse($purchase)->addMonths($months)->toDateString());
+            }
+        };
+
         return $schema
             ->components([
-                TextInput::make('code')
-                    ->label('Kode Garansi')
-                    ->default(static fn (): string => Warranty::generateUniqueCode())
-                    ->required()
-                    ->unique(ignoreRecord: true)
-                    ->maxLength(32)
-                    ->extraInputAttributes(['style' => 'font-family: ui-monospace, monospace; text-transform: uppercase;'])
-                    ->helperText('Otomatis dibuat (contoh: IB-7K4M-X9PQ). Pelanggan memasukkan kode ini di /cek-garansi.'),
-                TextInput::make('customer_name')
-                    ->label('Nama Pelanggan')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('phone')
-                    ->label('No. HP / WhatsApp')
-                    ->tel()
-                    ->maxLength(40),
-                TextInput::make('vehicle')
-                    ->label('Kendaraan')
-                    ->placeholder('Contoh: Toyota Avanza / Honda PCX')
-                    ->maxLength(255),
-                TextInput::make('product_name')
-                    ->label('Tipe / Produk Aki')
-                    ->placeholder('Contoh: GS Astra NS60 12V 45Ah')
-                    ->required()
-                    ->maxLength(255),
-                Select::make('brand')
-                    ->label('Merek Aki')
-                    ->options($brandOptions)
-                    ->searchable()
-                    ->required(),
-                DatePicker::make('purchase_date')
-                    ->label('Tanggal Pembelian')
-                    ->default(today())
-                    ->required(),
-                DatePicker::make('expiry_date')
-                    ->label('Masa Berlaku Sampai')
-                    ->default(today()->addMonths(12))
-                    ->required(),
-                Textarea::make('notes')
-                    ->label('Catatan Teknisi')
-                    ->rows(3)
-                    ->columnSpanFull(),
+                Section::make('Data Pembeli & Kendaraan')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('customer_name')
+                            ->label('Nama Pembeli')
+                            ->required()
+                            ->maxLength(255),
+                        TextInput::make('phone')
+                            ->label('No. HP / WhatsApp')
+                            ->tel()
+                            ->placeholder('08...')
+                            ->maxLength(40),
+                        TextInput::make('customer_address')
+                            ->label('Alamat Pembeli')
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+                        TextInput::make('license_plate')
+                            ->label('No. Polisi')
+                            ->placeholder('DA 1234 XX')
+                            ->maxLength(40),
+                        TextInput::make('mileage')
+                            ->label('KM Kendaraan')
+                            ->placeholder('45.000')
+                            ->maxLength(40),
+                        TextInput::make('vehicle')
+                            ->label('Kendaraan (Opsional)')
+                            ->placeholder('Contoh: Toyota Avanza / Honda PCX')
+                            ->maxLength(255)
+                            ->columnSpanFull(),
+                    ]),
+
+                Section::make('Detail Barang & Harga (Invoice)')
+                    ->columns(2)
+                    ->schema([
+                        Select::make('product_id')
+                            ->label('Pilih Barang dari Stok (Otomatis Isi Harga & Kurangi Stok)')
+                            ->options(static fn (): array => Product::query()
+                                ->where('is_active', true)
+                                ->orderBy('name')
+                                ->get()
+                                ->mapWithKeys(static fn (Product $p): array => [
+                                    $p->id => "{$p->name} — Rp ".number_format($p->selling_price, 0, ',', '.')." (Stok: {$p->stock})",
+                                ])
+                                ->all())
+                            ->searchable()
+                            ->live()
+                            ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateTotal, $recalculateExpiry): void {
+                                if (! $state) {
+                                    return;
+                                }
+
+                                $product = Product::query()->find($state);
+                                if ($product === null) {
+                                    return;
+                                }
+
+                                $set('product_name', $product->name);
+                                $set('brand', $product->brand);
+                                $set('unit_price', $product->selling_price);
+                                $set('warranty_months', $product->default_warranty_months);
+                                $recalculateTotal($get, $set);
+                                $recalculateExpiry($get, $set);
+                            })
+                            ->helperText('Pilih aki dari Data Barang agar harga terisi otomatis dan stok berkurang otomatis saat disimpan.')
+                            ->columnSpanFull(),
+                        TextInput::make('product_name')
+                            ->label('Nama Barang / Tipe Aki')
+                            ->placeholder('Otomatis terisi saat pilih barang di atas')
+                            ->required()
+                            ->maxLength(255),
+                        Select::make('brand')
+                            ->label('Merek Aki')
+                            ->options($brandOptions)
+                            ->searchable()
+                            ->required(),
+                        TextInput::make('qty')
+                            ->label('QTY')
+                            ->numeric()
+                            ->minValue(1)
+                            ->default(1)
+                            ->required()
+                            ->live(onBlur: true)
+                            ->afterStateUpdated($recalculateTotal),
+                        TextInput::make('unit_price')
+                            ->label('Harga Satuan (Rp)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->default(0)
+                            ->prefix('Rp')
+                            ->required()
+                            ->live(onBlur: true)
+                            ->afterStateUpdated($recalculateTotal),
+                        TextInput::make('discount')
+                            ->label('Potongan / Tukar Tambah (Rp)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->default(0)
+                            ->prefix('Rp')
+                            ->live(onBlur: true)
+                            ->afterStateUpdated($recalculateTotal),
+                        TextInput::make('total_amount')
+                            ->label('Total (Rp)')
+                            ->numeric()
+                            ->prefix('Rp')
+                            ->default(0)
+                            ->readOnly(),
+                        Textarea::make('notes')
+                            ->label('Catatan Teknisi')
+                            ->rows(2)
+                            ->columnSpanFull(),
+                    ]),
+
+                Section::make('Garansi Resmi')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('code')
+                            ->label('Kode Garansi')
+                            ->default(static fn (): string => Warranty::generateUniqueCode())
+                            ->required()
+                            ->unique(ignoreRecord: true)
+                            ->maxLength(32)
+                            ->extraInputAttributes(['style' => 'font-family: ui-monospace, monospace; text-transform: uppercase;']),
+                        Select::make('warranty_months')
+                            ->label('Pilihan Garansi')
+                            ->options([
+                                12 => 'Garansi 12 bulan',
+                                6 => 'Garansi 6 bulan',
+                                3 => 'Garansi 3 bulan',
+                            ])
+                            ->default(12)
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated($recalculateExpiry),
+                        DatePicker::make('purchase_date')
+                            ->label('Tanggal Invoice / Beli')
+                            ->default(today())
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated($recalculateExpiry),
+                        DatePicker::make('expiry_date')
+                            ->label('Berlaku Sampai')
+                            ->default(today()->addMonths(12))
+                            ->required(),
+                    ]),
             ]);
     }
 }

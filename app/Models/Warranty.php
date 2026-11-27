@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -18,9 +19,18 @@ class Warranty extends Model
         'normalized_code',
         'customer_name',
         'phone',
+        'customer_address',
         'vehicle',
+        'license_plate',
+        'mileage',
+        'product_id',
         'product_name',
         'brand',
+        'qty',
+        'unit_price',
+        'discount',
+        'total_amount',
+        'warranty_months',
         'purchase_date',
         'expiry_date',
         'notes',
@@ -32,6 +42,12 @@ class Warranty extends Model
     protected function casts(): array
     {
         return [
+            'product_id' => 'integer',
+            'qty' => 'integer',
+            'unit_price' => 'integer',
+            'discount' => 'integer',
+            'total_amount' => 'integer',
+            'warranty_months' => 'integer',
             'purchase_date' => 'date',
             'expiry_date' => 'date',
         ];
@@ -46,7 +62,80 @@ class Warranty extends Model
 
             $warranty->code = strtoupper(trim((string) $warranty->code));
             $warranty->normalized_code = static::normalizeCode($warranty->code);
+
+            if (filled($warranty->license_plate)) {
+                $warranty->license_plate = strtoupper(trim((string) $warranty->license_plate));
+            }
+
+            if ($warranty->product_id !== null) {
+                $product = Product::query()->find($warranty->product_id);
+                if ($product !== null) {
+                    if (trim((string) $warranty->product_name) === '') {
+                        $warranty->product_name = $product->name;
+                    }
+                    if (trim((string) $warranty->brand) === '') {
+                        $warranty->brand = $product->brand;
+                    }
+                    if ((int) ($warranty->unit_price ?? 0) <= 0) {
+                        $warranty->unit_price = $product->selling_price;
+                    }
+                }
+            }
+
+            $qty = max(1, (int) ($warranty->qty ?? 1));
+            $unitPrice = max(0, (int) ($warranty->unit_price ?? 0));
+            $discount = max(0, (int) ($warranty->discount ?? 0));
+            $warranty->qty = $qty;
+            $warranty->unit_price = $unitPrice;
+            $warranty->discount = $discount;
+            $warranty->total_amount = max(0, ($qty * $unitPrice) - $discount);
+            $warranty->warranty_months = (int) ($warranty->warranty_months ?? 12);
         });
+
+        static::created(function (Warranty $warranty): void {
+            $warranty->syncStockMovement();
+        });
+
+        static::updated(function (Warranty $warranty): void {
+            if ($warranty->wasChanged(['product_id', 'qty'])) {
+                $warranty->syncStockMovement();
+            }
+        });
+
+        static::deleting(function (Warranty $warranty): void {
+            StockMovement::query()
+                ->where('warranty_id', $warranty->id)
+                ->get()
+                ->each
+                ->delete();
+        });
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+
+    public function syncStockMovement(): void
+    {
+        StockMovement::query()
+            ->where('warranty_id', $this->id)
+            ->get()
+            ->each
+            ->delete();
+
+        if ($this->product_id === null) {
+            return;
+        }
+
+        StockMovement::query()->create([
+            'product_id' => $this->product_id,
+            'warranty_id' => $this->id,
+            'type' => StockMovement::TYPE_OUT,
+            'qty' => max(1, $this->qty),
+            'notes' => "Penjualan Invoice {$this->code}",
+            'moved_at' => now(),
+        ]);
     }
 
     public static function normalizeCode(string $code): string

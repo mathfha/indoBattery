@@ -19,8 +19,8 @@ class WarrantyReceiptPdfController extends Controller
         $pdf = Pdf::loadView('pdf.warranty-receipt', [
             'warranty' => $warranty,
             'store' => config('indobattery.store'),
-        ])->setPaper('a5', 'portrait');
+        ])->setPaper('a5', 'landscape');
 
-        return $pdf->stream("struk-garansi-{$warranty->code}.pdf");
+        return $pdf->stream("invoice-garansi-{$warranty->code}.pdf");
     }
 }
