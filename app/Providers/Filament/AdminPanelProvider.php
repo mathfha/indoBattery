@@ -34,6 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->homeUrl(static fn (): string => auth()->user()?->isTeknisi() ? InvoiceResource::getUrl('index') : Dashboard::getUrl())
             ->login()
+            ->globalSearch(false)
             ->darkMode(false)
             ->brandName('INDOBATTERY Admin')
             ->brandLogo(asset('images/logo/indobattery-logo-dark.svg'))

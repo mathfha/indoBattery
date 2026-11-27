@@ -25,7 +25,7 @@ return [
         ],
         'contact_note' => 'Aktif untuk konsultasi & layanan antar pasang 24 jam.',
         'intro' => 'Cek, pasang, dan antar aki 24 jam ke lokasi Anda di Banjarmasin.',
-        'profile' => 'Berpengalaman puluhan tahun di Banjarmasin Selatan, INDOBATTERY melayani kebutuhan aki kendaraan dan industri dengan produk 100% original, pengecekan digital yang transparan, garansi resmi hingga 12 bulan, tukar tambah aki lama, serta antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.',
+        'profile' => 'Berpengalaman puluhan tahun di bidangnya, INDOBATTERY melayani kebutuhan aki kendaraan dan industri dengan produk 100% original, pengecekan digital yang transparan, garansi resmi hingga 12 bulan, tukar tambah aki lama, serta antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.',
         'story' => 'Setiap kendaraan tidak selalu langsung butuh aki baru. Di toko maupun saat panggilan darurat 24 jam, teknisi INDOBATTERY memeriksa kondisi sel, tegangan aki, dan pengisian alternator terlebih dahulu dengan alat tester digital lengkap beserta hasil cetak sebelum menyarankan penggantian.',
         'advantages' => [
             [

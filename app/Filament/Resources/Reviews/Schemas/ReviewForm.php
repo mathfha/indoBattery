@@ -32,11 +32,6 @@ class ReviewForm
                     ])
                     ->default(5)
                     ->required(),
-                TextInput::make('area')
-                    ->label('Sumber / Lokasi')
-                    ->required()
-                    ->default('Google Maps')
-                    ->maxLength(255),
                 Select::make('category')
                     ->label('Kategori')
                     ->options(config('indobattery.review_categories', [
@@ -69,13 +64,6 @@ class ReviewForm
                 TextInput::make('image_alt')
                     ->label('Deskripsi Foto (Alt Text)')
                     ->maxLength(255),
-                TextInput::make('sort_order')
-                    ->label('Urutan Tampil')
-                    ->required()
-                    ->numeric()
-                    ->inputMode('numeric')
-                    ->default(0)
-                    ->helperText('Angka kecil tampil lebih dulu di Beranda (3 teratas) & Ulasan.'),
                 Toggle::make('is_published')
                     ->label('Tampilkan di Website')
                     ->default(true),

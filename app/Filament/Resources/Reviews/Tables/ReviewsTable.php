@@ -43,10 +43,6 @@ class ReviewsTable
                     ->searchable(),
                 ToggleColumn::make('is_published')
                     ->label('Tampil'),
-                TextColumn::make('sort_order')
-                    ->label('Urutan')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('updated_at')
                     ->label('Diubah')
                     ->dateTime('d M Y H:i')

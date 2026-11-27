@@ -40,6 +40,12 @@ class Review extends Model
 
     protected static function booted(): void
     {
+        static::saving(function (Review $review): void {
+            if (trim((string) $review->area) === '') {
+                $review->area = 'Google Maps';
+            }
+        });
+
         static::updating(function (Review $review): void {
             if (! $review->isDirty('image')) {
                 return;
