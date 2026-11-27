@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Products\Tables;
 use App\Models\Product;
 use App\Models\StockMovement;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -23,10 +24,6 @@ class ProductsTable
         return $table
             ->defaultSort('name')
             ->columns([
-                TextColumn::make('sku')
-                    ->label('SKU')
-                    ->placeholder('-')
-                    ->searchable(),
                 TextColumn::make('name')
                     ->label('Nama Barang')
                     ->searchable()
@@ -52,9 +49,6 @@ class ProductsTable
                         default => 'success',
                     })
                     ->sortable(),
-                TextColumn::make('default_warranty_months')
-                    ->label('Garansi')
-                    ->formatStateUsing(static fn (int $state): string => "{$state} bln"),
                 IconColumn::make('is_active')
                     ->label('Aktif')
                     ->boolean(),
@@ -68,6 +62,7 @@ class ProductsTable
                         TextInput::make('qty')
                             ->label('Jumlah Barang Masuk')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(1)
                             ->default(1)
                             ->required(),
@@ -93,6 +88,7 @@ class ProductsTable
                         TextInput::make('qty')
                             ->label('Jumlah Barang Keluar')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(1)
                             ->default(1)
                             ->required(),
@@ -110,8 +106,10 @@ class ProductsTable
                             'moved_at' => now(),
                         ]);
                     }),
-                EditAction::make()->label('Edit'),
-                DeleteAction::make()->label('Hapus'),
+                ActionGroup::make([
+                    EditAction::make()->label('Edit'),
+                    DeleteAction::make()->label('Hapus'),
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

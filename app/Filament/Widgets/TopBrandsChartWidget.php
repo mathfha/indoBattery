@@ -12,6 +12,8 @@ class TopBrandsChartWidget extends ChartWidget
 {
     protected static ?int $sort = 3;
 
+    protected ?string $maxHeight = '260px';
+
     protected ?string $heading = 'Penjualan Aki per Merek';
 
     protected function getData(): array

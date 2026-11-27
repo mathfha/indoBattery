@@ -12,6 +12,7 @@ use App\Filament\Resources\Warranties\Schemas\WarrantyForm;
 use App\Models\Warranty;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -103,13 +104,15 @@ class InvoiceResource extends Resource
                             Js::from($record->whatsappReceiptUrl()),
                         ),
                     ]),
-                Action::make('download_pdf')
-                    ->label('PDF')
-                    ->icon('heroicon-o-document-arrow-down')
-                    ->color('gray')
-                    ->url(static fn (Warranty $record): string => $record->pdfUrl(), shouldOpenInNewTab: true),
-                EditAction::make()->label('Edit'),
-                DeleteAction::make()->label('Hapus'),
+                ActionGroup::make([
+                    Action::make('download_pdf')
+                        ->label('Download PDF')
+                        ->icon('heroicon-o-document-arrow-down')
+                        ->color('gray')
+                        ->url(static fn (Warranty $record): string => $record->pdfUrl(), shouldOpenInNewTab: true),
+                    EditAction::make()->label('Edit'),
+                    DeleteAction::make()->label('Hapus'),
+                ]),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

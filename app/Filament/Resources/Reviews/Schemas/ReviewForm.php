@@ -73,6 +73,7 @@ class ReviewForm
                     ->label('Urutan Tampil')
                     ->required()
                     ->numeric()
+                    ->inputMode('numeric')
                     ->default(0)
                     ->helperText('Angka kecil tampil lebih dulu di Beranda (3 teratas) & Ulasan.'),
                 Toggle::make('is_published')

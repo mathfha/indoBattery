@@ -39,6 +39,7 @@ class StockMovementForm
                 TextInput::make('qty')
                     ->label('Jumlah')
                     ->numeric()
+                    ->inputMode('numeric')
                     ->minValue(1)
                     ->default(1)
                     ->required(),

@@ -30,6 +30,7 @@ class WarrantyStatusForm
             ->components([
                 Section::make('Informasi Pelanggan & Aki')
                     ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
                         TextInput::make('code')
                             ->label('Kode Garansi')
@@ -48,13 +49,13 @@ class WarrantyStatusForm
 
                 Section::make('Masa Berlaku & Catatan Klaim Garansi')
                     ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
                         Select::make('warranty_months')
                             ->label('Lama Garansi')
                             ->options([
-                                12 => 'Garansi 12 bulan',
-                                6 => 'Garansi 6 bulan',
-                                3 => 'Garansi 3 bulan',
+                                12 => 'Aki Kering — Garansi 1 Tahun (12 bulan)',
+                                6 => 'Aki Basah — Garansi 6 Bulan',
                             ])
                             ->required()
                             ->live()

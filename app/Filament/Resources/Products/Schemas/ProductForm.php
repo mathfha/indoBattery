@@ -21,11 +21,6 @@ class ProductForm
 
         return $schema
             ->components([
-                TextInput::make('sku')
-                    ->label('Kode / SKU (Opsional)')
-                    ->placeholder('Contoh: NS60-GS')
-                    ->unique(ignoreRecord: true)
-                    ->maxLength(64),
                 TextInput::make('name')
                     ->label('Nama Barang / Tipe Aki')
                     ->placeholder('Contoh: GS Astra NS60 12V 45Ah')
@@ -45,6 +40,7 @@ class ProductForm
                         TextInput::make('default_cost_price')
                             ->label('Harga Modal Default (Rp)')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
                             ->prefix('Rp')
@@ -52,6 +48,7 @@ class ProductForm
                         TextInput::make('default_selling_price')
                             ->label('Harga Jual Default (Rp)')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
                             ->prefix('Rp')
@@ -94,6 +91,7 @@ class ProductForm
                 TextInput::make('cost_price')
                     ->label('Harga Modal per Aki (Rp)')
                     ->numeric()
+                    ->inputMode('numeric')
                     ->minValue(0)
                     ->default(0)
                     ->prefix('Rp')
@@ -101,22 +99,15 @@ class ProductForm
                 TextInput::make('selling_price')
                     ->label('Harga Jual per Aki (Rp)')
                     ->numeric()
+                    ->inputMode('numeric')
                     ->minValue(0)
                     ->default(0)
                     ->prefix('Rp')
                     ->required(),
-                Select::make('default_warranty_months')
-                    ->label('Garansi Bawaan')
-                    ->options([
-                        12 => 'Garansi 12 bulan',
-                        6 => 'Garansi 6 bulan',
-                        3 => 'Garansi 3 bulan',
-                    ])
-                    ->default(12)
-                    ->required(),
                 TextInput::make('stock')
                     ->label('Stok Awal / Saat Ini')
                     ->numeric()
+                    ->inputMode('numeric')
                     ->default(0)
                     ->required()
                     ->disabledOn('edit')

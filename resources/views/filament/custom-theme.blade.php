@@ -107,6 +107,47 @@
     .fi-simple-main {
         border-top: 4px solid var(--ib-accent) !important;
     }
+
+    /* Mobile-first ergonomics untuk input dari HP */
+    @media (max-width: 767px) {
+        .fi-input,
+        .fi-select-input,
+        .fi-textarea,
+        .choices__input {
+            font-size: 16px !important;
+        }
+
+        .fi-btn,
+        .fi-input-wrp,
+        .fi-select-input,
+        .fi-sidebar-item-btn,
+        .fi-topbar-open-sidebar-btn {
+            min-height: 44px;
+        }
+
+        .fi-header-actions,
+        .fi-form-actions {
+            width: 100%;
+        }
+
+        .fi-form-actions .fi-ac {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .fi-form-actions .fi-ac > * {
+            width: 100%;
+        }
+
+        .fi-ta-content {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .fi-section-content {
+            padding: 1rem !important;
+        }
+    }
 </style>
 <script>
     window.indobatteryShareWarrantyPdf = async function (pdfUrl, code, messageText, fallbackWaUrl) {

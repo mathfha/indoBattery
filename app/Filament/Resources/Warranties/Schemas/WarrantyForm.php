@@ -40,6 +40,7 @@ class WarrantyForm
             ->components([
                 Section::make('Data Pembeli & Kendaraan')
                     ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
                         TextInput::make('customer_name')
                             ->label('Nama Pembeli')
@@ -71,6 +72,7 @@ class WarrantyForm
 
                 Section::make('Detail Barang & Harga (Invoice)')
                     ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
                         Select::make('product_id')
                             ->label('Pilih Barang dari Stok (Otomatis Isi Harga & Kurangi Stok)')
@@ -132,6 +134,7 @@ class WarrantyForm
                         TextInput::make('qty')
                             ->label('QTY')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(1)
                             ->default(1)
                             ->required()
@@ -140,12 +143,14 @@ class WarrantyForm
                         TextInput::make('cost_price')
                             ->label('Harga Modal (Rp)')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
                             ->prefix('Rp'),
                         TextInput::make('unit_price')
                             ->label('Harga Satuan (Rp)')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
                             ->prefix('Rp')
@@ -155,6 +160,7 @@ class WarrantyForm
                         TextInput::make('discount')
                             ->label('Potongan / Tukar Tambah (Rp)')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
                             ->prefix('Rp')
@@ -163,9 +169,11 @@ class WarrantyForm
                         TextInput::make('total_amount')
                             ->label('Total (Rp)')
                             ->numeric()
+                            ->inputMode('numeric')
                             ->prefix('Rp')
                             ->default(0)
-                            ->readOnly(),
+                            ->readOnly()
+                            ->columnSpanFull(),
                         Textarea::make('notes')
                             ->label('Catatan Teknisi')
                             ->rows(2)
@@ -174,6 +182,7 @@ class WarrantyForm
 
                 Section::make('Garansi Resmi')
                     ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
                         TextInput::make('code')
                             ->label('Kode Garansi')
@@ -185,9 +194,8 @@ class WarrantyForm
                         Select::make('warranty_months')
                             ->label('Pilihan Garansi')
                             ->options([
-                                12 => 'Garansi 12 bulan',
-                                6 => 'Garansi 6 bulan',
-                                3 => 'Garansi 3 bulan',
+                                12 => 'Aki Kering — Garansi 1 Tahun (12 bulan)',
+                                6 => 'Aki Basah — Garansi 6 Bulan',
                             ])
                             ->default(12)
                             ->required()

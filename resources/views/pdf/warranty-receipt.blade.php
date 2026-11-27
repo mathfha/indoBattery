@@ -304,15 +304,11 @@
                     <td colspan="2" class="warranty-check-cell">
                         <div>
                             <span class="checkbox {{ $warranty->warranty_months === 12 ? 'is-checked' : '' }}">{{ $warranty->warranty_months === 12 ? 'v' : '' }}</span>
-                            Garansi 12 bulan
+                            Aki Kering (Garansi 1 Tahun)
                         </div>
                         <div>
                             <span class="checkbox {{ $warranty->warranty_months === 6 ? 'is-checked' : '' }}">{{ $warranty->warranty_months === 6 ? 'v' : '' }}</span>
-                            Garansi 6 bulan
-                        </div>
-                        <div>
-                            <span class="checkbox {{ $warranty->warranty_months === 3 ? 'is-checked' : '' }}">{{ $warranty->warranty_months === 3 ? 'v' : '' }}</span>
-                            Garansi 3 bulan
+                            Aki Basah (Garansi 6 Bulan)
                         </div>
                     </td>
                     <td colspan="3" class="total-label">T O T A L</td>
