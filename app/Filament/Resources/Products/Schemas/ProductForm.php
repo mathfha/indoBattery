@@ -4,19 +4,17 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Models\Brand;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 
 class ProductForm
 {
     public static function configure(Schema $schema): Schema
     {
-        $brandOptions = collect(config('indobattery.brands', []))
-            ->pluck('name', 'name')
-            ->all();
-
         $categoryOptions = collect(config('indobattery.categories', []))
             ->pluck('name', 'name')
             ->all();
@@ -34,10 +32,56 @@ class ProductForm
                     ->required()
                     ->maxLength(255),
                 Select::make('brand')
-                    ->label('Merek')
-                    ->options($brandOptions)
+                    ->label('Merek (Otomatis Isi Harga Modal & Jual)')
+                    ->options(static fn (): array => Brand::optionsForSelect())
                     ->searchable()
-                    ->required(),
+                    ->required()
+                    ->live()
+                    ->createOptionForm([
+                        TextInput::make('name')
+                            ->label('Nama Merek Baru')
+                            ->required()
+                            ->maxLength(255),
+                        TextInput::make('default_cost_price')
+                            ->label('Harga Modal Default (Rp)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->default(0)
+                            ->prefix('Rp')
+                            ->required(),
+                        TextInput::make('default_selling_price')
+                            ->label('Harga Jual Default (Rp)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->default(0)
+                            ->prefix('Rp')
+                            ->required(),
+                    ])
+                    ->createOptionUsing(static function (array $data): string {
+                        $brand = Brand::query()->updateOrCreate(
+                            ['name' => trim((string) $data['name'])],
+                            [
+                                'default_cost_price' => (int) ($data['default_cost_price'] ?? 0),
+                                'default_selling_price' => (int) ($data['default_selling_price'] ?? 0),
+                                'is_active' => true,
+                            ]
+                        );
+
+                        return $brand->name;
+                    })
+                    ->afterStateUpdated(static function ($state, Set $set): void {
+                        if (! $state) {
+                            return;
+                        }
+
+                        $pricing = Brand::pricingForBrand((string) $state);
+                        if ($pricing['cost_price'] > 0) {
+                            $set('cost_price', $pricing['cost_price']);
+                        }
+                        if ($pricing['selling_price'] > 0) {
+                            $set('selling_price', $pricing['selling_price']);
+                        }
+                    }),
                 Select::make('category')
                     ->label('Kategori')
                     ->options($categoryOptions ?: [
@@ -47,8 +91,15 @@ class ProductForm
                     ])
                     ->default('Aki mobil')
                     ->required(),
+                TextInput::make('cost_price')
+                    ->label('Harga Modal per Aki (Rp)')
+                    ->numeric()
+                    ->minValue(0)
+                    ->default(0)
+                    ->prefix('Rp')
+                    ->required(),
                 TextInput::make('selling_price')
-                    ->label('Harga Jual Satuan (Rp)')
+                    ->label('Harga Jual per Aki (Rp)')
                     ->numeric()
                     ->minValue(0)
                     ->default(0)

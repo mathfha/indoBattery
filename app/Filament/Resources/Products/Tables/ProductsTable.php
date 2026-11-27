@@ -35,6 +35,10 @@ class ProductsTable
                     ->label('Merek')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('cost_price')
+                    ->label('Harga Modal')
+                    ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
+                    ->sortable(),
                 TextColumn::make('selling_price')
                     ->label('Harga Jual')
                     ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))

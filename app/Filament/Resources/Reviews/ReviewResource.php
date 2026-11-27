@@ -20,6 +20,8 @@ class ReviewResource extends Resource
 
     protected static ?string $navigationLabel = 'Ulasan Pelanggan';
 
+    protected static ?int $navigationSort = 6;
+
     protected static ?string $modelLabel = 'Ulasan';
 
     protected static ?string $pluralModelLabel = 'Ulasan Pelanggan';

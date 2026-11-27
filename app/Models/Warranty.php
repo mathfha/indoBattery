@@ -27,6 +27,7 @@ class Warranty extends Model
         'product_name',
         'brand',
         'qty',
+        'cost_price',
         'unit_price',
         'discount',
         'total_amount',
@@ -44,6 +45,7 @@ class Warranty extends Model
         return [
             'product_id' => 'integer',
             'qty' => 'integer',
+            'cost_price' => 'integer',
             'unit_price' => 'integer',
             'discount' => 'integer',
             'total_amount' => 'integer',
@@ -76,9 +78,20 @@ class Warranty extends Model
                     if (trim((string) $warranty->brand) === '') {
                         $warranty->brand = $product->brand;
                     }
+                    if ((int) ($warranty->cost_price ?? 0) <= 0) {
+                        $warranty->cost_price = $product->cost_price;
+                    }
                     if ((int) ($warranty->unit_price ?? 0) <= 0) {
                         $warranty->unit_price = $product->selling_price;
                     }
+                }
+            } elseif (filled($warranty->brand)) {
+                $pricing = Brand::pricingForBrand((string) $warranty->brand);
+                if ((int) ($warranty->cost_price ?? 0) <= 0 && $pricing['cost_price'] > 0) {
+                    $warranty->cost_price = $pricing['cost_price'];
+                }
+                if ((int) ($warranty->unit_price ?? 0) <= 0 && $pricing['selling_price'] > 0) {
+                    $warranty->unit_price = $pricing['selling_price'];
                 }
             }
 

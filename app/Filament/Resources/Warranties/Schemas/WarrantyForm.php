@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Warranties\Schemas;
 
+use App\Models\Brand;
 use App\Models\Product;
 use App\Models\Warranty;
 use Carbon\Carbon;
@@ -20,10 +21,6 @@ class WarrantyForm
 {
     public static function configure(Schema $schema): Schema
     {
-        $brandOptions = collect(config('indobattery.brands', []))
-            ->pluck('name', 'name')
-            ->all();
-
         $recalculateTotal = static function (Get $get, Set $set): void {
             $qty = max(1, (int) $get('qty'));
             $price = max(0, (int) $get('unit_price'));
@@ -99,6 +96,7 @@ class WarrantyForm
 
                                 $set('product_name', $product->name);
                                 $set('brand', $product->brand);
+                                $set('cost_price', $product->cost_price);
                                 $set('unit_price', $product->selling_price);
                                 $set('warranty_months', $product->default_warranty_months);
                                 $recalculateTotal($get, $set);
@@ -113,9 +111,24 @@ class WarrantyForm
                             ->maxLength(255),
                         Select::make('brand')
                             ->label('Merek Aki')
-                            ->options($brandOptions)
+                            ->options(static fn (): array => Brand::optionsForSelect())
                             ->searchable()
-                            ->required(),
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateTotal): void {
+                                if (! $state || $get('product_id')) {
+                                    return;
+                                }
+
+                                $pricing = Brand::pricingForBrand((string) $state);
+                                if ($pricing['cost_price'] > 0 && (int) $get('cost_price') <= 0) {
+                                    $set('cost_price', $pricing['cost_price']);
+                                }
+                                if ($pricing['selling_price'] > 0 && (int) $get('unit_price') <= 0) {
+                                    $set('unit_price', $pricing['selling_price']);
+                                    $recalculateTotal($get, $set);
+                                }
+                            }),
                         TextInput::make('qty')
                             ->label('QTY')
                             ->numeric()
@@ -124,6 +137,12 @@ class WarrantyForm
                             ->required()
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),
+                        TextInput::make('cost_price')
+                            ->label('Harga Modal (Rp)')
+                            ->numeric()
+                            ->minValue(0)
+                            ->default(0)
+                            ->prefix('Rp'),
                         TextInput::make('unit_price')
                             ->label('Harga Satuan (Rp)')
                             ->numeric()

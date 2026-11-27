@@ -22,6 +22,8 @@ class WarrantyResource extends Resource
 
     protected static ?string $navigationLabel = 'Garansi Aki';
 
+    protected static ?int $navigationSort = 2;
+
     protected static ?string $modelLabel = 'Garansi';
 
     protected static ?string $pluralModelLabel = 'Garansi Aki';

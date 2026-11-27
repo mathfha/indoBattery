@@ -82,6 +82,11 @@ class WarrantyPageTest extends TestCase
             ->get('/admin/warranties')
             ->assertOk()
             ->assertSee('IB-TEST-1234')
+            ->assertDontSee('Share PDF ke WA');
+        $this->actingAs($admin)
+            ->get('/admin/invoices')
+            ->assertOk()
+            ->assertSee('IB-TEST-1234')
             ->assertSee('DA 1234 AB')
             ->assertSee('Rp 800.000')
             ->assertSee('Share PDF ke WA');

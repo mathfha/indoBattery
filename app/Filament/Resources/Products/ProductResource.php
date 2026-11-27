@@ -20,11 +20,13 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static ?string $navigationLabel = 'Data Barang / Aki';
+    protected static ?string $navigationLabel = 'Daftar Aki';
 
-    protected static ?string $modelLabel = 'Barang';
+    protected static ?int $navigationSort = 3;
 
-    protected static ?string $pluralModelLabel = 'Data Barang / Aki';
+    protected static ?string $modelLabel = 'Aki';
+
+    protected static ?string $pluralModelLabel = 'Daftar Aki';
 
     protected static ?string $recordTitleAttribute = 'name';
 

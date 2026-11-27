@@ -19,11 +19,13 @@ class StockMovementResource extends Resource
 {
     protected static ?string $model = StockMovement::class;
 
-    protected static ?string $navigationLabel = 'Stok Masuk & Keluar';
+    protected static ?string $navigationLabel = 'Barang Masuk & Keluar';
 
-    protected static ?string $modelLabel = 'Mutasi Stok';
+    protected static ?int $navigationSort = 4;
 
-    protected static ?string $pluralModelLabel = 'Stok Masuk & Keluar';
+    protected static ?string $modelLabel = 'Catatan Barang';
+
+    protected static ?string $pluralModelLabel = 'Barang Masuk & Keluar';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowsRightLeft;
 

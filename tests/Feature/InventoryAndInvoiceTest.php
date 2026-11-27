@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Brand;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\User;
@@ -87,12 +88,56 @@ class InventoryAndInvoiceTest extends TestCase
             'stock' => 10,
         ]);
 
+        $this->actingAs($admin)->get('/admin/brands')->assertOk()->assertSee('Merek &amp; Harga', false);
+        $this->actingAs($admin)->get('/admin/brands/create')->assertOk()->assertSee('Harga Modal Default');
         $this->actingAs($admin)->get('/admin/products')->assertOk()->assertSee('Yuasa GTZ7S');
-        $this->actingAs($admin)->get('/admin/products/create')->assertOk()->assertSee('Harga Jual Satuan');
-        $this->actingAs($admin)->get('/admin/stock-movements')->assertOk()->assertSee('Stok Masuk &amp; Keluar', false);
+        $this->actingAs($admin)->get('/admin/products/create')->assertOk()->assertSee('Harga Modal per Aki');
+        $this->actingAs($admin)->get('/admin/stock-movements')->assertOk()->assertSee('Barang Masuk &amp; Keluar', false);
         $this->actingAs($admin)->get('/admin/stock-movements/create')->assertOk()->assertSee('Jenis Mutasi');
 
+        $this->actingAs($guest)->get('/admin/brands')->assertForbidden();
         $this->actingAs($guest)->get('/admin/products')->assertForbidden();
         $this->actingAs($guest)->get('/admin/stock-movements')->assertForbidden();
+    }
+
+    public function test_brand_default_cost_and_selling_prices_auto_fill_products_and_invoices(): void
+    {
+        Brand::query()->create([
+            'name' => 'Amaron',
+            'default_cost_price' => 750000,
+            'default_selling_price' => 980000,
+            'is_active' => true,
+        ]);
+
+        // Tambah barang dengan merek Amaron tanpa isi harga modal/jual manual
+        $product = Product::query()->create([
+            'name' => 'Amaron Hi-Life NS60',
+            'brand' => 'Amaron',
+            'category' => 'Aki mobil',
+            'stock' => 4,
+        ]);
+
+        $this->assertSame(750000, $product->cost_price);
+        $this->assertSame(980000, $product->selling_price);
+
+        // Buat invoice memilih barang tersebut -> harga modal & jual terisi otomatis
+        $warranty = Warranty::query()->create([
+            'customer_name' => 'Surya',
+            'product_id' => $product->id,
+            'qty' => 1,
+            'warranty_months' => 12,
+            'purchase_date' => today(),
+            'expiry_date' => today()->addMonths(12),
+        ]);
+
+        $this->assertSame(750000, $warranty->cost_price);
+        $this->assertSame(980000, $warranty->unit_price);
+        $this->assertSame(980000, $warranty->total_amount);
+        $this->assertSame(3, $product->fresh()->stock);
+
+        $admin = User::factory()->create(['email' => 'idb@rifki.com']);
+        $this->actingAs($admin)->get('/admin/invoices')->assertOk()->assertSee('Invoice Penjualan')->assertSee($warranty->code);
+        $this->actingAs($admin)->get('/admin/invoices/create')->assertOk()->assertSee('Data Pembeli');
+        $this->actingAs($admin)->get('/admin/invoices/'.$warranty->id)->assertOk()->assertSee('TOKO AKI TERLENGKAP')->assertSee($warranty->code);
     }
 }
