@@ -4,10 +4,9 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Warranties;
 
-use App\Filament\Resources\Warranties\Pages\CreateWarranty;
 use App\Filament\Resources\Warranties\Pages\EditWarranty;
 use App\Filament\Resources\Warranties\Pages\ListWarranties;
-use App\Filament\Resources\Warranties\Schemas\WarrantyForm;
+use App\Filament\Resources\Warranties\Schemas\WarrantyStatusForm;
 use App\Filament\Resources\Warranties\Tables\WarrantiesTable;
 use App\Models\Warranty;
 use BackedEnum;
@@ -32,9 +31,14 @@ class WarrantyResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
     public static function form(Schema $schema): Schema
     {
-        return WarrantyForm::configure($schema);
+        return WarrantyStatusForm::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -51,7 +55,6 @@ class WarrantyResource extends Resource
     {
         return [
             'index' => ListWarranties::route('/'),
-            'create' => CreateWarranty::route('/create'),
             'edit' => EditWarranty::route('/{record}/edit'),
         ];
     }

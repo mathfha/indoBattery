@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Filament\Widgets\LatestInvoicesWidget;
+use App\Filament\Widgets\SalesChartWidget;
+use App\Filament\Widgets\StoreStatsOverview;
+use App\Filament\Widgets\TopBrandsChartWidget;
 use App\Models\Review;
 use App\Models\User;
 use Database\Seeders\ReviewSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class AdminPanelTest extends TestCase
@@ -41,7 +46,32 @@ class AdminPanelTest extends TestCase
 
         $this->actingAs($admin)
             ->get('/admin')
-            ->assertOk();
+            ->assertOk()
+            ->assertSee('Dashboard')
+            ->assertDontSee('FilamentInfoWidget');
+
+        Livewire::actingAs($admin)
+            ->test(StoreStatsOverview::class)
+            ->assertOk()
+            ->assertSee('Omzet Bulan Ini')
+            ->assertSee('Laba Bulan Ini')
+            ->assertSee('Total Stok Aki')
+            ->assertSee('Garansi Aktif');
+
+        Livewire::actingAs($admin)
+            ->test(SalesChartWidget::class)
+            ->assertOk()
+            ->assertSee('Grafik Penjualan');
+
+        Livewire::actingAs($admin)
+            ->test(TopBrandsChartWidget::class)
+            ->assertOk()
+            ->assertSee('Penjualan Aki per Merek');
+
+        Livewire::actingAs($admin)
+            ->test(LatestInvoicesWidget::class)
+            ->assertOk()
+            ->assertSee('Penjualan / Invoice Terbaru');
 
         $this->actingAs($admin)
             ->get('/admin/reviews')
