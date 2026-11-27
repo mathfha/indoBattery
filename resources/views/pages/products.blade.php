@@ -63,24 +63,7 @@
         <p class="mt-2 max-w-[66ch] text-ink-muted">
             Pilihan aki basah, kering (MF), EFB, dan AGM untuk mobil Jepang, Eropa, motor, serta kebutuhan komersial di Banjarmasin.
         </p>
-        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
-            @foreach ($site['brands'] as $brand)
-                <li class="flex flex-col gap-3 rounded-[12px] border border-line bg-surface p-4">
-                    <img
-                        class="h-10 w-auto self-start object-contain"
-                        src="{{ asset($brand['logo']) }}"
-                        alt="{{ $brand['alt'] }}"
-                        width="180"
-                        height="56"
-                        loading="lazy"
-                    >
-                    <div>
-                        <p class="text-sm font-bold text-ink">{{ $brand['name'] }}</p>
-                        <p class="mt-0.5 text-xs leading-snug text-ink-muted">{{ $brand['category'] }}</p>
-                    </div>
-                </li>
-            @endforeach
-        </ul>
+        <x-brand-marquee class="mt-6" :brands="$site['brands']" />
     </x-section>
 
     @include('pages.home.sections.whatsapp')

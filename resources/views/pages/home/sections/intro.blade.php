@@ -3,10 +3,17 @@
     class="intro-panel"
     bg="brand-dark"
     padding="intro"
+    :pattern="true"
     inner-class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
     data-photo-strip
     aria-label="Pengantar INDOBATTERY"
 >
+    <x-slot:topBleed>
+        <div class="w-full border-b border-white/20 bg-surface/12 py-4 lg:py-5">
+            <x-brand-marquee :brands="$site['brands']" :compact="true" />
+        </div>
+    </x-slot:topBleed>
+
     <p>{{ $site['store']['intro'] }}</p>
 
     <div class="flex shrink-0 items-center gap-2" role="group" aria-label="Geser galeri foto">

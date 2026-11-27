@@ -1,6 +1,7 @@
 <x-section
     class="contact-panel"
     bg="brand-dark"
+    :pattern="true"
     inner-class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center"
     aria-labelledby="contact-heading"
 >

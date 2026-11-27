@@ -2,6 +2,7 @@
     id="cek-garansi"
     class="warranty-panel"
     bg="brand"
+    :pattern="true"
     inner-class="flex flex-col items-center text-center"
     aria-labelledby="warranty-heading"
 >

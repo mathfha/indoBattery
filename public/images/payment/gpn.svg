@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 44" fill="none">
+  <path d="M27 8 L39 19 L34 21 L44 26 L36 27 L31 20 L25 22 L28 15 L23 12 Z" fill="#DC2626"/>
+  <path d="M27 8 C31 11 33 15 32 19" stroke="#991B1B" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="58" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="14" fill="#1D4ED8" letter-spacing="0.4">GPN</text>
+</svg>

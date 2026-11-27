@@ -131,7 +131,7 @@ Halaman lain mengikuti prinsip yang sama: satu fokus per layar, satu aksi utama 
 - Tinggi sekitar 80% layar di desktop. Di HP, jangan penuh satu layar kalau isi pentingnya jadi terdorong ke bawah.
 - Foto: 16:9 untuk desktop, 4:5 untuk HP (dipotong terpisah). Format WebP, maksimal sekitar 300 KB.
 
-**Tekstur hero:** Di atas dasar warna `brand` (atau di atas foto dan lapisan gelap saat foto tersedia), tampilkan satu pola garis kontur topografi SVG statis melalui komponen `hero-pattern`. Tugasnya memberi kedalaman saat foto belum ada dan mengangkat visual hero tanpa menambah elemen baru atau mengganggu teks. Opasitas garis dibatasi 8-14% pada varian `solid` dan 5-8% pada varian `photo` (memakai warna `surface` atau biru terang tanpa gradasi warna dan tanpa kuning), dengan mask tipis yang memudarkan garis ke arah judul dan tombol. Pola bersifat statis sepenuhnya (tanpa animasi dan tanpa parallax) dan hanya dipakai di hero.
+**Tekstur hero & pita warna:** Di atas dasar warna `brand`, `brand-dark`, `brand-red`, `accent`, atau di atas foto hero dan lapisan gelap, tampilkan pola garis kontur topografi SVG statis melalui komponen `hero-pattern`. Tugasnya memberi kedalaman tanpa menambah elemen UI baru atau mengganggu teks. Ketebalan garis `1,25px` dan `2px` tiap garis ke-4 dengan opasitas `18-26%` pada varian `solid` (`surface`), `14-20%` pada varian `photo` (`surface`), serta `12-18%` pada varian kuning `accent` (`ink`), dengan mask tipis yang memudarkan garis ke arah teks dan tombol. Pola bersifat statis sepenuhnya (tanpa animasi dan tanpa parallax). Untuk section berlatar terang (`surface` dan `surface-alt`), gunakan tekstur berbeda berupa arsiran diagonal 45° CSS sangat tipis (`16px`, garis `ink` `3,8%`) agar kontras teks tetap tinggi dan ritme antar section tetap terasa.
 
 ## 7. Komponen
 
@@ -197,7 +197,7 @@ Halaman lain mengikuti prinsip yang sama: satu fokus per layar, satu aksi utama 
 ## 10. Gerak
 
 - Transisi hover, fokus, dan buka-tutup menu: 150-200ms, hanya warna dan bayangan.
-- Tidak ada animasi saat halaman dimuat, tidak ada marquee logo, tidak ada parallax.
+- Tidak ada animasi saat halaman dimuat, tidak ada parallax. Gerak terus-menerus hanya dipakai untuk marquee logo merek di pita **Pengantar** Beranda dan `/produk`, dan berhenti saat hover/fokus atau saat `prefers-reduced-motion` aktif.
 - Hormati `prefers-reduced-motion`: matikan semua transisi non-esensial.
 - Gerak hanya boleh menjelaskan perubahan keadaan (menu terbuka, tombol ditekan, hasil muncul).
 
@@ -230,13 +230,13 @@ Pakai tampilan bawaan Filament, jangan didesain ulang. Cukup:
 Dilarang kecuali klien atau desain yang disetujui meminta:
 
 - Gradasi ungu atau biru-ungu, efek kaca, neon, glow, blob dekoratif
-- Label pil kecil di atas judul (eyebrow), nomor, pola, atau bentuk dekoratif tanpa arti (kecuali satu pola garis kontur di hero)
+- Label pil kecil di atas judul (eyebrow), nomor, pola, atau bentuk dekoratif tanpa arti (kecuali pola garis kontur di hero dan pita berwarna)
 - Ikon di kotak berwarna, emoji sebagai ikon
 - Banyak kartu bentuk sama berulang di setiap section
 - Foto orang tersenyum generik, ilustrasi 3D, gambar stok yang terasa palsu
 - Angka statistik, bintang rating, logo mitra, atau testimoni yang tidak asli
 - Semua teks rata tengah
-- Marquee, parallax, animasi muncul-saat-scroll di semua elemen
+- Parallax atau animasi muncul-saat-scroll di semua elemen (kecuali marquee logo merek di **Pengantar** dan `/produk`)
 
 ## 15. Uji sebelum commit tiap halaman
 
