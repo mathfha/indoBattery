@@ -85,9 +85,49 @@
         font-weight: 700 !important;
     }
 
-    .fi-header-subheading,
-    .fi-breadcrumbs-item-label {
+    .fi-header-subheading {
         color: var(--ib-muted) !important;
+    }
+
+    /* Breadcrumb best practice: link induk biru jelas bisa diklik, halaman aktif tegas */
+    .fi-breadcrumbs-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.375rem;
+    }
+
+    .fi-breadcrumbs-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    .fi-breadcrumbs-item-separator {
+        color: #94A3B8 !important;
+        width: 0.875rem;
+        height: 0.875rem;
+        flex-shrink: 0;
+    }
+
+    a.fi-breadcrumbs-item-label {
+        color: var(--ib-brand) !important;
+        font-weight: 500 !important;
+        padding: 0.1875rem 0.5rem;
+        border-radius: 6px;
+        transition: background-color 150ms ease;
+    }
+
+    a.fi-breadcrumbs-item-label:hover {
+        background-color: rgb(29 78 216 / 8%);
+        text-decoration: underline;
+    }
+
+    .fi-breadcrumbs-item-label[aria-current="page"],
+    span.fi-breadcrumbs-item-label {
+        color: var(--ib-ink) !important;
+        font-weight: 600 !important;
+        padding: 0.1875rem 0.25rem;
     }
 
     .fi-section,
@@ -146,6 +186,12 @@
 
         .fi-section-content {
             padding: 1rem !important;
+        }
+
+        a.fi-breadcrumbs-item-label {
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
         }
     }
 </style>

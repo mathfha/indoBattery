@@ -58,6 +58,10 @@ class Warranty extends Model
     protected static function booted(): void
     {
         static::saving(function (Warranty $warranty): void {
+            if ($warranty->exists && $warranty->isDirty('code')) {
+                $warranty->code = (string) $warranty->getOriginal('code');
+            }
+
             if (trim((string) $warranty->code) === '') {
                 $warranty->code = static::generateUniqueCode();
             }

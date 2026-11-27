@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Filament\Widgets\LatestInvoicesWidget;
 use App\Filament\Widgets\SalesChartWidget;
 use App\Filament\Widgets\StoreStatsOverview;
 use App\Filament\Widgets\TopBrandsChartWidget;
@@ -54,24 +53,19 @@ class AdminPanelTest extends TestCase
             ->test(StoreStatsOverview::class)
             ->assertOk()
             ->assertSee('Omzet Bulan Ini')
-            ->assertSee('Laba Bulan Ini')
+            ->assertSee('Laba Kotor Bulan Ini')
             ->assertSee('Total Stok Aki')
             ->assertSee('Garansi Aktif');
 
         Livewire::actingAs($admin)
             ->test(SalesChartWidget::class)
             ->assertOk()
-            ->assertSee('Grafik Penjualan');
+            ->assertSee('Omzet & Laba Kotor');
 
         Livewire::actingAs($admin)
             ->test(TopBrandsChartWidget::class)
             ->assertOk()
-            ->assertSee('Penjualan Aki per Merek');
-
-        Livewire::actingAs($admin)
-            ->test(LatestInvoicesWidget::class)
-            ->assertOk()
-            ->assertSee('Penjualan / Invoice Terbaru');
+            ->assertSee('Penjualan Aki per Merek (Unit Terjual)');
 
         $this->actingAs($admin)
             ->get('/admin/reviews')

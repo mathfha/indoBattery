@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Widgets;
 
 use App\Models\Warranty;
+use Filament\Support\RawJs;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Facades\DB;
 
@@ -12,9 +13,9 @@ class TopBrandsChartWidget extends ChartWidget
 {
     protected static ?int $sort = 3;
 
-    protected ?string $maxHeight = '260px';
+    protected ?string $maxHeight = '280px';
 
-    protected ?string $heading = 'Penjualan Aki per Merek';
+    protected ?string $heading = 'Penjualan Aki per Merek (Unit Terjual)';
 
     protected function getData(): array
     {
@@ -25,22 +26,58 @@ class TopBrandsChartWidget extends ChartWidget
             ->limit(6)
             ->get();
 
-        $palette = ['#1D4ED8', '#F5BE2E', '#15803D', '#DC2626', '#0F172A', '#475569'];
+        $labels = $rows->map(
+            static fn ($row): string => "{$row->brand} (".(int) $row->total_qty.' unit)'
+        )->all();
 
         return [
             'datasets' => [
                 [
                     'label' => 'Unit Terjual',
                     'data' => $rows->pluck('total_qty')->map(static fn ($v): int => (int) $v)->all(),
-                    'backgroundColor' => array_slice($palette, 0, max(1, $rows->count())),
+                    'backgroundColor' => '#1D4ED8',
+                    'borderColor' => '#1E40AF',
+                    'borderWidth' => 1,
+                    'borderRadius' => 4,
                 ],
             ],
-            'labels' => $rows->pluck('brand')->all(),
+            'labels' => $labels,
         ];
     }
 
     protected function getType(): string
     {
-        return 'doughnut';
+        return 'bar';
+    }
+
+    protected function getOptions(): array|RawJs|null
+    {
+        return RawJs::make(<<<'JS'
+{
+    indexAxis: 'y',
+    plugins: {
+        legend: {
+            display: false,
+        },
+        tooltip: {
+            callbacks: {
+                label: (ctx) => `${Number(ctx.parsed.x || 0).toLocaleString('id-ID')} unit`,
+            },
+        },
+    },
+    scales: {
+        x: {
+            beginAtZero: true,
+            ticks: {
+                precision: 0,
+            },
+            title: {
+                display: true,
+                text: 'Unit Terjual',
+            },
+        },
+    },
+}
+JS);
     }
 }

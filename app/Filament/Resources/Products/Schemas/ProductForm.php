@@ -7,7 +7,6 @@ namespace App\Filament\Resources\Products\Schemas;
 use App\Models\Brand;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 
@@ -112,9 +111,6 @@ class ProductForm
                     ->required()
                     ->disabledOn('edit')
                     ->helperText('Untuk tambah/kurangi stok setelah dibuat, gunakan tombol + Masuk / - Keluar di tabel atau menu Stok Masuk & Keluar.'),
-                Toggle::make('is_active')
-                    ->label('Aktif Dijual')
-                    ->default(true),
             ]);
     }
 }

@@ -13,7 +13,6 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -49,15 +48,14 @@ class ProductsTable
                         default => 'success',
                     })
                     ->sortable(),
-                IconColumn::make('is_active')
-                    ->label('Aktif')
-                    ->boolean(),
             ])
             ->recordActions([
                 Action::make('stock_in')
                     ->label('+ Masuk')
                     ->icon('heroicon-o-plus-circle')
                     ->color('success')
+                    ->button()
+                    ->size('sm')
                     ->schema([
                         TextInput::make('qty')
                             ->label('Jumlah Barang Masuk')
@@ -84,6 +82,8 @@ class ProductsTable
                     ->label('- Keluar')
                     ->icon('heroicon-o-minus-circle')
                     ->color('warning')
+                    ->button()
+                    ->size('sm')
                     ->schema([
                         TextInput::make('qty')
                             ->label('Jumlah Barang Keluar')

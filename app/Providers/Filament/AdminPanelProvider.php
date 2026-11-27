@@ -3,7 +3,6 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Dashboard;
-use App\Filament\Widgets\LatestInvoicesWidget;
 use App\Filament\Widgets\SalesChartWidget;
 use App\Filament\Widgets\StoreStatsOverview;
 use App\Filament\Widgets\TopBrandsChartWidget;
@@ -15,7 +14,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -58,11 +56,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
                 StoreStatsOverview::class,
                 SalesChartWidget::class,
                 TopBrandsChartWidget::class,
-                LatestInvoicesWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

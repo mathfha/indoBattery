@@ -43,8 +43,8 @@ class BrandsTable
                     ->boolean(),
             ])
             ->recordActions([
-                EditAction::make()->label('Edit'),
-                DeleteAction::make()->label('Hapus'),
+                EditAction::make()->label('Edit')->button()->outlined()->size('sm'),
+                DeleteAction::make()->label('Hapus')->button()->outlined()->size('sm'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

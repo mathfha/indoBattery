@@ -115,11 +115,17 @@ class InvoiceResource extends Resource
                     ),
             ])
             ->recordActions([
-                ViewAction::make()->label('Lihat'),
+                ViewAction::make()
+                    ->label('Lihat')
+                    ->button()
+                    ->outlined()
+                    ->size('sm'),
                 Action::make('share_whatsapp_pdf')
                     ->label('Share PDF ke WA')
                     ->icon('heroicon-o-share')
                     ->color('success')
+                    ->button()
+                    ->size('sm')
                     ->extraAttributes(static fn (Warranty $record): array => [
                         'onclick' => sprintf(
                             'window.indobatteryShareWarrantyPdf(%s, %s, %s, %s)',

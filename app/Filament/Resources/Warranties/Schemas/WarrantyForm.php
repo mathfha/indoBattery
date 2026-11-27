@@ -149,11 +149,14 @@ class WarrantyForm
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),
                         TextInput::make('discount')
-                            ->label('Potongan / Tukar Tambah (Rp)')
+                            ->label('Potongan / Tukar Tambah (Opsional)')
                             ->numeric()
                             ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
+                            ->placeholder('0')
+                            ->nullable()
+                            ->dehydrateStateUsing(static fn ($state): int => max(0, (int) ($state ?? 0)))
                             ->prefix('Rp')
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),
@@ -178,9 +181,12 @@ class WarrantyForm
                         TextInput::make('code')
                             ->label('Kode Garansi')
                             ->default(static fn (): string => Warranty::generateUniqueCode())
+                            ->disabled()
+                            ->dehydrated()
                             ->required()
                             ->unique(ignoreRecord: true)
                             ->maxLength(32)
+                            ->helperText('Otomatis dibuat sistem dan terkunci.')
                             ->extraInputAttributes(['style' => 'font-family: ui-monospace, monospace; text-transform: uppercase;']),
                         Select::make('warranty_months')
                             ->label('Pilihan Garansi')

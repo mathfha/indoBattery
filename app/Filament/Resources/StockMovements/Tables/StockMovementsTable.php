@@ -45,7 +45,7 @@ class StockMovementsTable
                     ->searchable(),
             ])
             ->recordActions([
-                DeleteAction::make()->label('Hapus & Kembalikan Stok'),
+                DeleteAction::make()->label('Hapus & Kembalikan Stok')->button()->outlined()->size('sm'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
