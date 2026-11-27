@@ -80,7 +80,8 @@ class AdminPanelTest extends TestCase
 
         $this->actingAs($teknisi)->get('/admin/invoices')->assertOk()->assertSee('Invoice &amp; Garansi', false);
         $this->actingAs($teknisi)->get('/admin/invoices/create')->assertOk()->assertDontSee('Harga Modal (Rp)');
-        $this->actingAs($teknisi)->get('/admin')->assertForbidden();
+        $this->actingAs($teknisi)->get('/admin')->assertRedirect('/admin/invoices');
+        $this->actingAs($teknisi)->get('/admin/warranties')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/products')->assertForbidden();
         $this->actingAs($teknisi)->get('/admin/brands')->assertForbidden();
         $this->actingAs($teknisi)->get('/admin/stock-movements')->assertForbidden();

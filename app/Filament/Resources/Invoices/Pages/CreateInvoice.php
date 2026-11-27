@@ -11,6 +11,15 @@ class CreateInvoice extends CreateRecord
 {
     protected static string $resource = InvoiceResource::class;
 
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        if (! (auth()->user()?->isAdmin() ?? false)) {
+            unset($data['cost_price']);
+        }
+
+        return $data;
+    }
+
     protected function getRedirectUrl(): string
     {
         return static::getResource()::getUrl('view', ['record' => $this->getRecord()]);

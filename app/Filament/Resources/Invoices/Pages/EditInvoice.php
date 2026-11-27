@@ -15,6 +15,15 @@ class EditInvoice extends EditRecord
 {
     protected static string $resource = InvoiceResource::class;
 
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        if (! (auth()->user()?->isAdmin() ?? false)) {
+            unset($data['cost_price']);
+        }
+
+        return $data;
+    }
+
     protected function getHeaderActions(): array
     {
         return [
