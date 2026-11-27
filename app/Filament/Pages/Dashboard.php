@@ -11,4 +11,9 @@ class Dashboard extends BaseDashboard
     protected static ?string $title = 'Dashboard';
 
     protected static ?string $navigationLabel = 'Dashboard';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
 }

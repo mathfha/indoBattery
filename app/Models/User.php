@@ -12,16 +12,30 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLE_TEKNISI = 'teknisi';
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN || strcasecmp($this->email, 'idb@rifki.com') === 0;
+    }
+
+    public function isTeknisi(): bool
+    {
+        return $this->role === self::ROLE_TEKNISI;
+    }
+
     public function canAccessPanel(Panel $panel): bool
     {
-        return strcasecmp($this->email, 'idb@rifki.com') === 0;
+        return $this->isAdmin() || $this->isTeknisi();
     }
 
     /**

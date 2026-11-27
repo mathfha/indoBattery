@@ -137,7 +137,8 @@ class WarrantyForm
                             ->inputMode('numeric')
                             ->minValue(0)
                             ->default(0)
-                            ->prefix('Rp'),
+                            ->prefix('Rp')
+                            ->visible(static fn (): bool => auth()->user()?->isAdmin() ?? false),
                         TextInput::make('unit_price')
                             ->label('Harga Satuan (Rp)')
                             ->numeric()

@@ -89,7 +89,8 @@ class InvoiceResource extends Resource
                     ->state(static fn (Warranty $record): int => $record->total_amount - ($record->cost_price * max(1, $record->qty)))
                     ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
                     ->badge()
-                    ->color(static fn (int $state): string => $state >= 0 ? 'success' : 'danger'),
+                    ->color(static fn (int $state): string => $state >= 0 ? 'success' : 'danger')
+                    ->visible(static fn (): bool => auth()->user()?->isAdmin() ?? false),
                 TextColumn::make('warranty_status')
                     ->label('Garansi')
                     ->state(static fn (Warranty $record): string => $record->statusLabel())

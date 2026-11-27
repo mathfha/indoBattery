@@ -73,6 +73,19 @@ class AdminPanelTest extends TestCase
             ->assertSee('Ulasan Pelanggan')
             ->assertSee($review->author);
 
+        $teknisi = User::factory()->create([
+            'email' => 'teknisi-test@adminIDB.com',
+            'role' => User::ROLE_TEKNISI,
+        ]);
+
+        $this->actingAs($teknisi)->get('/admin/invoices')->assertOk()->assertSee('Invoice &amp; Garansi', false);
+        $this->actingAs($teknisi)->get('/admin/invoices/create')->assertOk()->assertDontSee('Harga Modal (Rp)');
+        $this->actingAs($teknisi)->get('/admin')->assertForbidden();
+        $this->actingAs($teknisi)->get('/admin/products')->assertForbidden();
+        $this->actingAs($teknisi)->get('/admin/brands')->assertForbidden();
+        $this->actingAs($teknisi)->get('/admin/stock-movements')->assertForbidden();
+        $this->actingAs($teknisi)->get('/admin/reviews')->assertForbidden();
+
         $this->actingAs($admin)
             ->get('/admin/reviews/create')
             ->assertOk()

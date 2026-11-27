@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Dashboard;
+use App\Filament\Resources\Invoices\InvoiceResource;
 use App\Filament\Widgets\SalesChartWidget;
 use App\Filament\Widgets\StoreStatsOverview;
 use App\Filament\Widgets\TopBrandsChartWidget;
@@ -30,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->homeUrl(static fn (): string => auth()->user()?->isTeknisi() ? InvoiceResource::getUrl('index') : Dashboard::getUrl())
             ->login()
             ->darkMode(false)
             ->brandName('INDOBATTERY Admin')

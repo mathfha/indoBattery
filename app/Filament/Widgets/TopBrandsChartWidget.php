@@ -13,6 +13,11 @@ class TopBrandsChartWidget extends ChartWidget
 {
     protected static ?int $sort = 3;
 
+    public static function canView(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
     protected ?string $maxHeight = '280px';
 
     protected ?string $heading = 'Penjualan Aki per Merek (Unit Terjual)';
