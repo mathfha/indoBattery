@@ -9,6 +9,8 @@
     <div class="w-full">
         @include('pages.home.sections.intro')
         @include('pages.home.sections.products')
+        @include('pages.home.sections.benefits')
+        @include('pages.home.sections.why-choose')
         @include('pages.home.sections.warranty')
         @include('pages.home.sections.profile')
         @include('pages.home.sections.reviews')

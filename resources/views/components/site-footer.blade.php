@@ -1,6 +1,6 @@
 <footer id="kontak" class="site-footer w-full bg-brand-red-dark text-white">
     <div class="mx-auto w-full max-w-[1200px] px-5 pt-12 pb-10 lg:px-6 lg:pt-14 lg:pb-12">
-        <div class="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.75fr_0.9fr_0.75fr] lg:gap-10">
+        <div class="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1.05fr_0.75fr] lg:gap-10">
             <div class="flex flex-col items-start gap-5">
                 <a class="site-footer__logo" href="{{ route('home') }}" aria-label="INDOBATTERY, beranda">
                     <x-brand-logo variant="dark" />
@@ -36,15 +36,15 @@
 
             <div class="grid content-start gap-3">
                 <p id="footer-payments" class="text-sm font-bold text-accent">Pembayaran</p>
-                <ul class="grid w-fit grid-cols-2 gap-2.5" aria-labelledby="footer-payments">
+                <ul class="grid w-fit grid-cols-2 gap-3" aria-labelledby="footer-payments">
                     @foreach ($site['store']['payments'] as $payment)
-                        <li class="flex h-11 w-[76px] items-center justify-center overflow-hidden rounded-[6px] bg-white p-1.5">
+                        <li class="flex h-14 w-[98px] items-center justify-center overflow-hidden rounded-[8px] bg-white p-1.5">
                             <img
                                 class="h-full w-full object-contain"
                                 src="{{ asset($payment['image']) }}"
                                 alt="{{ $payment['name'] }}"
-                                width="84"
-                                height="44"
+                                width="88"
+                                height="48"
                                 loading="lazy"
                             >
                         </li>
@@ -52,73 +52,36 @@
                 </ul>
             </div>
 
+            @php
+                $socialLinks = [
+                    ['label' => 'Facebook INDOBATTERY', 'href' => $site['store']['facebook_url'], 'icon' => 'images/social/facebook.svg'],
+                    ['label' => 'Instagram INDOBATTERY', 'href' => $site['store']['instagram_url'], 'icon' => 'images/social/instagram.svg'],
+                    ['label' => 'WhatsApp INDOBATTERY', 'href' => $site['store']['whatsapp_url'], 'icon' => 'images/social/whatsapp.svg'],
+                    ['label' => 'TikTok INDOBATTERY', 'href' => $site['store']['tiktok_url'], 'icon' => 'images/social/tiktok.svg'],
+                ];
+            @endphp
+
             <div class="grid content-start gap-3">
                 <p class="text-sm font-bold text-accent">Ikuti kami</p>
                 <div class="grid w-fit grid-cols-2 gap-3">
-                    <a
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:opacity-85"
-                        href="{{ $site['store']['facebook_url'] }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Facebook INDOBATTERY"
-                    >
-                        <img
-                            class="h-10 w-10 rounded-full ring-1 ring-white/25"
-                            src="{{ asset('images/social/facebook.svg') }}"
-                            alt=""
-                            width="40"
-                            height="40"
-                            loading="lazy"
+                    @foreach ($socialLinks as $social)
+                        <a
+                            class="inline-flex h-11 w-11 items-center justify-center rounded-[10px] transition hover:opacity-85"
+                            href="{{ $social['href'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="{{ $social['label'] }}"
                         >
-                    </a>
-                    <a
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:opacity-85"
-                        href="{{ $site['store']['instagram_url'] }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram INDOBATTERY"
-                    >
-                        <img
-                            class="h-10 w-10 rounded-full ring-1 ring-white/25"
-                            src="{{ asset('images/social/instagram.svg') }}"
-                            alt=""
-                            width="40"
-                            height="40"
-                            loading="lazy"
-                        >
-                    </a>
-                    <a
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:opacity-85"
-                        href="{{ $site['store']['whatsapp_url'] }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="WhatsApp INDOBATTERY"
-                    >
-                        <img
-                            class="h-10 w-10 rounded-full ring-1 ring-white/25"
-                            src="{{ asset('images/social/whatsapp.svg') }}"
-                            alt=""
-                            width="40"
-                            height="40"
-                            loading="lazy"
-                        >
-                    </a>
-                    <a
-                        class="inline-flex h-11 w-11 items-center justify-center rounded-full transition hover:opacity-85"
-                        href="{{ $site['store']['tiktok_url'] }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="TikTok INDOBATTERY"
-                    >
-                        <img
-                            class="h-10 w-10 rounded-full ring-1 ring-white/25"
-                            src="{{ asset('images/social/tiktok.svg') }}"
-                            alt=""
-                            width="40"
-                            height="40"
-                            loading="lazy"
-                        >
-                    </a>
+                            <img
+                                class="h-10 w-10 rounded-[9px] ring-1 ring-white/20"
+                                src="{{ asset($social['icon']) }}"
+                                alt=""
+                                width="40"
+                                height="40"
+                                loading="lazy"
+                            >
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </div>

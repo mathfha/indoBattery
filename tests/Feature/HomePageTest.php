@@ -84,8 +84,18 @@ class HomePageTest extends TestCase
             ->assertSee('Chat WhatsApp')
             ->assertSee('id="profil"', false)
             ->assertSee('id="produk"', false)
+            ->assertSee('id="keuntungan"', false)
+            ->assertSee('id="layanan-unggulan"', false)
             ->assertSee('id="cek-garansi"', false)
             ->assertSee('id="ulasan"', false)
+            ->assertSee('Keuntungan Memakai Produk &amp; Jasa Kami', false)
+            ->assertSee('Gratis Pengecekan Kondisi Aki')
+            ->assertSee('Gratis Storing')
+            ->assertDontSee('Gratis Scan')
+            ->assertSee('Mengapa pelanggan memilih INDOBATTERY?')
+            ->assertSee('Teknisi Handal')
+            ->assertSee('Cek Digital &amp; Struk Cetak', false)
+            ->assertDontSee('Battery Shop Indonesia')
             ->assertSee('Jalan Raya Banjar Indah Permai')
             ->assertSee('+62 823-9512-8078')
             ->assertSee('https://wa.me/6282395128078')
@@ -261,9 +271,9 @@ class HomePageTest extends TestCase
         $this->assertStringNotContainsString('style=', $accentHtml);
 
         $homeHtml = (string) $this->get('/')->getContent();
-        $this->assertSame(70, substr_count($homeHtml, 'vector-effect="non-scaling-stroke"'));
-        $this->assertSame(5, substr_count($homeHtml, 'contour-pattern'));
-        $this->assertSame(2, substr_count($homeHtml, 'light-hatch-pattern'));
+        $this->assertSame(84, substr_count($homeHtml, 'vector-effect="non-scaling-stroke"'));
+        $this->assertSame(6, substr_count($homeHtml, 'contour-pattern'));
+        $this->assertSame(3, substr_count($homeHtml, 'light-hatch-pattern'));
 
         $this->get('/profile')->assertSee('contour-pattern', false);
         $this->get('/produk')->assertSee('contour-pattern', false);
