@@ -72,18 +72,19 @@ class WarrantyPageTest extends TestCase
             ->get('/admin/warranties')
             ->assertOk()
             ->assertSee('IB-TEST-1234')
-            ->assertSee('Kirim WA');
+            ->assertSee('Share PDF ke WA');
         $this->actingAs($admin)->get('/admin/warranties/create')->assertOk()->assertSee('Kode Garansi');
         $this->actingAs($admin)
             ->get('/admin/warranties/'.$warranty->id.'/edit')
             ->assertOk()
             ->assertSee('IB-TEST-1234')
-            ->assertSee('Kirim Struk ke WA');
+            ->assertSee('Share PDF ke WA');
 
         $pdfResponse = $this->get('/garansi/IB-TEST-1234/struk.pdf');
         $pdfResponse->assertOk();
         $this->assertStringStartsWith('%PDF-', $pdfResponse->getContent());
 
+        $this->assertStringNotContainsString('/struk.pdf', $warranty->whatsappMessageTemplate(false));
         $waUrl = $warranty->whatsappReceiptUrl();
         $this->assertStringStartsWith('https://wa.me/6281234567890?text=', $waUrl);
         $this->assertStringContainsString('IB-TEST-1234', urldecode($waUrl));

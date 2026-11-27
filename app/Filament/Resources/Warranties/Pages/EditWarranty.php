@@ -9,6 +9,7 @@ use App\Models\Warranty;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Support\Js;
 
 class EditWarranty extends EditRecord
 {
@@ -17,11 +18,26 @@ class EditWarranty extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('send_whatsapp')
-                ->label('Kirim Struk ke WA')
-                ->icon('heroicon-o-chat-bubble-left-ellipsis')
+            Action::make('share_whatsapp_pdf')
+                ->label('Share PDF ke WA')
+                ->icon('heroicon-o-share')
                 ->color('success')
-                ->url(fn (): string => $this->getRecord() instanceof Warranty ? $this->getRecord()->whatsappReceiptUrl() : '#', shouldOpenInNewTab: true),
+                ->extraAttributes(function (): array {
+                    $record = $this->getRecord();
+                    if (! $record instanceof Warranty) {
+                        return [];
+                    }
+
+                    $call = sprintf(
+                        'window.indobatteryShareWarrantyPdf(%s, %s, %s, %s)',
+                        Js::from($record->pdfUrl()),
+                        Js::from($record->code),
+                        Js::from($record->whatsappMessageTemplate(false)),
+                        Js::from($record->whatsappReceiptUrl()),
+                    );
+
+                    return ['onclick' => $call];
+                }),
             Action::make('download_pdf')
                 ->label('Download PDF')
                 ->icon('heroicon-o-document-arrow-down')

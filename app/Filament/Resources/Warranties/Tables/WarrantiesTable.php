@@ -12,6 +12,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Support\Js;
 
 class WarrantiesTable
 {
@@ -53,11 +54,19 @@ class WarrantiesTable
                     ->color(static fn (string $state): string => $state === 'Aktif' ? 'success' : 'danger'),
             ])
             ->recordActions([
-                Action::make('send_whatsapp')
-                    ->label('Kirim WA')
-                    ->icon('heroicon-o-chat-bubble-left-ellipsis')
+                Action::make('share_whatsapp_pdf')
+                    ->label('Share PDF ke WA')
+                    ->icon('heroicon-o-share')
                     ->color('success')
-                    ->url(static fn (Warranty $record): string => $record->whatsappReceiptUrl(), shouldOpenInNewTab: true),
+                    ->extraAttributes(static fn (Warranty $record): array => [
+                        'onclick' => sprintf(
+                            'window.indobatteryShareWarrantyPdf(%s, %s, %s, %s)',
+                            Js::from($record->pdfUrl()),
+                            Js::from($record->code),
+                            Js::from($record->whatsappMessageTemplate(false)),
+                            Js::from($record->whatsappReceiptUrl()),
+                        ),
+                    ]),
                 Action::make('download_pdf')
                     ->label('PDF')
                     ->icon('heroicon-o-document-arrow-down')

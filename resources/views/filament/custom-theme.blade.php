@@ -108,3 +108,44 @@
         border-top: 4px solid var(--ib-accent) !important;
     }
 </style>
+<script>
+    window.indobatteryShareWarrantyPdf = async function (pdfUrl, code, messageText, fallbackWaUrl) {
+        try {
+            const response = await fetch(pdfUrl, { credentials: 'same-origin' });
+            if (!response.ok) {
+                throw new Error('Gagal membuat file PDF struk.');
+            }
+
+            const blob = await response.blob();
+            const fileName = `struk-garansi-${code}.pdf`;
+            const file = new File([blob], fileName, { type: 'application/pdf' });
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                    title: `Struk Garansi ${code}`,
+                    text: messageText,
+                    files: [file],
+                });
+                return;
+            }
+
+            // Fallback di desktop / HTTP non-localhost: unduh PDF + buka WhatsApp teks
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(link.href);
+
+            if (fallbackWaUrl) {
+                window.open(fallbackWaUrl, '_blank', 'noopener,noreferrer');
+            }
+        } catch (err) {
+            if (err && err.name === 'AbortError') {
+                return;
+            }
+            alert('Tidak dapat membuka Share PDF: ' + (err?.message || 'Pastikan dibuka lewat HTTPS atau 127.0.0.1 di HP.'));
+        }
+    };
+</script>

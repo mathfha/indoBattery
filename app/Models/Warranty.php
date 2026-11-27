@@ -136,13 +136,13 @@ class Warranty extends Model
         return $digits;
     }
 
-    public function whatsappMessageTemplate(): string
+    public function whatsappMessageTemplate(bool $includePdfLink = false): string
     {
         $purchaseDate = $this->purchase_date?->translatedFormat('d M Y') ?? '-';
         $expiryDate = $this->expiry_date?->translatedFormat('d M Y') ?? '-';
         $vehicleLine = filled($this->vehicle) ? "\n- Kendaraan: {$this->vehicle}" : '';
 
-        return implode("\n", [
+        $lines = [
             "Halo Bapak/Ibu *{$this->customer_name}*,",
             'Terima kasih telah berbelanja di *INDOBATTERY Banjarmasin*.',
             '',
@@ -151,21 +151,27 @@ class Warranty extends Model
             "- Produk: {$this->product_name} ({$this->brand}){$vehicleLine}",
             "- Tanggal Beli: {$purchaseDate}",
             "- Berlaku Sampai: *{$expiryDate}*",
-            '',
-            'Download Struk Garansi PDF:',
-            $this->pdfUrl(),
-            '',
-            'Cek Status Garansi Online:',
-            route('warranty'),
-            '',
-            'Simpan pesan ini sebagai bukti garansi resmi Anda.',
-        ]);
+        ];
+
+        if ($includePdfLink) {
+            $lines[] = '';
+            $lines[] = 'Download Struk Garansi PDF:';
+            $lines[] = $this->pdfUrl();
+        }
+
+        $lines[] = '';
+        $lines[] = 'Cek Status Garansi Online:';
+        $lines[] = route('warranty');
+        $lines[] = '';
+        $lines[] = 'Simpan pesan + struk PDF ini sebagai bukti garansi resmi Anda.';
+
+        return implode("\n", $lines);
     }
 
     public function whatsappReceiptUrl(): string
     {
         $phone = $this->normalizedWhatsappPhone();
-        $query = '?text='.rawurlencode($this->whatsappMessageTemplate());
+        $query = '?text='.rawurlencode($this->whatsappMessageTemplate(true));
 
         return $phone !== null
             ? "https://wa.me/{$phone}{$query}"
