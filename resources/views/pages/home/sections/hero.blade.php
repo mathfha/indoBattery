@@ -23,7 +23,7 @@
         <div class="hero-shade" aria-hidden="true"></div>
     @endif
     <x-hero-pattern :variant="$heroVariant" />
-    <div class="hero-content mx-auto w-full max-w-[1200px] px-5 pt-[104px] pb-12 lg:px-6 lg:pt-[120px] lg:pb-[70px]">
+    <div class="hero-content mx-auto w-full max-w-[1200px] px-5 pt-[108px] pb-12 lg:px-6 lg:pt-[132px] lg:pb-[70px]">
         <h1 id="hero-heading">
             Aki mobil soak di Banjarmasin? <span>Kami siap datang 24 jam</span>
         </h1>

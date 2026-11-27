@@ -19,11 +19,17 @@ class ReviewPageTest extends TestCase
             ->assertSee('Antar pasang 24 jam')
             ->assertSee('Cek &amp; konsultasi aki', false)
             ->assertSee('Inu Kencana Hadi')
+            ->assertSee('adyatma dwi santoso')
             ->assertSee('NAJWA MAULIDA')
             ->assertSee('saksik tv')
-            ->assertSee('adyatma dwi santoso')
-            ->assertSee('Seftila Nawalia')
             ->assertSee('rizky fadhillah')
+            ->assertSee('Seftila Nawalia')
+            ->assertSee('aulia rahman')
+            ->assertSee('Harli BJM')
+            ->assertSee('Wdya dya')
+            ->assertSee('Rachman Rachmansyah')
+            ->assertSee('images/reviews/review-01.webp')
+            ->assertSee('images/reviews/review-10.webp')
             ->assertSee('Google Maps')
             ->assertDontSee('Keluhan:')
             ->assertSee('Sudah pernah ganti atau cek aki di INDOBATTERY?')
@@ -39,6 +45,8 @@ class ReviewPageTest extends TestCase
             ->assertSee('href="'.route('reviews', ['kategori' => 'konsultasi']).'"', false)
             ->assertSee('aria-current="true"', false)
             ->assertSee('NAJWA MAULIDA')
-            ->assertSee('Seftila Nawalia');
+            ->assertSee('Seftila Nawalia')
+            ->assertSee('Harli BJM')
+            ->assertSee('Wdya dya');
     }
 }

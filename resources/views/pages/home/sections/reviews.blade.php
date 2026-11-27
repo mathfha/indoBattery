@@ -8,7 +8,7 @@
             <h2 id="reviews-heading">Kata pelanggan</h2>
             <p>{{ $site['home']['review_description'] }}</p>
         </div>
-        <a class="action-button action-button--dark shrink-0" href="{{ route('reviews') }}">Baca ulasan</a>
+        <a class="action-button action-button--dark shrink-0" href="{{ route('reviews') }}">Lihat semua 10 ulasan</a>
     </div>
 
     @if ($homeReviews !== [])

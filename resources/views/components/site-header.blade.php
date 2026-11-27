@@ -39,7 +39,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <x-whatsapp-icon size="h-4 w-4" />
+                <x-whatsapp-icon size="h-[18px] w-[18px] lg:h-5 lg:w-5" />
                 <span>Chat WhatsApp</span>
             </a>
             <button
