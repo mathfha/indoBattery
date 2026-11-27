@@ -7,11 +7,11 @@
     <x-section bg="brand" padding="compact" aria-labelledby="warranty-heading">
         <div class="page-heading">
             <h1 id="warranty-heading">Cek Garansi</h1>
-            <p>Masukkan kode contoh di bawah untuk melihat tampilan hasil. Data ini hanya pratinjau, bukan catatan garansi toko.</p>
+            <p>Masukkan kode garansi dari struk atau kartu garansi INDOBATTERY Anda untuk melihat status perlindungan aki.</p>
         </div>
     </x-section>
 
-    <x-section bg="surface-alt" aria-label="Form cek garansi contoh">
+    <x-section bg="surface-alt" aria-label="Form cek garansi aki">
         <div class="warranty-lookup rounded-[12px] border border-line bg-surface p-5 sm:p-8 lg:max-w-[900px]">
             <form class="warranty-form" method="POST" action="{{ route('warranty.check') }}" data-warranty-form>
                 @csrf
@@ -26,31 +26,49 @@
                     aria-describedby="code-hint @if ($errors->has('code')) code-error @endif"
                     required
                 >
-                <p id="code-hint" class="form-hint">Kode contoh: <code class="warranty-code">{{ $exampleCode }}</code></p>
+                <p id="code-hint" class="form-hint">Format kode di struk: <code class="warranty-code">{{ $exampleCode }}</code></p>
 
                 @error('code')
                     <p id="code-error" class="form-error" role="alert">{{ $message }}</p>
                 @enderror
 
                 <button class="action-button action-button--blue" type="submit" data-warranty-submit>
-                    Cek kode contoh
+                    Cek Garansi
                 </button>
             </form>
 
             @if ($notFound)
                 <div class="lookup-message" role="status">
-                    <h2>Kode contoh tidak ditemukan</h2>
-                    <p>Coba masukkan kode contoh yang ditampilkan di atas.</p>
+                    <h2>Kode tidak ditemukan</h2>
+                    <p>Periksa kembali kode garansi pada struk Anda, atau tanyakan langsung ke tim INDOBATTERY lewat WhatsApp.</p>
+                    <a
+                        class="action-button action-button--whatsapp gap-2"
+                        href="{{ $site['store']['whatsapp_url'] }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <x-whatsapp-icon size="h-5 w-5" />
+                        <span>Tanya via WhatsApp</span>
+                    </a>
                 </div>
             @endif
 
             @if ($warrantyResult)
                 <div class="warranty-result" aria-labelledby="warranty-result-heading" aria-live="polite">
-                    <h2 id="warranty-result-heading">Hasil data contoh</h2>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <h2 id="warranty-result-heading">Status garansi aki</h2>
+                        <span @class([
+                            'inline-flex items-center rounded-full px-3 py-1 text-xs font-bold',
+                            'bg-ok-tint text-ok' => $warrantyResult['is_active'] ?? true,
+                            'bg-alert-tint text-alert' => ! ($warrantyResult['is_active'] ?? true),
+                        ])>
+                            {{ $warrantyResult['status'] }}
+                        </span>
+                    </div>
                     <dl class="store-facts">
                         <div>
                             <dt>Kode garansi</dt>
-                            <dd class="warranty-code">{{ strtoupper((string) ($submittedCode ?? $exampleCode)) }}</dd>
+                            <dd class="warranty-code">{{ $warrantyResult['code'] ?? strtoupper((string) ($submittedCode ?? $exampleCode)) }}</dd>
                         </div>
                         <div>
                             <dt>Nama pelanggan</dt>
@@ -72,11 +90,17 @@
                             <dt>Masa berlaku sampai</dt>
                             <dd>{{ $warrantyResult['expiry_date'] }}</dd>
                         </div>
-                        <div>
-                            <dt>Status</dt>
-                            <dd>{{ $warrantyResult['status'] }} (data contoh)</dd>
-                        </div>
                     </dl>
+                    @if (! empty($warrantyResult['pdf_url']))
+                        <a
+                            class="action-button action-button--outline-blue"
+                            href="{{ $warrantyResult['pdf_url'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Download Struk PDF
+                        </a>
+                    @endif
                 </div>
             @endif
         </div>

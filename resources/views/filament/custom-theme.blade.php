@@ -1,0 +1,110 @@
+<style>
+    :root {
+        --ib-brand: #1D4ED8;
+        --ib-brand-dark: #1E40AF;
+        --ib-accent: #F5BE2E;
+        --ib-ink: #0F172A;
+        --ib-muted: #475569;
+        --ib-surface: #FFFFFF;
+        --ib-surface-alt: #F8FAFC;
+        --ib-line: #E2E8F0;
+    }
+
+    /* Topbar navy gelap dengan garis aksen kuning khas INDOBATTERY */
+    .fi-topbar {
+        border-bottom: 3px solid var(--ib-accent) !important;
+        background: var(--ib-ink) !important;
+    }
+
+    .fi-topbar .fi-topbar-open-sidebar-btn,
+    .fi-topbar .fi-topbar-close-sidebar-btn,
+    .fi-topbar .fi-brand-name,
+    .fi-topbar .fi-user-menu-trigger {
+        color: #ffffff !important;
+    }
+
+    /* Sidebar navy gelap senada dengan hero & header pelanggan */
+    .fi-sidebar {
+        background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%) !important;
+        border-right: 1px solid rgb(255 255 255 / 10%) !important;
+    }
+
+    .fi-sidebar-header {
+        background: #0F172A !important;
+        border-bottom: 1px solid rgb(255 255 255 / 12%) !important;
+    }
+
+    .fi-sidebar-item-label,
+    .fi-sidebar-group-label,
+    .fi-sidebar-item-icon {
+        color: rgb(248 250 252 / 88%) !important;
+    }
+
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+    .fi-sidebar-item-active > .fi-sidebar-item-btn {
+        background: var(--ib-brand) !important;
+        box-shadow: inset 4px 0 0 var(--ib-accent) !important;
+    }
+
+    .fi-sidebar-item.fi-active .fi-sidebar-item-label,
+    .fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+    .fi-sidebar-item-active .fi-sidebar-item-label,
+    .fi-sidebar-item-active .fi-sidebar-item-icon {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+
+    .fi-sidebar-item-btn:hover {
+        background: rgb(29 78 216 / 35%) !important;
+    }
+
+    .fi-btn.fi-color-primary {
+        background-color: var(--ib-brand) !important;
+        color: #ffffff !important;
+    }
+
+    .fi-btn.fi-color-primary:hover {
+        background-color: var(--ib-brand-dark) !important;
+    }
+
+    /* Area konten terang dengan arsiran diagonal halus & teks gelap kontras tinggi */
+    .fi-body {
+        background-color: var(--ib-surface-alt) !important;
+        background-image: repeating-linear-gradient(
+            -45deg,
+            rgb(15 23 42 / 2.6%) 0,
+            rgb(15 23 42 / 2.6%) 1px,
+            transparent 1px,
+            transparent 18px
+        ) !important;
+        color: var(--ib-ink) !important;
+    }
+
+    .fi-header-heading {
+        color: var(--ib-ink) !important;
+        font-weight: 700 !important;
+    }
+
+    .fi-header-subheading,
+    .fi-breadcrumbs-item-label {
+        color: var(--ib-muted) !important;
+    }
+
+    .fi-section,
+    .fi-ta-ctn,
+    .fi-wi-stats-overview-stat,
+    .fi-simple-main {
+        border-radius: 12px !important;
+        border-color: var(--ib-line) !important;
+        background-color: var(--ib-surface) !important;
+    }
+
+    /* Halaman login admin dengan latar biru-navy & aksen kuning */
+    .fi-simple-layout {
+        background: linear-gradient(160deg, #0F172A 0%, #1E40AF 58%, #1D4ED8 100%) !important;
+    }
+
+    .fi-simple-main {
+        border-top: 4px solid var(--ib-accent) !important;
+    }
+</style>

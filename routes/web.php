@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WarrantyPreviewController;
+use App\Http\Controllers\WarrantyReceiptPdfController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'pages.home')->name('home');
@@ -14,5 +15,6 @@ Route::get('/cek-garansi', [WarrantyPreviewController::class, 'show'])->name('wa
 Route::post('/cek-garansi', [WarrantyPreviewController::class, 'check'])
     ->middleware('throttle:10,1')
     ->name('warranty.check');
+Route::get('/garansi/{code}/struk.pdf', WarrantyReceiptPdfController::class)->name('warranty.pdf');
 Route::get('/ulasan', ReviewController::class)->name('reviews');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

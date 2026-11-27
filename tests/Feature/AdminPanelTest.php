@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\Review;
 use App\Models\User;
+use Database\Seeders\ReviewSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -22,8 +24,10 @@ class AdminPanelTest extends TestCase
             ->assertSee('INDOBATTERY');
     }
 
-    public function test_authorized_admin_can_access_dashboard_and_unauthorized_user_is_forbidden(): void
+    public function test_authorized_admin_can_access_dashboard_print_test_and_reviews_crud_pages(): void
     {
+        $this->seed(ReviewSeeder::class);
+
         $admin = User::factory()->create([
             'name' => 'Admin INDOBATTERY',
             'email' => 'idb@rifki.com',
@@ -33,24 +37,75 @@ class AdminPanelTest extends TestCase
             'email' => 'pembeli@example.com',
         ]);
 
+        $review = Review::query()->firstOrFail();
+
         $this->actingAs($admin)
             ->get('/admin')
             ->assertOk();
 
         $this->actingAs($admin)
-            ->get('/admin/test-cetak-struk')
+            ->get('/admin/reviews')
             ->assertOk()
-            ->assertSee('Test Cetak Struk 58mm')
-            ->assertSee('VSC MP-58C')
-            ->assertSee('IB-TEST-58MM')
-            ->assertSee('Cetak via RawBT');
+            ->assertSee('Ulasan Pelanggan')
+            ->assertSee($review->author);
+
+        $this->actingAs($admin)
+            ->get('/admin/reviews/create')
+            ->assertOk()
+            ->assertSee('Nama Pelanggan');
+
+        $this->actingAs($admin)
+            ->get('/admin/reviews/'.$review->id.'/edit')
+            ->assertOk()
+            ->assertSee($review->author);
 
         $this->actingAs($guestUser)
             ->get('/admin')
             ->assertForbidden();
 
         $this->actingAs($guestUser)
-            ->get('/admin/test-cetak-struk')
+            ->get('/admin/reviews')
             ->assertForbidden();
+    }
+
+    public function test_database_reviews_drive_home_and_reviews_page_for_create_edit_and_delete(): void
+    {
+        $review = Review::query()->create([
+            'author' => 'Budi Santoso',
+            'rating' => 5,
+            'area' => 'Google Maps',
+            'category' => 'antar-pasang',
+            'service' => 'Ulasan Google Maps · Antar pasang ke rumah',
+            'comment' => 'Aki cepat datang dan dipasang rapi.',
+            'image' => null,
+            'image_alt' => null,
+            'sort_order' => 1,
+            'is_published' => true,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Budi Santoso')
+            ->assertSee('Aki cepat datang dan dipasang rapi.');
+
+        $this->get('/ulasan')
+            ->assertOk()
+            ->assertSee('Budi Santoso');
+
+        $review->update([
+            'comment' => 'Komentar ulasan sudah diperbarui admin.',
+            'rating' => 4,
+        ]);
+
+        $this->get('/ulasan')
+            ->assertOk()
+            ->assertSee('Komentar ulasan sudah diperbarui admin.')
+            ->assertSee('Rating 4 dari 5 bintang');
+
+        $review->delete();
+
+        $this->get('/ulasan')
+            ->assertOk()
+            ->assertDontSee('Budi Santoso');
     }
 }

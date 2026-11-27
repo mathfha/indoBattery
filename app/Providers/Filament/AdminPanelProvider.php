@@ -10,8 +10,10 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -28,13 +30,24 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandLogo(asset('images/logo/indobattery-logo.svg'))
+            ->darkMode(false)
+            ->brandName('INDOBATTERY Admin')
+            ->brandLogo(asset('images/logo/indobattery-logo-dark.svg'))
             ->darkModeBrandLogo(asset('images/logo/indobattery-logo-dark.svg'))
-            ->brandLogoHeight('1.6rem')
+            ->brandLogoHeight('1.8rem')
             ->favicon(asset('images/logo/indobattery-mark.svg'))
+            ->font('Inter')
             ->colors([
                 'primary' => Color::hex('#1D4ED8'),
+                'warning' => Color::hex('#F5BE2E'),
+                'danger' => Color::hex('#DC2626'),
+                'success' => Color::hex('#15803D'),
+                'gray' => Color::Slate,
             ])
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                static fn (): View => view('filament.custom-theme'),
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

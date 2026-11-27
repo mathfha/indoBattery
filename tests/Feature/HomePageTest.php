@@ -210,7 +210,7 @@ class HomePageTest extends TestCase
         $this->get('/cek-garansi')
             ->assertOk()
             ->assertSee('IB-7K4M-X9PQ')
-            ->assertSee('Data ini hanya pratinjau')
+            ->assertSee('Masukkan kode garansi')
             ->assertDontSee('contact-panel');
     }
 
@@ -218,17 +218,18 @@ class HomePageTest extends TestCase
     {
         $this->post('/cek-garansi', ['code' => 'ib 7k4m-x9pq'])
             ->assertOk()
-            ->assertSee('Hasil data contoh')
+            ->assertSee('Status garansi aki')
             ->assertSee('Pelanggan Contoh')
             ->assertSee('Merek Contoh')
-            ->assertSee('Aktif (data contoh)');
+            ->assertSee('Aktif');
     }
 
     public function test_warranty_preview_shows_a_neutral_not_found_state(): void
     {
         $this->post('/cek-garansi', ['code' => 'IB-ABCD-EFGH'])
             ->assertOk()
-            ->assertSee('Kode contoh tidak ditemukan')
+            ->assertSee('Kode tidak ditemukan')
+            ->assertSee('Tanya via WhatsApp')
             ->assertDontSee('Pelanggan Contoh');
     }
 

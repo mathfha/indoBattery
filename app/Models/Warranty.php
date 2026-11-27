@@ -1,0 +1,174 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
+
+class Warranty extends Model
+{
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'code',
+        'normalized_code',
+        'customer_name',
+        'phone',
+        'vehicle',
+        'product_name',
+        'brand',
+        'purchase_date',
+        'expiry_date',
+        'notes',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'purchase_date' => 'date',
+            'expiry_date' => 'date',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Warranty $warranty): void {
+            if (trim((string) $warranty->code) === '') {
+                $warranty->code = static::generateUniqueCode();
+            }
+
+            $warranty->code = strtoupper(trim((string) $warranty->code));
+            $warranty->normalized_code = static::normalizeCode($warranty->code);
+        });
+    }
+
+    public static function normalizeCode(string $code): string
+    {
+        return strtoupper(preg_replace('/[\s-]+/', '', $code) ?? '');
+    }
+
+    public static function generateUniqueCode(): string
+    {
+        do {
+            $part1 = strtoupper(Str::random(4));
+            $part2 = strtoupper(Str::random(4));
+            $code = "IB-{$part1}-{$part2}";
+            $normalized = static::normalizeCode($code);
+        } while (Schema::hasTable('warranties') && static::query()->where('normalized_code', $normalized)->exists());
+
+        return $code;
+    }
+
+    public static function findByCode(string $rawCode): ?self
+    {
+        if (! Schema::hasTable('warranties')) {
+            return null;
+        }
+
+        $normalized = static::normalizeCode($rawCode);
+        if ($normalized === '') {
+            return null;
+        }
+
+        return static::query()->where('normalized_code', $normalized)->first();
+    }
+
+    public function isActive(): bool
+    {
+        return $this->expiry_date !== null && ! $this->expiry_date->copy()->endOfDay()->isPast();
+    }
+
+    public function statusLabel(): string
+    {
+        return $this->isActive() ? 'Aktif' : 'Habis';
+    }
+
+    public function maskedCustomerName(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->customer_name)) ?: [];
+        if ($parts === []) {
+            return '-';
+        }
+
+        return collect($parts)
+            ->map(static function (string $part, int $index): string {
+                $len = mb_strlen($part);
+                if ($len <= 2) {
+                    return mb_substr($part, 0, 1).'*';
+                }
+
+                if ($index === 0) {
+                    return $part;
+                }
+
+                return mb_substr($part, 0, 1).str_repeat('*', min(3, $len - 1));
+            })
+            ->implode(' ');
+    }
+
+    public function pdfUrl(): string
+    {
+        return route('warranty.pdf', ['code' => $this->code]);
+    }
+
+    public function normalizedWhatsappPhone(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->phone) ?? '';
+        if ($digits === '') {
+            return null;
+        }
+
+        if (str_starts_with($digits, '0')) {
+            return '62'.substr($digits, 1);
+        }
+
+        if (! str_starts_with($digits, '62')) {
+            return '62'.$digits;
+        }
+
+        return $digits;
+    }
+
+    public function whatsappMessageTemplate(): string
+    {
+        $purchaseDate = $this->purchase_date?->translatedFormat('d M Y') ?? '-';
+        $expiryDate = $this->expiry_date?->translatedFormat('d M Y') ?? '-';
+        $vehicleLine = filled($this->vehicle) ? "\n- Kendaraan: {$this->vehicle}" : '';
+
+        return implode("\n", [
+            "Halo Bapak/Ibu *{$this->customer_name}*,",
+            'Terima kasih telah berbelanja di *INDOBATTERY Banjarmasin*.',
+            '',
+            'Berikut detail garansi resmi aki Anda:',
+            "- Kode Garansi: *{$this->code}*",
+            "- Produk: {$this->product_name} ({$this->brand}){$vehicleLine}",
+            "- Tanggal Beli: {$purchaseDate}",
+            "- Berlaku Sampai: *{$expiryDate}*",
+            '',
+            'Download Struk Garansi PDF:',
+            $this->pdfUrl(),
+            '',
+            'Cek Status Garansi Online:',
+            route('warranty'),
+            '',
+            'Simpan pesan ini sebagai bukti garansi resmi Anda.',
+        ]);
+    }
+
+    public function whatsappReceiptUrl(): string
+    {
+        $phone = $this->normalizedWhatsappPhone();
+        $query = '?text='.rawurlencode($this->whatsappMessageTemplate());
+
+        return $phone !== null
+            ? "https://wa.me/{$phone}{$query}"
+            : "https://wa.me/{$query}";
+    }
+}

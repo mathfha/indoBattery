@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\WarrantyPreviewRequest;
+use App\Models\Warranty;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Schema;
 
 class WarrantyPreviewController extends Controller
 {
@@ -20,21 +22,49 @@ class WarrantyPreviewController extends Controller
 
     public function check(WarrantyPreviewRequest $request): View
     {
-        $submittedCode = strtoupper(preg_replace(
-            '/[\s-]+/',
-            '',
-            (string) $request->validated('code'),
-        ) ?? '');
-
+        $rawCode = (string) $request->validated('code');
         $exampleCode = config('indobattery.warranty.code');
-        $normalizedExampleCode = strtoupper(str_replace('-', '', $exampleCode));
-        $isMatch = hash_equals($normalizedExampleCode, $submittedCode);
+        $warrantyResult = null;
+
+        if (Schema::hasTable('warranties')) {
+            $record = Warranty::findByCode($rawCode);
+            if ($record !== null) {
+                $isActive = $record->isActive();
+                $warrantyResult = [
+                    'code' => $record->code,
+                    'customer_name' => $record->maskedCustomerName(),
+                    'product_name' => $record->product_name,
+                    'brand' => $record->brand,
+                    'purchase_date' => $record->purchase_date->translatedFormat('d M Y'),
+                    'expiry_date' => $record->expiry_date->translatedFormat('d M Y'),
+                    'status' => $record->statusLabel(),
+                    'is_active' => $isActive,
+                    'pdf_url' => $record->pdfUrl(),
+                ];
+            }
+        } else {
+            $normalizedInput = Warranty::normalizeCode($rawCode);
+            $normalizedExample = Warranty::normalizeCode((string) $exampleCode);
+            if ($normalizedExample !== '' && hash_equals($normalizedExample, $normalizedInput)) {
+                $sample = config('indobattery.warranty');
+                $warrantyResult = [
+                    'code' => $sample['code'],
+                    'customer_name' => $sample['customer_name'],
+                    'product_name' => $sample['product_name'],
+                    'brand' => $sample['brand'],
+                    'purchase_date' => $sample['purchase_date'],
+                    'expiry_date' => $sample['expiry_date'],
+                    'status' => $sample['status'],
+                    'is_active' => ($sample['status'] ?? '') === 'Aktif',
+                ];
+            }
+        }
 
         return view('pages.warranty', [
             'exampleCode' => $exampleCode,
-            'warrantyResult' => $isMatch ? config('indobattery.warranty') : null,
-            'notFound' => ! $isMatch,
-            'submittedCode' => $request->validated('code'),
+            'warrantyResult' => $warrantyResult,
+            'notFound' => $warrantyResult === null,
+            'submittedCode' => $rawCode,
         ]);
     }
 }

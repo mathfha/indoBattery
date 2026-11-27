@@ -29,7 +29,7 @@ class WarrantyPreviewRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'code.required' => 'Masukkan kode contoh untuk melanjutkan.',
+            'code.required' => 'Masukkan kode garansi untuk melanjutkan.',
             'code.string' => 'Kode garansi harus berupa teks.',
             'code.max' => 'Kode garansi terlalu panjang.',
         ];

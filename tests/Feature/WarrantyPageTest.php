@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use App\Models\Warranty;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class WarrantyPageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_customer_can_lookup_active_and_expired_warranties_from_database(): void
+    {
+        Warranty::query()->create([
+            'code' => 'IB-9A2B-3C4D',
+            'customer_name' => 'Budi Santoso',
+            'product_name' => 'GS Astra NS60 12V 45Ah',
+            'brand' => 'GS Astra',
+            'purchase_date' => now()->subMonths(2),
+            'expiry_date' => now()->addMonths(10),
+        ]);
+
+        Warranty::query()->create([
+            'code' => 'IB-1111-2222',
+            'customer_name' => 'Andi Wijaya',
+            'product_name' => 'Yuasa GTZ7S',
+            'brand' => 'Yuasa',
+            'purchase_date' => now()->subMonths(14),
+            'expiry_date' => now()->subDays(5),
+        ]);
+
+        $this->post('/cek-garansi', ['code' => 'ib 9a2b 3c4d'])
+            ->assertOk()
+            ->assertSee('IB-9A2B-3C4D')
+            ->assertSee('Budi S***')
+            ->assertSee('GS Astra NS60 12V 45Ah')
+            ->assertSee('Aktif');
+
+        $this->post('/cek-garansi', ['code' => 'IB-1111-2222'])
+            ->assertOk()
+            ->assertSee('IB-1111-2222')
+            ->assertSee('Andi W***')
+            ->assertSee('Habis');
+
+        $this->post('/cek-garansi', ['code' => 'IB-0000-9999'])
+            ->assertOk()
+            ->assertSee('Kode tidak ditemukan')
+            ->assertSee('Tanya via WhatsApp');
+    }
+
+    public function test_admin_can_access_warranty_crud_pages_and_products_page_has_whatsapp_links(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'idb@rifki.com',
+        ]);
+
+        $warranty = Warranty::query()->create([
+            'code' => 'IB-TEST-1234',
+            'customer_name' => 'Rifki',
+            'phone' => '081234567890',
+            'product_name' => 'Delkor DIN66',
+            'brand' => 'Delkor',
+            'purchase_date' => today(),
+            'expiry_date' => today()->addMonths(12),
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/warranties')
+            ->assertOk()
+            ->assertSee('IB-TEST-1234')
+            ->assertSee('Kirim WA');
+        $this->actingAs($admin)->get('/admin/warranties/create')->assertOk()->assertSee('Kode Garansi');
+        $this->actingAs($admin)
+            ->get('/admin/warranties/'.$warranty->id.'/edit')
+            ->assertOk()
+            ->assertSee('IB-TEST-1234')
+            ->assertSee('Kirim Struk ke WA');
+
+        $pdfResponse = $this->get('/garansi/IB-TEST-1234/struk.pdf');
+        $pdfResponse->assertOk();
+        $this->assertStringStartsWith('%PDF-', $pdfResponse->getContent());
+
+        $waUrl = $warranty->whatsappReceiptUrl();
+        $this->assertStringStartsWith('https://wa.me/6281234567890?text=', $waUrl);
+        $this->assertStringContainsString('IB-TEST-1234', urldecode($waUrl));
+        $this->assertStringContainsString('/garansi/IB-TEST-1234/struk.pdf', urldecode($waUrl));
+
+        $this->get('/produk')
+            ->assertOk()
+            ->assertSee('Tanya via WhatsApp')
+            ->assertSee('Aki%20mobil');
+    }
+}

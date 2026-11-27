@@ -1,5 +1,5 @@
 @php
-    $homeReviews = array_slice($site['reviews'] ?? [], 0, 3);
+    $homeReviews = array_slice(\App\Models\Review::publishedForDisplay(), 0, 3);
 @endphp
 
 <x-section id="ulasan" class="reviews-panel" bg="accent" aria-labelledby="reviews-heading">
