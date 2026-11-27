@@ -111,7 +111,7 @@ class HomePageTest extends TestCase
             ->assertSee('alt="Mobil dengan kap mesin terbuka, kotak aki dan perlengkapan kerja di lantai"', false)
             ->assertSee('maps.google.com/maps?q=-3.3462001%2C114.6224417&amp;z=15&amp;output=embed', false)
             ->assertSee('title="Peta lokasi INDOBATTERY di Banjar Indah Permai, Banjarmasin"', false)
-            ->assertSee('Buka petunjuk arah di Google Maps')
+            ->assertDontSee('Buka petunjuk arah di Google Maps')
             ->assertSee('target="_blank"', false)
             ->assertSee('rel="noopener noreferrer"', false);
 

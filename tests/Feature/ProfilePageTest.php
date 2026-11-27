@@ -25,7 +25,7 @@ class ProfilePageTest extends TestCase
             ->assertSee('images/storefront/intro-print-check.webp')
             ->assertSee('images/service/battery-installation.webp')
             ->assertSee('Lokasi toko')
-            ->assertSee('Buka petunjuk arah di Google Maps')
+            ->assertDontSee('Buka petunjuk arah di Google Maps')
             ->assertDontSee('Area antar pasang gratis')
             ->assertDontSee('Metode pembayaran')
             ->assertDontSee('Layanan &amp; ketentuan', false);

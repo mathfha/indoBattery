@@ -19,15 +19,7 @@
     <div class="profile-detail__copy">
         <h2 id="location-heading">Lokasi toko</h2>
         <p class="max-w-[46ch] text-ink-muted">
-            Banjar Indah Permai, Pemurus Dalam, Banjarmasin Selatan. Alamat lengkap, jam buka, dan kontak WhatsApp tercantum di bagian bawah halaman.
+            Banjar Indah Permai, Pemurus Dalam, Banjarmasin Selatan. Alamat lengkap, jam buka, dan kontak telepon tercantum di bagian bawah halaman.
         </p>
-        <a
-            class="action-button action-button--blue w-full sm:w-auto sm:self-start"
-            href="{{ $store['maps_url'] }}"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Buka petunjuk arah di Google Maps
-        </a>
     </div>
 </x-section>
