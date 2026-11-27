@@ -87,7 +87,7 @@
             </div>
             <div>
                 <div><strong>No. Polisi :</strong> {{ $warranty->license_plate ?: '-' }}</div>
-                <div><strong>KM :</strong> {{ $warranty->mileage ?: '-' }}</div>
+                <div><strong>Merk Kendaraan :</strong> {{ $warranty->vehicle ?: '-' }}</div>
             </div>
         </div>
 

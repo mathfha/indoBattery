@@ -19,6 +19,8 @@ class WarrantyResource extends Resource
 {
     protected static ?string $model = Warranty::class;
 
+    protected static bool $shouldRegisterNavigation = false;
+
     protected static ?string $navigationLabel = 'Garansi Aki';
 
     protected static ?int $navigationSort = 2;

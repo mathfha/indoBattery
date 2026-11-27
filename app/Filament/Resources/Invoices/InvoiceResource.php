@@ -22,7 +22,9 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Js;
 
 class InvoiceResource extends Resource
@@ -31,13 +33,13 @@ class InvoiceResource extends Resource
 
     protected static ?string $slug = 'invoices';
 
-    protected static ?string $navigationLabel = 'Invoice Penjualan';
+    protected static ?string $navigationLabel = 'Invoice & Garansi';
 
     protected static ?int $navigationSort = 1;
 
     protected static ?string $modelLabel = 'Invoice';
 
-    protected static ?string $pluralModelLabel = 'Invoice Penjualan';
+    protected static ?string $pluralModelLabel = 'Invoice & Garansi';
 
     protected static ?string $recordTitleAttribute = 'code';
 
@@ -88,6 +90,29 @@ class InvoiceResource extends Resource
                     ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
                     ->badge()
                     ->color(static fn (int $state): string => $state >= 0 ? 'success' : 'danger'),
+                TextColumn::make('warranty_status')
+                    ->label('Garansi')
+                    ->state(static fn (Warranty $record): string => $record->statusLabel())
+                    ->description(static function (Warranty $record): string {
+                        $days = (int) today()->diffInDays($record->expiry_date, false);
+
+                        return $days >= 0
+                            ? "{$days} hari lagi"
+                            : 'Lewat '.abs($days).' hari';
+                    })
+                    ->badge()
+                    ->color(static fn (string $state): string => $state === 'Aktif' ? 'success' : 'danger'),
+            ])
+            ->filters([
+                TernaryFilter::make('active_status')
+                    ->label('Status Garansi')
+                    ->placeholder('Semua')
+                    ->trueLabel('Masih Aktif')
+                    ->falseLabel('Sudah Habis')
+                    ->queries(
+                        true: static fn (Builder $query): Builder => $query->whereDate('expiry_date', '>=', today()),
+                        false: static fn (Builder $query): Builder => $query->whereDate('expiry_date', '<', today()),
+                    ),
             ])
             ->recordActions([
                 ViewAction::make()->label('Lihat'),

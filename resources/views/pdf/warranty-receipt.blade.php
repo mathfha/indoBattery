@@ -269,7 +269,7 @@
                 <td style="width: 44%;">
                     <p class="buyer-title">&nbsp;</p>
                     <div><span class="field-label">No. Polisi</span>: {{ $warranty->license_plate ?: '-' }}</div>
-                    <div><span class="field-label">KM</span>: {{ $warranty->mileage ?: '-' }}</div>
+                    <div><span class="field-label">Merk Kendaraan</span>: {{ $warranty->vehicle ?: '-' }}</div>
                 </td>
             </tr>
         </table>

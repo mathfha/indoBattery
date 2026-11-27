@@ -51,23 +51,14 @@ class WarrantyForm
                             ->tel()
                             ->placeholder('08...')
                             ->maxLength(40),
-                        TextInput::make('customer_address')
-                            ->label('Alamat Pembeli')
-                            ->maxLength(255)
-                            ->columnSpanFull(),
                         TextInput::make('license_plate')
                             ->label('No. Polisi')
                             ->placeholder('DA 1234 XX')
                             ->maxLength(40),
-                        TextInput::make('mileage')
-                            ->label('KM Kendaraan')
-                            ->placeholder('45.000')
-                            ->maxLength(40),
                         TextInput::make('vehicle')
-                            ->label('Kendaraan (Opsional)')
-                            ->placeholder('Contoh: Toyota Avanza / Honda PCX')
-                            ->maxLength(255)
-                            ->columnSpanFull(),
+                            ->label('Merk Kendaraan')
+                            ->placeholder('Contoh: Toyota Avanza / Honda Vario')
+                            ->maxLength(255),
                     ]),
 
                 Section::make('Detail Barang & Harga (Invoice)')

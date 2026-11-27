@@ -79,23 +79,14 @@ class WarrantyPageTest extends TestCase
         $this->assertSame('DA 1234 AB', $warranty->license_plate);
 
         $this->actingAs($admin)
-            ->get('/admin/warranties')
-            ->assertOk()
-            ->assertSee('IB-TEST-1234')
-            ->assertSee('Sisa Masa')
-            ->assertSee('Lihat Invoice')
-            ->assertDontSee('Share PDF ke WA');
-        $this->actingAs($admin)
-            ->get('/admin/warranties/'.$warranty->id.'/edit')
-            ->assertOk()
-            ->assertSee('Catatan Klaim / Pemeriksaan Garansi')
-            ->assertDontSee('Harga Satuan');
-        $this->actingAs($admin)
             ->get('/admin/invoices')
             ->assertOk()
+            ->assertSee('Invoice &amp; Garansi', false)
+            ->assertDontSee('Garansi Aki')
             ->assertSee('IB-TEST-1234')
             ->assertSee('DA 1234 AB')
             ->assertSee('Rp 800.000')
+            ->assertSee('Aktif')
             ->assertSee('Share PDF ke WA');
         $this->actingAs($admin)
             ->get('/admin/invoices/create')

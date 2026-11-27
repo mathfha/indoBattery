@@ -136,7 +136,7 @@ class InventoryAndInvoiceTest extends TestCase
         $this->assertSame(3, $product->fresh()->stock);
 
         $admin = User::factory()->create(['email' => 'idb@rifki.com']);
-        $this->actingAs($admin)->get('/admin/invoices')->assertOk()->assertSee('Invoice Penjualan')->assertSee($warranty->code);
+        $this->actingAs($admin)->get('/admin/invoices')->assertOk()->assertSee('Invoice &amp; Garansi', false)->assertSee($warranty->code);
         $this->actingAs($admin)->get('/admin/invoices/create')->assertOk()->assertSee('Data Pembeli');
         $this->actingAs($admin)->get('/admin/invoices/'.$warranty->id)->assertOk()->assertSee('TOKO AKI TERLENGKAP')->assertSee($warranty->code);
     }
