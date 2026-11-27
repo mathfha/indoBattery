@@ -27,7 +27,7 @@
         <h1 id="hero-heading">
             Aki mobil soak di Banjarmasin? <span>Kami siap datang 24 jam</span>
         </h1>
-        <p>{{ $site['home']['hero_description'] }}</p>
+        <p>{!! str_replace('100% original', '<strong class="whitespace-nowrap font-bold text-white underline decoration-alert decoration-[3px] underline-offset-4">100% original</strong>', e($site['home']['hero_description'])) !!}</p>
         <div class="hero-actions">
             <a class="action-button action-button--blue hero-actions__button w-full gap-3 sm:w-auto" href="{{ route('warranty') }}">
                 <svg class="h-6 w-6 shrink-0 text-accent" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

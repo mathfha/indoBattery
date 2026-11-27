@@ -6,7 +6,7 @@
 >
     <div class="page-heading">
         <h1 id="profile-heading">Tentang INDOBATTERY</h1>
-        <p>{{ $store['profile'] }}</p>
+        <p>{!! str_replace('100% original', '<strong class="whitespace-nowrap font-bold text-white underline decoration-alert decoration-[3px] underline-offset-4">100% original</strong>', e($store['profile'])) !!}</p>
         <p class="mt-4">{{ $store['story'] }}</p>
         <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a class="action-button action-button--yellow w-full sm:w-auto" href="{{ route('products') }}">Lihat layanan &amp; produk</a>

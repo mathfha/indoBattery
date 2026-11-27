@@ -28,7 +28,7 @@
 
         <ol class="grid gap-3.5" aria-label="Keuntungan layanan INDOBATTERY">
             @foreach ($site['home']['benefits'] as $benefit)
-                <li class="flex items-start gap-4 rounded-[12px] border border-line bg-surface p-4 sm:items-center sm:p-5">
+                <li class="benefit-card flex items-start gap-4 rounded-[12px] p-4 sm:items-center sm:p-5">
                     <span
                         class="font-heading grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-base font-bold text-white"
                         aria-hidden="true"

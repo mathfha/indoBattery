@@ -8,7 +8,7 @@
 
     <div class="mt-9 grid gap-4 md:grid-cols-2 lg:gap-5">
         @foreach ($site['home']['why_choose'] as $item)
-            <article class="flex flex-col gap-2.5 rounded-[12px] border border-white/20 bg-ink/25 p-5 sm:p-6">
+            <article class="why-choose-card flex flex-col gap-2.5 rounded-[12px] p-5 sm:p-6">
                 <span class="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-white/25 bg-white/10 text-accent" aria-hidden="true">
                     @switch($item['icon'])
                         @case('wrench')

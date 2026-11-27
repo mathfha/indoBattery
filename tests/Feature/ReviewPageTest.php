@@ -30,6 +30,8 @@ class ReviewPageTest extends TestCase
             ->assertSee('Rachman Rachmansyah')
             ->assertSee('images/reviews/review-01.webp')
             ->assertSee('images/reviews/review-10.webp')
+            ->assertSee('Rating 5 dari 5 bintang')
+            ->assertSee('Rating 4 dari 5 bintang')
             ->assertSee('Google Maps')
             ->assertDontSee('Keluhan:')
             ->assertSee('Sudah pernah ganti atau cek aki di INDOBATTERY?')

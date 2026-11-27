@@ -15,7 +15,7 @@
     >
     <div class="ribbon-copy">
         <h2 id="profile-heading">Tentang toko</h2>
-        <p>{{ $site['home']['profile_description'] }}</p>
+        <p>{!! str_replace('100% original', '<strong class="whitespace-nowrap font-bold text-brand-red underline decoration-brand-red/60 decoration-2 underline-offset-4">100% original</strong>', e($site['home']['profile_description'])) !!}</p>
         <a class="action-button action-button--outline-blue" href="{{ route('profile') }}">Lihat profil dan lokasi</a>
     </div>
 </x-section>

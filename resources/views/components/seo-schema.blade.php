@@ -24,7 +24,6 @@
             'latitude' => -3.3462001,
             'longitude' => 114.6224417,
         ],
-        'foundingDate' => '2026-03-10',
         'areaServed' => [
             [
                 '@type' => 'City',

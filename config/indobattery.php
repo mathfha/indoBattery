@@ -25,7 +25,7 @@ return [
         ],
         'contact_note' => 'Aktif untuk konsultasi & layanan antar pasang 24 jam.',
         'intro' => 'Cek, pasang, dan antar aki 24 jam ke lokasi Anda di Banjarmasin.',
-        'profile' => 'Berdiri sejak 10 Maret 2026 di Banjarmasin Selatan, INDOBATTERY melayani kebutuhan aki kendaraan dan industri dengan pengecekan digital yang transparan, garansi resmi hingga 12 bulan, tukar tambah aki lama, serta antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.',
+        'profile' => 'Berpengalaman puluhan tahun di Banjarmasin Selatan, INDOBATTERY melayani kebutuhan aki kendaraan dan industri dengan produk 100% original, pengecekan digital yang transparan, garansi resmi hingga 12 bulan, tukar tambah aki lama, serta antar pasang gratis 24 jam area Banjarmasin Kota dan sekitarnya.',
         'story' => 'Setiap kendaraan tidak selalu langsung butuh aki baru. Di toko maupun saat panggilan darurat 24 jam, teknisi INDOBATTERY memeriksa kondisi sel, tegangan aki, dan pengisian alternator terlebih dahulu dengan alat tester digital lengkap beserta hasil cetak sebelum menyarankan penggantian.',
         'advantages' => [
             [
@@ -40,8 +40,8 @@ return [
             ],
             [
                 'number' => '3',
-                'title' => 'Garansi resmi hingga 12 bulan',
-                'description' => 'Produk resmi bergaransi hingga 12 bulan sesuai tipe aki, dilengkapi kode garansi yang bisa dicek mandiri di website.',
+                'title' => 'Produk 100% original & garansi resmi hingga 12 bulan',
+                'description' => 'Semua aki 100% original bergaransi resmi hingga 12 bulan sesuai tipe aki, dilengkapi kode garansi yang bisa dicek mandiri di website.',
             ],
             [
                 'number' => '4',
@@ -98,10 +98,10 @@ return [
         ],
     ],
     'home' => [
-        'hero_description' => 'INDOBATTERY Banjarmasin menyediakan aki mobil, motor, dan industri bergaransi resmi hingga 12 bulan. Antar pasang gratis area Banjarmasin Kota dan terima tukar tambah aki lama.',
+        'hero_description' => 'INDOBATTERY Banjarmasin menyediakan aki mobil, motor, dan industri 100% original bergaransi resmi hingga 12 bulan. Antar pasang gratis area Banjarmasin Kota dan terima tukar tambah aki lama.',
         'product_description' => 'Pilihan aki GS Astra, Yuasa, Delkor, Amaron, Varta, Furukawa, Solite, G-Force, Massiv XP, dan Faster untuk mobil, motor, serta industri di Banjarmasin.',
         'warranty_description' => 'Garansi resmi hingga 12 bulan. Masukkan kode garansi INDOBATTERY Anda untuk melihat status perlindungan aki.',
-        'profile_description' => 'Berdiri sejak 10 Maret 2026 di Banjar Indah Permai, Pemurus Dalam. Terima tukar tambah aki lama, buka setiap hari pukul 09.00-18.00.',
+        'profile_description' => 'Berpengalaman puluhan tahun di Banjar Indah Permai, Pemurus Dalam. Sedia aki 100% original, terima tukar tambah aki lama, buka setiap hari pukul 09.00-18.00.',
         'benefits' => [
             [
                 'number' => '1',
@@ -339,6 +339,7 @@ return [
     'reviews' => [
         [
             'author' => 'Inu Kencana Hadi',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'antar-pasang',
             'service' => 'Ulasan Google Maps · Antar pasang ke rumah',
@@ -350,6 +351,7 @@ return [
         ],
         [
             'author' => 'adyatma dwi santoso',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'antar-pasang',
             'service' => 'Ulasan Google Maps · Antar pasang ke rumah',
@@ -361,6 +363,7 @@ return [
         ],
         [
             'author' => 'NAJWA MAULIDA',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'konsultasi',
             'service' => 'Ulasan Google Maps · Cek & konsultasi aki',
@@ -372,6 +375,7 @@ return [
         ],
         [
             'author' => 'saksik tv',
+            'rating' => 4,
             'area' => 'Google Maps',
             'category' => 'antar-pasang',
             'service' => 'Ulasan Google Maps · Antar pasang 24 jam',
@@ -383,6 +387,7 @@ return [
         ],
         [
             'author' => 'rizky fadhillah',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'antar-pasang',
             'service' => 'Ulasan Google Maps · Antar pasang ke rumah',
@@ -394,6 +399,7 @@ return [
         ],
         [
             'author' => 'Seftila Nawalia',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'konsultasi',
             'service' => 'Ulasan Google Maps · Cek & konsultasi aki',
@@ -405,6 +411,7 @@ return [
         ],
         [
             'author' => 'aulia rahman',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'antar-pasang',
             'service' => 'Ulasan Google Maps · Pergantian aki mobil',
@@ -416,6 +423,7 @@ return [
         ],
         [
             'author' => 'Harli BJM',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'konsultasi',
             'service' => 'Ulasan Google Maps · Garansi resmi 12 bulan',
@@ -427,6 +435,7 @@ return [
         ],
         [
             'author' => 'Wdya dya',
+            'rating' => 4,
             'area' => 'Google Maps',
             'category' => 'konsultasi',
             'service' => 'Ulasan Google Maps · Pelayanan toko cepat',
@@ -438,6 +447,7 @@ return [
         ],
         [
             'author' => 'Rachman Rachmansyah',
+            'rating' => 5,
             'area' => 'Google Maps',
             'category' => 'antar-pasang',
             'service' => 'Ulasan Google Maps · Penanganan cepat & rapi',
