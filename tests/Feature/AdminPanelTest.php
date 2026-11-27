@@ -37,8 +37,20 @@ class AdminPanelTest extends TestCase
             ->get('/admin')
             ->assertOk();
 
+        $this->actingAs($admin)
+            ->get('/admin/test-cetak-struk')
+            ->assertOk()
+            ->assertSee('Test Cetak Struk 58mm')
+            ->assertSee('VSC MP-58C')
+            ->assertSee('IB-TEST-58MM')
+            ->assertSee('Cetak via RawBT');
+
         $this->actingAs($guestUser)
             ->get('/admin')
+            ->assertForbidden();
+
+        $this->actingAs($guestUser)
+            ->get('/admin/test-cetak-struk')
             ->assertForbidden();
     }
 }
