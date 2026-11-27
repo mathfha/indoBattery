@@ -81,6 +81,4 @@
             @endif
         </div>
     </x-section>
-
-    @include('pages.home.sections.whatsapp')
 @endsection

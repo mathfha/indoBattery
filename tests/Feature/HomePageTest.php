@@ -159,7 +159,8 @@ class HomePageTest extends TestCase
         $this->get('/cek-garansi')
             ->assertOk()
             ->assertSee('IB-7K4M-X9PQ')
-            ->assertSee('Data ini hanya pratinjau');
+            ->assertSee('Data ini hanya pratinjau')
+            ->assertDontSee('contact-panel');
     }
 
     public function test_warranty_preview_returns_the_sample_record_for_the_sample_code(): void
