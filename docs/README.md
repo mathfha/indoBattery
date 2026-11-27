@@ -5,7 +5,7 @@ Website INDOBATTERY memakai Laravel 13, Filament 5, MySQL, Blade, Tailwind CSS 4
 ## Dokumentasi proyek
 
 Sebelum mengerjakan proyek, baca semua file Markdown di folder `docs/`, termasuk panduan ini.
-
+deplo
 - [AGENTS.md](AGENTS.md): panduan kerja proyek.
 - [CLEAN-CODE.md](CLEAN-CODE.md): aturan pemisahan file, tanggung jawab lapisan, penamaan, keamanan, dan pengujian.
 - [MVP.md](MVP.md): batas fitur dan urutan pengerjaan MVP.
