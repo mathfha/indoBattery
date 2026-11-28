@@ -7,6 +7,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
@@ -14,7 +15,24 @@ use Illuminate\Validation\ValidationException;
 
 class Warranty extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes {
+        restore as protected performSoftRestore;
+    }
+
+    public function save(array $options = []): bool
+    {
+        return DB::transaction(fn (): bool => parent::save($options));
+    }
+
+    public function delete(): ?bool
+    {
+        return DB::transaction(fn (): ?bool => parent::delete());
+    }
+
+    public function restore(): bool
+    {
+        return (bool) DB::transaction(fn (): mixed => $this->performSoftRestore());
+    }
 
     /**
      * @var list<string>
@@ -142,11 +160,16 @@ class Warranty extends Model
         });
 
         static::deleting(function (Warranty $warranty): void {
-            StockMovement::query()
-                ->where('warranty_id', $warranty->id)
-                ->get()
-                ->each
-                ->delete();
+            DB::transaction(function () use ($warranty): void {
+                $movements = StockMovement::query()
+                    ->where('warranty_id', $warranty->id)
+                    ->get();
+
+                foreach ($movements as $movement) {
+                    Product::query()->lockForUpdate()->find($movement->product_id);
+                    $movement->delete();
+                }
+            });
         });
 
         static::restored(function (Warranty $warranty): void {
@@ -161,24 +184,39 @@ class Warranty extends Model
 
     public function syncStockMovement(): void
     {
-        StockMovement::query()
-            ->where('warranty_id', $this->id)
-            ->get()
-            ->each
-            ->delete();
+        DB::transaction(function (): void {
+            StockMovement::query()
+                ->where('warranty_id', $this->id)
+                ->get()
+                ->each
+                ->delete();
 
-        if ($this->product_id === null) {
-            return;
-        }
+            if ($this->product_id === null) {
+                return;
+            }
 
-        StockMovement::query()->create([
-            'product_id' => $this->product_id,
-            'warranty_id' => $this->id,
-            'type' => StockMovement::TYPE_OUT,
-            'qty' => max(1, $this->qty),
-            'notes' => "Penjualan Invoice {$this->code}",
-            'moved_at' => now(),
-        ]);
+            $qty = max(1, $this->qty);
+            $product = Product::query()->lockForUpdate()->find($this->product_id);
+
+            if ($product === null) {
+                return;
+            }
+
+            if ($product->stock < $qty) {
+                throw ValidationException::withMessages([
+                    'qty' => "Stok tidak cukup. Tersedia: {$product->stock}, dibutuhkan: {$qty}.",
+                ]);
+            }
+
+            StockMovement::query()->create([
+                'product_id' => $this->product_id,
+                'warranty_id' => $this->id,
+                'type' => StockMovement::TYPE_OUT,
+                'qty' => $qty,
+                'notes' => "Penjualan Invoice {$this->code}",
+                'moved_at' => now(),
+            ]);
+        });
     }
 
     public static function normalizeCode(string $code): string

@@ -55,11 +55,12 @@ class ReviewForm
                     ->label('Foto Bukti Ulasan')
                     ->disk('public_reviews')
                     ->directory('reviews')
-                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                     ->imageEditor()
                     ->deletable()
                     ->downloadable()
                     ->maxSize(2048)
+                    ->preventFilePathTampering()
                     ->helperText('Opsional. Klik ikon tempat sampah untuk menghapus foto.'),
                 TextInput::make('image_alt')
                     ->label('Deskripsi Foto (Alt Text)')

@@ -121,8 +121,16 @@ class Review extends Model
             ? substr($path, strlen('images/'))
             : ltrim($path, '/');
 
-        if ($diskPath !== '' && Storage::disk('public_reviews')->exists($diskPath)) {
-            Storage::disk('public_reviews')->delete($diskPath);
+        if ($diskPath === '' || ! str_starts_with($diskPath, 'reviews/') || str_contains($diskPath, '..')) {
+            return;
+        }
+
+        try {
+            if (Storage::disk('public_reviews')->exists($diskPath)) {
+                Storage::disk('public_reviews')->delete($diskPath);
+            }
+        } catch (\Throwable) {
+            // Silently ignore Flysystem errors during cleanup.
         }
     }
 }
