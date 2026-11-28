@@ -66,16 +66,17 @@ class WarrantyForm
                     ->columnSpanFull()
                     ->schema([
                         Select::make('product_id')
-                            ->label('Pilih Barang dari Stok (Otomatis Isi Harga & Kurangi Stok)')
+                            ->label('Pilih Barang (Otomatis Isi Harga)')
                             ->options(static fn (): array => Product::query()
                                 ->where('is_active', true)
                                 ->orderBy('name')
                                 ->get()
                                 ->mapWithKeys(static fn (Product $p): array => [
-                                    $p->id => "{$p->name} — Rp ".number_format($p->selling_price, 0, ',', '.')." (Stok: {$p->stock})",
+                                    $p->id => "{$p->name} — Rp ".number_format($p->selling_price, 0, ',', '.'),
                                 ])
                                 ->all())
                             ->searchable()
+                            ->required(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
                             ->live()
                             ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateTotal, $recalculateExpiry): void {
                                 if (! $state) {
@@ -97,17 +98,21 @@ class WarrantyForm
                                 $recalculateTotal($get, $set);
                                 $recalculateExpiry($get, $set);
                             })
-                            ->helperText('Pilih aki dari Data Barang agar harga terisi otomatis dan stok berkurang otomatis saat disimpan.')
+                            ->helperText('Pilih aki dari Daftar Aki agar harga terisi otomatis saat disimpan.')
                             ->columnSpanFull(),
                         TextInput::make('product_name')
                             ->label('Nama Barang / Tipe Aki')
                             ->placeholder('Otomatis terisi saat pilih barang di atas')
+                            ->disabled(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
+                            ->dehydrated()
                             ->required()
                             ->maxLength(255),
                         Select::make('brand')
                             ->label('Merek Aki')
                             ->options(static fn (): array => Brand::optionsForSelect())
                             ->searchable()
+                            ->disabled(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
+                            ->dehydrated()
                             ->required()
                             ->live()
                             ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateTotal): void {
@@ -149,6 +154,8 @@ class WarrantyForm
                             ->minValue(0)
                             ->default(0)
                             ->prefix('Rp')
+                            ->disabled(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
+                            ->dehydrated()
                             ->required()
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),

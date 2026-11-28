@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Filament\Widgets\SalesChartWidget;
-use App\Filament\Widgets\StoreStatsOverview;
-use App\Filament\Widgets\TopBrandsChartWidget;
+use App\Filament\Resources\Invoices\Pages\CreateInvoice;
+use App\Models\Product;
 use App\Models\Review;
 use App\Models\User;
+use App\Models\Warranty;
 use Database\Seeders\ReviewSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -46,27 +47,18 @@ class AdminPanelTest extends TestCase
 
         $this->actingAs($admin)
             ->get('/admin')
-            ->assertOk()
-            ->assertSee('Dashboard')
-            ->assertDontSee('FilamentInfoWidget');
+            ->assertRedirect('/admin/invoices');
 
-        Livewire::actingAs($admin)
-            ->test(StoreStatsOverview::class)
+        $invoicesPage = $this->actingAs($admin)
+            ->get('/admin/invoices')
             ->assertOk()
-            ->assertSee('Omzet Bulan Ini')
-            ->assertSee('Laba Kotor Bulan Ini')
-            ->assertSee('Total Stok Aki')
-            ->assertSee('Garansi Aktif');
+            ->assertSee('Invoice &amp; Garansi', false)
+            ->assertSee('Daftar Aki')
+            ->assertSee('Ulasan Pelanggan')
+            ->assertDontSee('Barang Masuk &amp; Keluar', false)
+            ->assertDontSee('Merek &amp; Harga', false);
 
-        Livewire::actingAs($admin)
-            ->test(SalesChartWidget::class)
-            ->assertOk()
-            ->assertSee('Omzet & Laba Kotor');
-
-        Livewire::actingAs($admin)
-            ->test(TopBrandsChartWidget::class)
-            ->assertOk()
-            ->assertSee('Penjualan Aki per Merek (Unit Terjual)');
+        $this->assertStringNotContainsString('>Dashboard<', (string) $invoicesPage->getContent());
 
         $this->actingAs($admin)
             ->get('/admin/reviews')
@@ -84,9 +76,9 @@ class AdminPanelTest extends TestCase
         $this->actingAs($teknisi)->get('/admin')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/warranties')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/products')->assertForbidden();
-        $this->actingAs($teknisi)->get('/admin/brands')->assertForbidden();
-        $this->actingAs($teknisi)->get('/admin/stock-movements')->assertForbidden();
         $this->actingAs($teknisi)->get('/admin/reviews')->assertForbidden();
+        $this->actingAs($admin)->get('/admin/brands')->assertNotFound();
+        $this->actingAs($admin)->get('/admin/stock-movements')->assertNotFound();
 
         $this->actingAs($admin)
             ->get('/admin/reviews/create')
@@ -146,5 +138,51 @@ class AdminPanelTest extends TestCase
         $this->get('/ulasan')
             ->assertOk()
             ->assertDontSee('Budi Santoso');
+    }
+
+    public function test_teknisi_must_select_product_and_cannot_input_unit_price_manually(): void
+    {
+        $product = Product::query()->create([
+            'sku' => 'LOCK-PRICE-01',
+            'name' => 'GS Astra NS60',
+            'brand' => 'GS Astra',
+            'category' => 'Aki mobil',
+            'cost_price' => 700000,
+            'selling_price' => 950000,
+            'default_warranty_months' => 12,
+            'stock' => 5,
+            'is_active' => true,
+        ]);
+
+        $teknisi = User::factory()->create(['role' => User::ROLE_TEKNISI]);
+
+        Livewire::actingAs($teknisi)
+            ->test(CreateInvoice::class)
+            ->assertFormFieldIsDisabled('unit_price')
+            ->assertFormFieldIsDisabled('product_name')
+            ->assertFormFieldIsDisabled('brand')
+            ->fillForm([
+                'customer_name' => 'Pelanggan Teknisi',
+                'product_id' => $product->id,
+                'qty' => 1,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $warranty = Warranty::query()->where('customer_name', 'Pelanggan Teknisi')->firstOrFail();
+        $this->assertSame(950000, $warranty->unit_price);
+
+        $this->actingAs($teknisi);
+        $this->expectException(ValidationException::class);
+
+        Warranty::query()->create([
+            'customer_name' => 'Tanpa Barang',
+            'product_name' => 'Custom',
+            'brand' => 'GS Astra',
+            'qty' => 1,
+            'unit_price' => 500000,
+            'purchase_date' => today(),
+            'expiry_date' => today()->addMonths(12),
+        ]);
     }
 }

@@ -16,8 +16,8 @@ class RedirectTeknisiToInvoices
     {
         $user = $request->user();
 
-        if ($user instanceof User && $user->isTeknisi()) {
-            if ($request->is('admin') || $request->is('admin/warranties') || $request->is('admin/warranties/*')) {
+        if ($user instanceof User && ($user->isAdmin() || $user->isTeknisi())) {
+            if ($request->is('admin') || ($user->isTeknisi() && ($request->is('admin/warranties') || $request->is('admin/warranties/*')))) {
                 return redirect()->to(InvoiceResource::getUrl('index'));
             }
         }

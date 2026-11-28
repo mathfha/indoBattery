@@ -103,14 +103,6 @@ class ProductForm
                     ->default(0)
                     ->prefix('Rp')
                     ->required(),
-                TextInput::make('stock')
-                    ->label('Stok Awal / Saat Ini')
-                    ->numeric()
-                    ->inputMode('numeric')
-                    ->default(0)
-                    ->required()
-                    ->disabledOn('edit')
-                    ->helperText('Untuk tambah/kurangi stok setelah dibuat, gunakan tombol + Masuk / - Keluar di tabel atau menu Stok Masuk & Keluar.'),
             ]);
     }
 }

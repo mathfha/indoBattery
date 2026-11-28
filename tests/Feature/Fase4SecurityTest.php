@@ -98,7 +98,7 @@ class Fase4SecurityTest extends TestCase
         $this->actingAs($admin);
         session()->put('url.intended', '//evil.com/phish');
         $res4 = $responder->toResponse($req1);
-        $this->assertSame(url('/admin'), $res4->getTargetUrl());
+        $this->assertSame(url('/admin/invoices'), $res4->getTargetUrl());
     }
 
     public function test_seo_schema_escapes_html_tag_characters(): void

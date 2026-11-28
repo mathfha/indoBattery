@@ -37,7 +37,7 @@ class FilamentLoginResponse implements LoginResponseContract
             return redirect()->to($intended);
         }
 
-        return redirect()->to(Filament::getUrl());
+        return redirect()->to(Filament::getHomeUrl() ?? Filament::getUrl());
     }
 
     private function isSafeIntendedUrl(string $intended, Request $request): bool

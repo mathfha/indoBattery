@@ -4,15 +4,10 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Products\Tables;
 
-use App\Models\Product;
-use App\Models\StockMovement;
-use Filament\Actions\Action;
-use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -39,77 +34,10 @@ class ProductsTable
                     ->label('Harga Jual')
                     ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
                     ->sortable(),
-                TextColumn::make('stock')
-                    ->label('Stok')
-                    ->badge()
-                    ->color(static fn (int $state): string => match (true) {
-                        $state <= 0 => 'danger',
-                        $state <= 3 => 'warning',
-                        default => 'success',
-                    })
-                    ->sortable(),
             ])
             ->recordActions([
-                Action::make('stock_in')
-                    ->label('+ Masuk')
-                    ->icon('heroicon-o-plus-circle')
-                    ->color('success')
-                    ->button()
-                    ->size('sm')
-                    ->schema([
-                        TextInput::make('qty')
-                            ->label('Jumlah Barang Masuk')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(1)
-                            ->default(1)
-                            ->required(),
-                        TextInput::make('notes')
-                            ->label('Catatan')
-                            ->placeholder('Contoh: Stok masuk dari supplier')
-                            ->maxLength(255),
-                    ])
-                    ->action(function (Product $record, array $data): void {
-                        StockMovement::query()->create([
-                            'product_id' => $record->id,
-                            'type' => StockMovement::TYPE_IN,
-                            'qty' => (int) $data['qty'],
-                            'notes' => $data['notes'] ?: 'Barang masuk',
-                            'moved_at' => now(),
-                        ]);
-                    }),
-                Action::make('stock_out')
-                    ->label('- Keluar')
-                    ->icon('heroicon-o-minus-circle')
-                    ->color('warning')
-                    ->button()
-                    ->size('sm')
-                    ->schema([
-                        TextInput::make('qty')
-                            ->label('Jumlah Barang Keluar')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(1)
-                            ->default(1)
-                            ->required(),
-                        TextInput::make('notes')
-                            ->label('Catatan')
-                            ->placeholder('Contoh: Penyesuaian / rusak')
-                            ->maxLength(255),
-                    ])
-                    ->action(function (Product $record, array $data): void {
-                        StockMovement::query()->create([
-                            'product_id' => $record->id,
-                            'type' => StockMovement::TYPE_OUT,
-                            'qty' => (int) $data['qty'],
-                            'notes' => $data['notes'] ?: 'Barang keluar manual',
-                            'moved_at' => now(),
-                        ]);
-                    }),
-                ActionGroup::make([
-                    EditAction::make()->label('Edit'),
-                    DeleteAction::make()->label('Hapus'),
-                ]),
+                EditAction::make()->label('Edit'),
+                DeleteAction::make()->label('Hapus'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

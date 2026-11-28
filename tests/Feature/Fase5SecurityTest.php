@@ -72,7 +72,7 @@ class Fase5SecurityTest extends TestCase
 
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
-        $this->actingAs($admin)->get('/admin')->assertOk();
+        $this->actingAs($admin)->get('/admin/invoices')->assertOk();
 
         // Simulate a persisted DB session belonging to this user and revoking it
         DB::table('sessions')->insert([

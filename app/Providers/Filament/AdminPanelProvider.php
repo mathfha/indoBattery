@@ -2,11 +2,7 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Pages\Dashboard;
 use App\Filament\Resources\Invoices\InvoiceResource;
-use App\Filament\Widgets\SalesChartWidget;
-use App\Filament\Widgets\StoreStatsOverview;
-use App\Filament\Widgets\TopBrandsChartWidget;
 use App\Http\Middleware\RedirectTeknisiToInvoices;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -32,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->homeUrl(static fn (): string => auth()->user()?->isTeknisi() ? InvoiceResource::getUrl('index') : Dashboard::getUrl())
+            ->homeUrl(static fn (): string => InvoiceResource::getUrl('index'))
             ->login()
             ->globalSearch(false)
             ->darkMode(false)
@@ -55,15 +51,6 @@ class AdminPanelProvider extends PanelProvider
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                StoreStatsOverview::class,
-                SalesChartWidget::class,
-                TopBrandsChartWidget::class,
-            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

@@ -129,8 +129,6 @@ class Fase1SecurityTest extends TestCase
             'expiry_date' => today()->addMonths(12),
         ]);
 
-        $this->assertSame(3, $product->fresh()->stock);
-
         $teknisi = User::factory()->create(['role' => User::ROLE_TEKNISI]);
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
@@ -148,14 +146,12 @@ class Fase1SecurityTest extends TestCase
             ->assertTableBulkActionHidden('delete')
             ->assertTableActionHidden('delete', $warranty);
 
-        // Admin soft-deletes invoice => stock restored, record trashed
+        // Admin soft-deletes & restores invoice cleanly
         $warranty->delete();
         $this->assertSoftDeleted('warranties', ['id' => $warranty->id]);
-        $this->assertSame(5, $product->fresh()->stock);
 
-        // Restoring invoice => stock deducted again
         $warranty->restore();
-        $this->assertSame(3, $product->fresh()->stock);
+        $this->assertNotSoftDeleted('warranties', ['id' => $warranty->id]);
     }
 
     public function test_teknisi_unit_price_is_forced_to_product_price_and_discount_cannot_exceed_subtotal(): void

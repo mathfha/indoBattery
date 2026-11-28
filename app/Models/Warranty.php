@@ -96,26 +96,35 @@ class Warranty extends Model
                 $warranty->license_plate = strtoupper(trim((string) $warranty->license_plate));
             }
 
+            $user = auth()->user();
+
+            if ($user instanceof User && ! $user->isAdmin() && $warranty->product_id === null) {
+                throw ValidationException::withMessages([
+                    'product_id' => 'Teknisi wajib memilih barang dari Daftar Aki.',
+                ]);
+            }
+
             if ($warranty->product_id !== null) {
                 $product = Product::query()->find($warranty->product_id);
                 if ($product !== null) {
-                    if (trim((string) $warranty->product_name) === '') {
+                    if ($user instanceof User && ! $user->isAdmin()) {
                         $warranty->product_name = $product->name;
-                    }
-                    if (trim((string) $warranty->brand) === '') {
                         $warranty->brand = $product->brand;
+                        $warranty->unit_price = $product->selling_price;
+                    } else {
+                        if (trim((string) $warranty->product_name) === '') {
+                            $warranty->product_name = $product->name;
+                        }
+                        if (trim((string) $warranty->brand) === '') {
+                            $warranty->brand = $product->brand;
+                        }
+                        if ((int) ($warranty->unit_price ?? 0) <= 0) {
+                            $warranty->unit_price = $product->selling_price;
+                        }
                     }
 
                     if ($warranty->isDirty('product_id') || (int) ($warranty->cost_price ?? 0) <= 0) {
                         $warranty->cost_price = $product->cost_price;
-                    }
-
-                    // For non-admin: enforce product selling_price
-                    $user = auth()->user();
-                    if ($user instanceof User && ! $user->isAdmin()) {
-                        $warranty->unit_price = $product->selling_price;
-                    } elseif ((int) ($warranty->unit_price ?? 0) <= 0) {
-                        $warranty->unit_price = $product->selling_price;
                     }
                 }
             } elseif (filled($warranty->brand)) {
@@ -148,75 +157,11 @@ class Warranty extends Model
             $warranty->total_amount = max(0, $subtotal - $discount);
             $warranty->warranty_months = (int) ($warranty->warranty_months ?? 12);
         });
-
-        static::created(function (Warranty $warranty): void {
-            $warranty->syncStockMovement();
-        });
-
-        static::updated(function (Warranty $warranty): void {
-            if ($warranty->wasChanged(['product_id', 'qty'])) {
-                $warranty->syncStockMovement();
-            }
-        });
-
-        static::deleting(function (Warranty $warranty): void {
-            DB::transaction(function () use ($warranty): void {
-                $movements = StockMovement::query()
-                    ->where('warranty_id', $warranty->id)
-                    ->get();
-
-                foreach ($movements as $movement) {
-                    Product::query()->lockForUpdate()->find($movement->product_id);
-                    $movement->delete();
-                }
-            });
-        });
-
-        static::restored(function (Warranty $warranty): void {
-            $warranty->syncStockMovement();
-        });
     }
 
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
-    }
-
-    public function syncStockMovement(): void
-    {
-        DB::transaction(function (): void {
-            StockMovement::query()
-                ->where('warranty_id', $this->id)
-                ->get()
-                ->each
-                ->delete();
-
-            if ($this->product_id === null) {
-                return;
-            }
-
-            $qty = max(1, $this->qty);
-            $product = Product::query()->lockForUpdate()->find($this->product_id);
-
-            if ($product === null) {
-                return;
-            }
-
-            if ($product->stock < $qty) {
-                throw ValidationException::withMessages([
-                    'qty' => "Stok tidak cukup. Tersedia: {$product->stock}, dibutuhkan: {$qty}.",
-                ]);
-            }
-
-            StockMovement::query()->create([
-                'product_id' => $this->product_id,
-                'warranty_id' => $this->id,
-                'type' => StockMovement::TYPE_OUT,
-                'qty' => $qty,
-                'notes' => "Penjualan Invoice {$this->code}",
-                'moved_at' => now(),
-            ]);
-        });
     }
 
     public static function normalizeCode(string $code): string

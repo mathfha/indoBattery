@@ -21,38 +21,31 @@ class Fase3SecurityTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_warranty_rejects_qty_exceeding_stock_and_rolls_back_transaction(): void
+    public function test_warranty_succeeds_for_product_with_zero_stock_without_stock_deduction(): void
     {
         $product = Product::query()->create([
-            'sku' => 'STK-LOW-01',
+            'sku' => 'STK-ZERO-01',
             'name' => 'Yuasa YTX9-BS',
             'brand' => 'Yuasa',
             'category' => 'Aki motor',
             'cost_price' => 300000,
             'selling_price' => 450000,
             'default_warranty_months' => 6,
-            'stock' => 2,
+            'stock' => 0,
             'is_active' => true,
         ]);
 
-        $exceptionThrown = false;
-        try {
-            Warranty::query()->create([
-                'code' => 'IB-OVER-0001',
-                'customer_name' => 'Oversell Customer',
-                'product_id' => $product->id,
-                'qty' => 5,
-                'purchase_date' => today(),
-                'expiry_date' => today()->addMonths(6),
-            ]);
-        } catch (ValidationException $e) {
-            $exceptionThrown = true;
-            $this->assertArrayHasKey('qty', $e->errors());
-        }
+        $warranty = Warranty::query()->create([
+            'code' => 'IB-ZERO-0001',
+            'customer_name' => 'Pelanggan Katalog',
+            'product_id' => $product->id,
+            'qty' => 2,
+            'purchase_date' => today(),
+            'expiry_date' => today()->addMonths(6),
+        ]);
 
-        $this->assertTrue($exceptionThrown);
-        $this->assertSame(2, $product->fresh()->stock);
-        $this->assertDatabaseMissing('warranties', ['code' => 'IB-OVER-0001']);
+        $this->assertSame(900000, $warranty->total_amount);
+        $this->assertSame(0, $product->fresh()->stock);
         $this->assertSame(0, StockMovement::query()->count());
     }
 
