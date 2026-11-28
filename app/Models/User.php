@@ -25,7 +25,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function isAdmin(): bool
     {
-        return $this->role === self::ROLE_ADMIN || strcasecmp($this->email, 'idb@rifki.com') === 0;
+        return $this->role === self::ROLE_ADMIN;
     }
 
     public function isTeknisi(): bool

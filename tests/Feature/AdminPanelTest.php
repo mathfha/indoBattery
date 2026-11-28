@@ -35,6 +35,7 @@ class AdminPanelTest extends TestCase
         $admin = User::factory()->create([
             'name' => 'Admin INDOBATTERY',
             'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
         ]);
 
         $guestUser = User::factory()->create([

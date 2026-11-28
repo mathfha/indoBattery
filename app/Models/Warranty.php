@@ -88,7 +88,7 @@ class Warranty extends Model
                         $warranty->brand = $product->brand;
                     }
 
-                    if ((int) ($warranty->cost_price ?? 0) <= 0) {
+                    if ($warranty->isDirty('product_id') || (int) ($warranty->cost_price ?? 0) <= 0) {
                         $warranty->cost_price = $product->cost_price;
                     }
 

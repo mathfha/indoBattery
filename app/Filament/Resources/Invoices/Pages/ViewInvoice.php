@@ -17,6 +17,15 @@ class ViewInvoice extends ViewRecord
 
     protected string $view = 'filament.resources.invoices.view-invoice';
 
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        if (! (auth()->user()?->isAdmin() ?? false)) {
+            unset($data['cost_price']);
+        }
+
+        return $data;
+    }
+
     protected function getHeaderActions(): array
     {
         return [

@@ -76,7 +76,10 @@ class InventoryAndInvoiceTest extends TestCase
 
     public function test_admin_can_access_products_and_stock_movements_pages(): void
     {
-        $admin = User::factory()->create(['email' => 'idb@rifki.com']);
+        $admin = User::factory()->create([
+            'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
+        ]);
         $guest = User::factory()->create(['email' => 'guest@example.com']);
 
         Product::query()->create([
@@ -135,7 +138,10 @@ class InventoryAndInvoiceTest extends TestCase
         $this->assertSame(980000, $warranty->total_amount);
         $this->assertSame(3, $product->fresh()->stock);
 
-        $admin = User::factory()->create(['email' => 'idb@rifki.com']);
+        $admin = User::factory()->create([
+            'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
+        ]);
         $this->actingAs($admin)->get('/admin/invoices')->assertOk()->assertSee('Invoice &amp; Garansi', false)->assertSee($warranty->code);
         $this->actingAs($admin)->get('/admin/invoices/create')->assertOk()->assertSee('Data Pembeli');
         $this->actingAs($admin)->get('/admin/invoices/'.$warranty->id)->assertOk()->assertSee('TOKO AKI TERLENGKAP')->assertSee($warranty->code);

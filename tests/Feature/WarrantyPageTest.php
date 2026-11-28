@@ -56,6 +56,7 @@ class WarrantyPageTest extends TestCase
     {
         $admin = User::factory()->create([
             'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
         ]);
 
         $warranty = Warranty::query()->create([

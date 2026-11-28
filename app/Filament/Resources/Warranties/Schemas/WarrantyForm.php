@@ -89,7 +89,9 @@ class WarrantyForm
 
                                 $set('product_name', $product->name);
                                 $set('brand', $product->brand);
-                                $set('cost_price', $product->cost_price);
+                                if (auth()->user()?->isAdmin()) {
+                                    $set('cost_price', $product->cost_price);
+                                }
                                 $set('unit_price', $product->selling_price);
                                 $set('warranty_months', $product->default_warranty_months);
                                 $recalculateTotal($get, $set);
@@ -114,7 +116,7 @@ class WarrantyForm
                                 }
 
                                 $pricing = Brand::pricingForBrand((string) $state);
-                                if ($pricing['cost_price'] > 0 && (int) $get('cost_price') <= 0) {
+                                if ($pricing['cost_price'] > 0 && (int) $get('cost_price') <= 0 && auth()->user()?->isAdmin()) {
                                     $set('cost_price', $pricing['cost_price']);
                                 }
                                 if ($pricing['selling_price'] > 0 && (int) $get('unit_price') <= 0) {
@@ -131,14 +133,15 @@ class WarrantyForm
                             ->required()
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),
-                        TextInput::make('cost_price')
-                            ->label('Harga Modal (Rp)')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(0)
-                            ->default(0)
-                            ->prefix('Rp')
-                            ->visible(static fn (): bool => auth()->user()?->isAdmin() ?? false),
+                        ...((auth()->user()?->isAdmin() ?? false) ? [
+                            TextInput::make('cost_price')
+                                ->label('Harga Modal (Rp)')
+                                ->numeric()
+                                ->inputMode('numeric')
+                                ->minValue(0)
+                                ->default(0)
+                                ->prefix('Rp'),
+                        ] : []),
                         TextInput::make('unit_price')
                             ->label('Harga Satuan (Rp)')
                             ->numeric()
