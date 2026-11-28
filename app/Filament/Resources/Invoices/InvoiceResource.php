@@ -99,7 +99,7 @@ class InvoiceResource extends Resource
 
                         return $days >= 0
                             ? "{$days} hari lagi"
-                            : 'Lewat '.abs($days).' hari';
+                            : 'Sudah tidak berlaku · lewat '.abs($days).' hari';
                     })
                     ->badge()
                     ->color(static fn (string $state): string => $state === 'Aktif' ? 'success' : 'danger'),

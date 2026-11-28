@@ -146,6 +146,6 @@ class InventoryAndInvoiceTest extends TestCase
         ]);
         $this->actingAs($admin)->get('/admin/invoices')->assertOk()->assertSee('Invoice &amp; Garansi', false)->assertSee($warranty->code);
         $this->actingAs($admin)->get('/admin/invoices/create')->assertOk()->assertSee('Data Pembeli');
-        $this->actingAs($admin)->get('/admin/invoices/'.$warranty->id)->assertOk()->assertSee('TOKO AKI TERLENGKAP')->assertSee($warranty->code);
+        $this->actingAs($admin)->get('/admin/invoices/'.$warranty->id)->assertOk()->assertSee('Powering Your Journey')->assertSee('INVOICE &amp; GARANSI', false)->assertSee($warranty->code);
     }
 }

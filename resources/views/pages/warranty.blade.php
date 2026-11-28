@@ -80,9 +80,14 @@
                             'bg-ok-tint text-ok' => $warrantyResult['is_active'] ?? true,
                             'bg-alert-tint text-alert' => ! ($warrantyResult['is_active'] ?? true),
                         ])>
-                            {{ $warrantyResult['status'] }}
+                            {{ ($warrantyResult['is_active'] ?? true) ? $warrantyResult['status'] : 'Habis · Tidak Berlaku' }}
                         </span>
                     </div>
+                    @if (! ($warrantyResult['is_active'] ?? true))
+                        <div class="rounded-[8px] border border-alert/30 bg-alert-tint px-4 py-3 text-sm font-semibold text-alert" role="status">
+                            Garansi ini sudah tidak berlaku karena masa berlakunya berakhir pada {{ $warrantyResult['expiry_date'] }}.
+                        </div>
+                    @endif
                     <dl class="store-facts">
                         <div>
                             <dt>Kode garansi</dt>

@@ -270,6 +270,9 @@ class Warranty extends Model
             "- Produk: {$this->product_name} ({$this->brand}){$vehicleLine}",
             "- Tanggal Beli: {$purchaseDate}",
             "- Berlaku Sampai: *{$expiryDate}*",
+            $this->isActive()
+                ? '- Status Garansi: *Aktif*'
+                : '- Status Garansi: *Sudah Tidak Berlaku*',
         ];
 
         if ($includePdfLink) {

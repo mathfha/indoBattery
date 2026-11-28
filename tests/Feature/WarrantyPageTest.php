@@ -44,7 +44,8 @@ class WarrantyPageTest extends TestCase
             ->assertOk()
             ->assertSee('IB-1111-2222')
             ->assertSee('Andi W***')
-            ->assertSee('Habis');
+            ->assertSee('Habis')
+            ->assertSee('Garansi ini sudah tidak berlaku');
 
         $this->post('/cek-garansi', ['code' => 'IB-0000-9999'])
             ->assertOk()

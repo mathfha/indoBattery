@@ -1,3 +1,9 @@
+@php
+    $logoPath = public_path('images/logo/indobattery-invoice-logo.png');
+    $watermarkPath = public_path('images/logo/indobattery-invoice-watermark.png');
+    $logoDataUri = is_file($logoPath) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logoPath)) : null;
+    $watermarkDataUri = is_file($watermarkPath) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($watermarkPath)) : null;
+@endphp
 <!doctype html>
 <html lang="id">
 <head>
@@ -6,7 +12,7 @@
     <style>
         @page {
             size: A5 landscape;
-            margin: 14px 18px;
+            margin: 10px 14px;
         }
 
         * {
@@ -17,15 +23,32 @@
             margin: 0;
             padding: 0;
             font-family: DejaVu Sans, sans-serif;
-            font-size: 10px;
+            font-size: 9.5px;
             line-height: 1.35;
             color: #0F172A;
             background: #FFFFFF;
         }
 
-        .invoice-frame {
-            border: 1.5px solid #0F172A;
-            padding: 12px 14px;
+        .invoice-shell {
+            position: relative;
+            border: 1.5px solid #0D3B86;
+            border-radius: 6px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .top-stripe-red {
+            height: 4px;
+            background: #B91C1C;
+        }
+
+        .top-stripe-navy {
+            height: 3px;
+            background: #0D3B86;
+        }
+
+        .content-pad {
+            padding: 8px 14px 6px;
         }
 
         table {
@@ -34,123 +57,163 @@
         }
 
         .header-table td {
-            vertical-align: top;
-        }
-
-        .brand-title {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            line-height: 1.05;
-        }
-
-        .brand-indo {
-            color: #DC2626;
-        }
-
-        .brand-battery {
-            color: #1D4ED8;
-        }
-
-        .brand-badge {
-            display: inline-block;
-            padding: 1px 5px;
-            margin: 0 3px;
-            border: 1.5px solid #0F172A;
-            border-radius: 3px;
-            background: #F5BE2E;
-            color: #0F172A;
-            font-size: 11px;
             vertical-align: middle;
         }
 
-        .service-heading {
-            margin: 6px 0 3px;
-            font-size: 9.5px;
+        .logo-img {
+            height: 30px;
+            width: auto;
+            display: block;
+        }
+
+        .tagline-wrap {
+            margin-top: 2px;
+            font-size: 8.5px;
             font-weight: 700;
-            color: #0F172A;
+            font-style: italic;
+            color: #0D3B86;
+            letter-spacing: 0.03em;
         }
 
-        .service-grid td {
-            font-size: 9px;
-            font-weight: 600;
-            padding: 1px 10px 1px 0;
+        .tagline-dash {
+            color: #DC2626;
+            font-style: normal;
+            font-weight: 700;
         }
 
-        .banner-red {
-            background: #B91C1C;
+        .slogan-box {
+            background: #0D3B86;
             color: #FFFFFF;
-            text-align: center;
-            padding: 5px 10px;
-            border-radius: 3px;
-            margin-bottom: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-align: right;
         }
 
-        .banner-red-title {
+        .slogan-text {
             margin: 0;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            font-style: italic;
+            line-height: 1.15;
         }
 
-        .banner-red-phone {
-            margin: 2px 0 0;
-            font-size: 11px;
+        .slogan-accent {
+            height: 2px;
+            background: #F5BE2E;
+            margin-top: 4px;
+            width: 85%;
+            margin-left: auto;
+        }
+
+        .title-divider {
+            margin: 7px 0 6px;
+        }
+
+        .title-line {
+            height: 2px;
+            background: #0D3B86;
+        }
+
+        .title-pill {
+            background: #0D3B86;
+            color: #FFFFFF;
+            text-align: center;
+            font-size: 12px;
             font-weight: 700;
+            font-style: italic;
             letter-spacing: 0.08em;
-        }
-
-        .header-meta {
-            font-size: 9px;
-            line-height: 1.4;
-        }
-
-        .divider-double {
-            border-top: 2px solid #0F172A;
-            border-bottom: 1px solid #0F172A;
-            height: 4px;
-            margin: 8px 0;
+            padding: 4px 18px;
+            border-radius: 12px;
+            white-space: nowrap;
         }
 
         .buyer-table {
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .buyer-table td {
             vertical-align: top;
-            font-size: 9.5px;
-            padding: 2px 0;
+            font-size: 9px;
+            padding: 1.5px 0;
         }
 
-        .buyer-title {
-            font-size: 9.5px;
-            font-weight: 700;
-            margin: 0 0 3px;
-        }
-
-        .field-label {
+        .info-label {
             display: inline-block;
-            width: 64px;
+            width: 72px;
             font-weight: 700;
+            color: #0D3B86;
         }
 
-        .items-table th,
-        .items-table td {
-            border: 1px solid #0F172A;
-            padding: 6px 7px;
-            font-size: 9.5px;
+        .section-rule {
+            border-top: 1.5px solid #0D3B86;
+            margin: 4px 0 7px;
         }
 
-        .items-table thead th {
-            background: #F8FAFC;
-            font-weight: 700;
+        .items-box {
+            position: relative;
+            border: 1.2px solid #0D3B86;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .watermark-layer {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            width: 240px;
+            margin-left: -120px;
             text-align: center;
+            z-index: 1;
+        }
+
+        .watermark-img {
+            width: 210px;
+            height: auto;
+        }
+
+        .watermark-tagline {
+            margin-top: -6px;
+            font-size: 8px;
+            font-weight: 700;
+            font-style: italic;
+            color: #CBD5E1;
+        }
+
+        .items-table {
+            position: relative;
+            z-index: 2;
+        }
+
+        .items-table th {
+            background: #0E4FA8;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 8.5px;
+            padding: 5px 6px;
+            text-align: center;
+            border-right: 1px solid #3B82F6;
+        }
+
+        .items-table th:last-child {
+            border-right: none;
+        }
+
+        .items-table td {
+            padding: 7px 7px;
+            font-size: 9px;
+            border-top: 1px solid #CBD5E1;
+            border-right: 1px solid #CBD5E1;
+            vertical-align: top;
+            background: transparent;
+        }
+
+        .items-table td:last-child {
+            border-right: none;
         }
 
         .items-row td {
-            height: 76px;
-            vertical-align: top;
+            height: 62px;
         }
 
         .text-center {
@@ -161,170 +224,285 @@
             text-align: right;
         }
 
-        .warranty-check-cell {
-            font-size: 9px;
-            color: #B91C1C;
+        .total-banner {
+            margin-top: 7px;
+            background: #0D3B86;
+            color: #FFFFFF;
+            border-radius: 8px;
+            padding: 6px 14px;
+        }
+
+        .total-banner td {
+            color: #FFFFFF;
             font-weight: 700;
-            line-height: 1.55;
+            font-style: italic;
+            vertical-align: middle;
+        }
+
+        .total-label-cell {
+            font-size: 12px;
+            letter-spacing: 0.14em;
+        }
+
+        .total-amount-cell {
+            font-size: 13px;
+            text-align: right;
+        }
+
+        .bottom-meta {
+            margin-top: 6px;
+        }
+
+        .bottom-meta td {
+            vertical-align: top;
+            font-size: 8.5px;
+        }
+
+        .thankyou-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            font-style: italic;
+            color: #0F172A;
+        }
+
+        .thankyou-rule {
+            height: 2px;
+            width: 115px;
+            background: #DC2626;
+            margin: 2px 0 4px;
+        }
+
+        .warranty-check-line {
+            font-size: 8px;
+            color: #0D3B86;
+            font-weight: 700;
+            line-height: 1.45;
         }
 
         .checkbox {
             display: inline-block;
             width: 10px;
             height: 10px;
-            border: 1.2px solid #B91C1C;
+            border: 1.3px solid #0D3B86;
+            border-radius: 2px;
             text-align: center;
             line-height: 9px;
-            font-size: 8px;
+            font-size: 8.5px;
+            font-weight: 700;
             margin-right: 4px;
             vertical-align: middle;
         }
 
         .checkbox.is-checked {
-            background: #B91C1C;
+            background: #0D3B86;
             color: #FFFFFF;
-        }
-
-        .total-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-align: center;
-            letter-spacing: 0.12em;
-        }
-
-        .total-value {
-            font-size: 11.5px;
-            font-weight: 700;
-            text-align: right;
-        }
-
-        .bottom-bar {
-            margin-top: 7px;
-            font-size: 8.5px;
-            color: #475569;
-        }
-
-        .bottom-bar td {
-            vertical-align: middle;
         }
 
         .code-pill {
             display: inline-block;
-            padding: 2px 7px;
-            border: 1px solid #1D4ED8;
+            padding: 2px 8px;
+            border: 1.2px solid #0D3B86;
             background: #EFF6FF;
-            color: #1D4ED8;
+            color: #0D3B86;
             font-weight: 700;
             letter-spacing: 0.06em;
-            border-radius: 3px;
+            border-radius: 4px;
+            margin-top: 3px;
+        }
+
+        .footer-band {
+            margin-top: 6px;
+            background: #0D3B86;
+            color: #FFFFFF;
+        }
+
+        .footer-left {
+            padding: 6px 12px;
+            color: #FFFFFF;
+            font-size: 7.5px;
+            line-height: 1.4;
+        }
+
+        .footer-badge-24h {
+            width: 120px;
+            background: #B91C1C;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 6px 8px;
+            vertical-align: middle;
+        }
+
+        .badge-24h-top {
+            margin: 0;
+            font-size: 8.5px;
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-24h-main {
+            margin: 1px 0 0;
+            font-size: 13px;
+            font-weight: 700;
+            font-style: italic;
+            color: #F5BE2E;
+            line-height: 1;
         }
     </style>
 </head>
 <body>
-    <div class="invoice-frame">
-        <table class="header-table">
-            <tr>
-                <td style="width: 54%; padding-right: 12px;">
-                    <p class="brand-title">
-                        <span class="brand-indo">INDO</span><span class="brand-badge">+ -</span><span class="brand-battery">BATTERY</span>
-                    </p>
-                    <p class="service-heading">TOKO AKI TERLENGKAP :</p>
-                    <table class="service-grid">
-                        <tr>
-                            <td>- Aki Mobil</td>
-                            <td>- Tukar Tambah Aki</td>
-                        </tr>
-                        <tr>
-                            <td>- Aki Motor</td>
-                            <td>- Cek Aki Gratis</td>
-                        </tr>
-                        <tr>
-                            <td>- Aki Industri</td>
-                            <td>- Setrum Aki</td>
-                        </tr>
-                    </table>
-                </td>
-                <td style="width: 46%;">
-                    <div class="banner-red">
-                        <p class="banner-red-title">ANTAR PASANG AKI 24 JAM</p>
-                        <p class="banner-red-phone">{{ $store['phone'] }}</p>
-                    </div>
-                    <div class="header-meta">
-                        <div><strong>Tanggal :</strong> {{ $warranty->purchase_date->translatedFormat('d M Y') }}</div>
-                        <div>{{ $store['address'] }}</div>
-                    </div>
-                </td>
-            </tr>
-        </table>
+    <div class="invoice-shell">
+        <div class="top-stripe-red"></div>
+        <div class="top-stripe-navy"></div>
 
-        <div class="divider-double"></div>
-
-        <table class="buyer-table">
-            <tr>
-                <td style="width: 56%; padding-right: 12px;">
-                    <p class="buyer-title">PEMBELI</p>
-                    <div><span class="field-label">Nama</span>: {{ $warranty->customer_name }}</div>
-                    <div><span class="field-label">Alamat</span>: {{ $warranty->customer_address ?: '-' }}</div>
-                </td>
-                <td style="width: 44%;">
-                    <p class="buyer-title">&nbsp;</p>
-                    <div><span class="field-label">No. Polisi</span>: {{ $warranty->license_plate ?: '-' }}</div>
-                    <div><span class="field-label">Merk Kendaraan</span>: {{ $warranty->vehicle ?: '-' }}</div>
-                </td>
-            </tr>
-        </table>
-
-        <table class="items-table">
-            <thead>
+        <div class="content-pad">
+            <table class="header-table">
                 <tr>
-                    <th style="width: 6%;">NO.</th>
-                    <th style="width: 39%;">NAMA BARANG</th>
-                    <th style="width: 8%;">QTY</th>
-                    <th style="width: 16%;">HARGA SATUAN</th>
-                    <th style="width: 15%;">POTONGAN</th>
-                    <th style="width: 16%;">TOTAL</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="items-row">
-                    <td class="text-center">1</td>
-                    <td>
-                        <strong>{{ $warranty->product_name }}</strong><br>
-                        <span style="font-size: 8.5px; color: #475569;">Merek: {{ $warranty->brand }}@if (filled($warranty->vehicle)) &middot; {{ $warranty->vehicle }}@endif</span>
-                        @if (filled($warranty->notes))
-                            <br><span style="font-size: 8px; color: #475569;">Catatan: {{ $warranty->notes }}</span>
+                    <td style="width: 64%;">
+                        @if ($logoDataUri !== null)
+                            <img src="{{ $logoDataUri }}" alt="{{ $store['name'] }}" class="logo-img">
+                        @else
+                            <strong style="font-size: 18px; color: #0D3B86;">INDOBATTERY</strong>
                         @endif
-                    </td>
-                    <td class="text-center">{{ $warranty->qty }}</td>
-                    <td class="text-right">Rp {{ number_format($warranty->unit_price, 0, ',', '.') }}</td>
-                    <td class="text-right">Rp {{ number_format($warranty->discount, 0, ',', '.') }}</td>
-                    <td class="text-right"><strong>Rp {{ number_format($warranty->total_amount, 0, ',', '.') }}</strong></td>
-                </tr>
-                <tr>
-                    <td colspan="2" class="warranty-check-cell">
-                        <div>
-                            <span class="checkbox {{ $warranty->warranty_months === 12 ? 'is-checked' : '' }}">{{ $warranty->warranty_months === 12 ? 'v' : '' }}</span>
-                            Aki Kering (Garansi 1 Tahun)
-                        </div>
-                        <div>
-                            <span class="checkbox {{ $warranty->warranty_months === 6 ? 'is-checked' : '' }}">{{ $warranty->warranty_months === 6 ? 'v' : '' }}</span>
-                            Aki Basah (Garansi 6 Bulan)
+                        <div class="tagline-wrap">
+                            <span class="tagline-dash">&#9473;&#9473;</span>
+                            Powering Your Journey
+                            <span class="tagline-dash">&#9473;&#9473;</span>
                         </div>
                     </td>
-                    <td colspan="3" class="total-label">T O T A L</td>
-                    <td class="total-value">Rp. {{ number_format($warranty->total_amount, 0, ',', '.') }}</td>
+                    <td style="width: 36%;">
+                        <div class="slogan-box">
+                            <p class="slogan-text">More Power<br>More Distance</p>
+                            <div class="slogan-accent"></div>
+                        </div>
+                    </td>
                 </tr>
-            </tbody>
-        </table>
+            </table>
 
-        <table class="bottom-bar">
+            <table class="title-divider">
+                <tr>
+                    <td style="width: 28%; vertical-align: middle;"><div class="title-line"></div></td>
+                    <td style="width: 44%; text-align: center; vertical-align: middle;">
+                        <div class="title-pill">INVOICE &amp; GARANSI</div>
+                    </td>
+                    <td style="width: 28%; vertical-align: middle;"><div class="title-line"></div></td>
+                </tr>
+            </table>
+
+            <table class="buyer-table">
+                <tr>
+                    <td style="width: 55%; padding-right: 10px;">
+                        <div><span class="info-label">Pembeli</span>: <strong>{{ $warranty->customer_name }}</strong></div>
+                        <div><span class="info-label">No. HP</span>: {{ $warranty->phone ?: '-' }}</div>
+                        <div><span class="info-label">Alamat</span>: {{ $warranty->customer_address ?: '-' }}</div>
+                    </td>
+                    <td style="width: 45%;">
+                        <div><span class="info-label">No. Polisi</span>: {{ $warranty->license_plate ?: '-' }}</div>
+                        <div><span class="info-label">Kendaraan</span>: {{ $warranty->vehicle ?: '-' }}</div>
+                        <div><span class="info-label">Tanggal</span>: {{ $warranty->purchase_date->translatedFormat('d M Y') }}</div>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="section-rule"></div>
+
+            <div class="items-box">
+                @if ($watermarkDataUri !== null)
+                    <div class="watermark-layer">
+                        <img src="{{ $watermarkDataUri }}" alt="" class="watermark-img">
+                        <div class="watermark-tagline">Powering Your Journey</div>
+                    </div>
+                @endif
+
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 6%;">NO.</th>
+                            <th style="width: 40%;">NAMA BARANG</th>
+                            <th style="width: 8%;">QTY</th>
+                            <th style="width: 16%;">HARGA SATUAN</th>
+                            <th style="width: 14%;">POTONGAN</th>
+                            <th style="width: 16%;">TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="items-row">
+                            <td class="text-center">1</td>
+                            <td>
+                                <strong>{{ $warranty->product_name }}</strong><br>
+                                <span style="font-size: 8px; color: #475569;">Merek: {{ $warranty->brand }}@if (filled($warranty->vehicle)) &middot; {{ $warranty->vehicle }}@endif</span>
+                                @if (filled($warranty->notes))
+                                    <br><span style="font-size: 7.5px; color: #475569;">Catatan: {{ $warranty->notes }}</span>
+                                @endif
+                            </td>
+                            <td class="text-center">{{ $warranty->qty }}</td>
+                            <td class="text-right">Rp {{ number_format($warranty->unit_price, 0, ',', '.') }}</td>
+                            <td class="text-right">Rp {{ number_format($warranty->discount, 0, ',', '.') }}</td>
+                            <td class="text-right"><strong>Rp {{ number_format($warranty->total_amount, 0, ',', '.') }}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="total-banner">
+                <table>
+                    <tr>
+                        <td class="total-label-cell">T O T A L</td>
+                        <td class="total-amount-cell">Rp {{ number_format($warranty->total_amount, 0, ',', '.') }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <table class="bottom-meta">
+                <tr>
+                    <td style="width: 62%; padding-right: 8px;">
+                        <p class="thankyou-title">Terima Kasih</p>
+                        <div class="thankyou-rule"></div>
+                        <div class="warranty-check-line">
+                            <span style="white-space: nowrap;">
+                                <span class="checkbox {{ $warranty->warranty_months === 12 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 12 ? '&#10003;' : '&nbsp;' !!}</span>Aki Kering (Garansi 1 Tahun)
+                            </span>
+                            &nbsp;
+                            <span style="white-space: nowrap;">
+                                <span class="checkbox {{ $warranty->warranty_months === 6 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 6 ? '&#10003;' : '&nbsp;' !!}</span>Aki Basah (Garansi 6 Bulan)
+                            </span>
+                            @if (! in_array($warranty->warranty_months, [6, 12], true) && $warranty->warranty_months > 0)
+                                &nbsp;
+                                <span style="white-space: nowrap;">
+                                    <span class="checkbox is-checked">&#10003;</span>Garansi {{ $warranty->warranty_months }} Bulan
+                                </span>
+                            @endif
+                        </div>
+                    </td>
+                    <td style="width: 38%; text-align: right;">
+                        <div>Banjarmasin, <strong>{{ $warranty->purchase_date->translatedFormat('d M Y') }}</strong></div>
+                        @if ($warranty->isActive())
+                            <div>Berlaku s/d <strong>{{ $warranty->expiry_date->translatedFormat('d M Y') }}</strong> (Aktif)</div>
+                        @else
+                            <div style="color: #B91C1C; font-weight: 700;">
+                                Garansi sudah tidak berlaku (habis {{ $warranty->expiry_date->translatedFormat('d M Y') }})
+                            </div>
+                        @endif
+                        <div>Kode Cek Garansi: <span class="code-pill">{{ $warranty->code }}</span></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <table class="footer-band">
             <tr>
-                <td>
-                    <strong>INVOICE &amp; GARANSI RESMI</strong> &middot; Berlaku s/d <strong>{{ $warranty->expiry_date->translatedFormat('d M Y') }}</strong>
-                    ({{ $warranty->statusLabel() }})
+                <td class="footer-left">
+                    <div>
+                        <strong>IG / TikTok:</strong> @indobattery &nbsp;&middot;&nbsp;
+                        <strong>FB:</strong> Indobattery &nbsp;&middot;&nbsp;
+                        <strong>WA:</strong> {{ $store['phone'] }}
+                    </div>
+                    <div>{{ $store['address'] }}</div>
                 </td>
-                <td class="text-right">
-                    Kode Cek Garansi: <span class="code-pill">{{ $warranty->code }}</span>
+                <td class="footer-badge-24h">
+                    <p class="badge-24h-top">LAYANAN</p>
+                    <p class="badge-24h-main">24 JAM</p>
                 </td>
             </tr>
         </table>
