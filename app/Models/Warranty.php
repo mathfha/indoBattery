@@ -6,11 +6,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class Warranty extends Model
 {
+    use SoftDeletes;
+
     /**
      * @var list<string>
      */
@@ -82,10 +87,16 @@ class Warranty extends Model
                     if (trim((string) $warranty->brand) === '') {
                         $warranty->brand = $product->brand;
                     }
+
                     if ((int) ($warranty->cost_price ?? 0) <= 0) {
                         $warranty->cost_price = $product->cost_price;
                     }
-                    if ((int) ($warranty->unit_price ?? 0) <= 0) {
+
+                    // For non-admin: enforce product selling_price
+                    $user = auth()->user();
+                    if ($user instanceof User && ! $user->isAdmin()) {
+                        $warranty->unit_price = $product->selling_price;
+                    } elseif ((int) ($warranty->unit_price ?? 0) <= 0) {
                         $warranty->unit_price = $product->selling_price;
                     }
                 }
@@ -94,7 +105,10 @@ class Warranty extends Model
                 if ((int) ($warranty->cost_price ?? 0) <= 0 && $pricing['cost_price'] > 0) {
                     $warranty->cost_price = $pricing['cost_price'];
                 }
-                if ((int) ($warranty->unit_price ?? 0) <= 0 && $pricing['selling_price'] > 0) {
+                $user = auth()->user();
+                if ($user instanceof User && ! $user->isAdmin() && $pricing['selling_price'] > 0) {
+                    $warranty->unit_price = $pricing['selling_price'];
+                } elseif ((int) ($warranty->unit_price ?? 0) <= 0 && $pricing['selling_price'] > 0) {
                     $warranty->unit_price = $pricing['selling_price'];
                 }
             }
@@ -102,10 +116,18 @@ class Warranty extends Model
             $qty = max(1, (int) ($warranty->qty ?? 1));
             $unitPrice = max(0, (int) ($warranty->unit_price ?? 0));
             $discount = max(0, (int) ($warranty->discount ?? 0));
+            $subtotal = $qty * $unitPrice;
+
+            if ($discount > $subtotal) {
+                throw ValidationException::withMessages([
+                    'discount' => 'Potongan tidak boleh melebihi subtotal harga.',
+                ]);
+            }
+
             $warranty->qty = $qty;
             $warranty->unit_price = $unitPrice;
             $warranty->discount = $discount;
-            $warranty->total_amount = max(0, ($qty * $unitPrice) - $discount);
+            $warranty->total_amount = max(0, $subtotal - $discount);
             $warranty->warranty_months = (int) ($warranty->warranty_months ?? 12);
         });
 
@@ -125,6 +147,10 @@ class Warranty extends Model
                 ->get()
                 ->each
                 ->delete();
+        });
+
+        static::restored(function (Warranty $warranty): void {
+            $warranty->syncStockMovement();
         });
     }
 
@@ -167,7 +193,7 @@ class Warranty extends Model
             $part2 = strtoupper(Str::random(4));
             $code = "IB-{$part1}-{$part2}";
             $normalized = static::normalizeCode($code);
-        } while (Schema::hasTable('warranties') && static::query()->where('normalized_code', $normalized)->exists());
+        } while (Schema::hasTable('warranties') && static::withTrashed()->where('normalized_code', $normalized)->exists());
 
         return $code;
     }
@@ -221,7 +247,11 @@ class Warranty extends Model
 
     public function pdfUrl(): string
     {
-        return route('warranty.pdf', ['code' => $this->code]);
+        return URL::temporarySignedRoute(
+            'warranty.pdf',
+            now()->addMinutes(10),
+            ['code' => $this->code],
+        );
     }
 
     public function normalizedWhatsappPhone(): ?string

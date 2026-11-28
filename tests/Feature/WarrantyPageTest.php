@@ -99,7 +99,10 @@ class WarrantyPageTest extends TestCase
             ->assertSee('IB-TEST-1234')
             ->assertSee('Share PDF ke WA');
 
-        $pdfResponse = $this->get('/garansi/IB-TEST-1234/struk.pdf');
+        $this->get('/garansi/IB-TEST-1234/struk.pdf')
+            ->assertForbidden();
+
+        $pdfResponse = $this->get($warranty->pdfUrl());
         $pdfResponse->assertOk();
         $this->assertStringStartsWith('%PDF-', $pdfResponse->getContent());
 

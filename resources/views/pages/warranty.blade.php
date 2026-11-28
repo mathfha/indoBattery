@@ -32,6 +32,24 @@
                     <p id="code-error" class="form-error" role="alert">{{ $message }}</p>
                 @enderror
 
+                <label for="warranty-phone" class="mt-3">4 digit terakhir No. HP (untuk unduh struk PDF)</label>
+                <input
+                    id="warranty-phone"
+                    name="phone"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="20"
+                    value="{{ old('phone', $submittedPhone ?? '') }}"
+                    placeholder="cth: 7890"
+                    autocomplete="off"
+                    aria-describedby="phone-hint @if ($errors->has('phone')) phone-error @endif"
+                >
+                <p id="phone-hint" class="form-hint">Opsional untuk cek status; wajib cocok untuk mengunduh struk PDF.</p>
+
+                @error('phone')
+                    <p id="phone-error" class="form-error" role="alert">{{ $message }}</p>
+                @enderror
+
                 <button class="action-button action-button--blue" type="submit" data-warranty-submit>
                     Cek Garansi
                 </button>
@@ -40,7 +58,7 @@
             @if ($notFound)
                 <div class="lookup-message" role="status">
                     <h2>Kode tidak ditemukan</h2>
-                    <p>Periksa kembali kode garansi pada struk Anda, atau tanyakan langsung ke tim INDOBATTERY lewat WhatsApp.</p>
+                    <p>Periksa kembali kode garansi atau 4 digit terakhir No. HP pada struk Anda, atau tanyakan langsung ke tim INDOBATTERY lewat WhatsApp.</p>
                     <a
                         class="action-button action-button--whatsapp gap-2"
                         href="{{ $site['store']['whatsapp_url'] }}"

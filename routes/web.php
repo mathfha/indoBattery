@@ -15,6 +15,8 @@ Route::get('/cek-garansi', [WarrantyPreviewController::class, 'show'])->name('wa
 Route::post('/cek-garansi', [WarrantyPreviewController::class, 'check'])
     ->middleware('throttle:10,1')
     ->name('warranty.check');
-Route::get('/garansi/{code}/struk.pdf', WarrantyReceiptPdfController::class)->name('warranty.pdf');
+Route::get('/garansi/{code}/struk.pdf', WarrantyReceiptPdfController::class)
+    ->middleware(['signed', 'throttle:10,1'])
+    ->name('warranty.pdf');
 Route::get('/ulasan', ReviewController::class)->name('reviews');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

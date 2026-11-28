@@ -23,24 +23,37 @@ class WarrantyPreviewController extends Controller
     public function check(WarrantyPreviewRequest $request): View
     {
         $rawCode = (string) $request->validated('code');
+        $phoneInput = trim((string) ($request->validated('phone') ?? ''));
         $exampleCode = config('indobattery.warranty.code');
         $warrantyResult = null;
 
         if (Schema::hasTable('warranties')) {
             $record = Warranty::findByCode($rawCode);
             if ($record !== null) {
-                $isActive = $record->isActive();
-                $warrantyResult = [
-                    'code' => $record->code,
-                    'customer_name' => $record->maskedCustomerName(),
-                    'product_name' => $record->product_name,
-                    'brand' => $record->brand,
-                    'purchase_date' => $record->purchase_date->translatedFormat('d M Y'),
-                    'expiry_date' => $record->expiry_date->translatedFormat('d M Y'),
-                    'status' => $record->statusLabel(),
-                    'is_active' => $isActive,
-                    'pdf_url' => $record->pdfUrl(),
-                ];
+                $storedDigits = preg_replace('/\D+/', '', (string) $record->phone) ?? '';
+                $inputDigits = preg_replace('/\D+/', '', $phoneInput) ?? '';
+                $lastFourStored = strlen($storedDigits) >= 4 ? substr($storedDigits, -4) : '';
+                $lastFourInput = strlen($inputDigits) >= 4 ? substr($inputDigits, -4) : '';
+
+                $hasPhoneInput = $phoneInput !== '';
+                $phoneMatches = $lastFourStored !== ''
+                    && $lastFourInput !== ''
+                    && hash_equals($lastFourStored, $lastFourInput);
+
+                if (! $hasPhoneInput || $phoneMatches) {
+                    $isActive = $record->isActive();
+                    $warrantyResult = [
+                        'code' => $record->code,
+                        'customer_name' => $record->maskedCustomerName(),
+                        'product_name' => $record->product_name,
+                        'brand' => $record->brand,
+                        'purchase_date' => $record->purchase_date->translatedFormat('d M Y'),
+                        'expiry_date' => $record->expiry_date->translatedFormat('d M Y'),
+                        'status' => $record->statusLabel(),
+                        'is_active' => $isActive,
+                        'pdf_url' => $phoneMatches ? $record->pdfUrl() : null,
+                    ];
+                }
             }
         } else {
             $normalizedInput = Warranty::normalizeCode($rawCode);
@@ -65,6 +78,7 @@ class WarrantyPreviewController extends Controller
             'warrantyResult' => $warrantyResult,
             'notFound' => $warrantyResult === null,
             'submittedCode' => $rawCode,
+            'submittedPhone' => $phoneInput,
         ]);
     }
 }

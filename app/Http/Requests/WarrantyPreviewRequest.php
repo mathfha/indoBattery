@@ -20,6 +20,7 @@ class WarrantyPreviewRequest extends FormRequest
     {
         return [
             'code' => ['required', 'string', 'max:32'],
+            'phone' => ['nullable', 'string', 'max:20'],
         ];
     }
 
@@ -32,6 +33,8 @@ class WarrantyPreviewRequest extends FormRequest
             'code.required' => 'Masukkan kode garansi untuk melanjutkan.',
             'code.string' => 'Kode garansi harus berupa teks.',
             'code.max' => 'Kode garansi terlalu panjang.',
+            'phone.string' => 'Nomor HP harus berupa teks.',
+            'phone.max' => 'Nomor HP terlalu panjang.',
         ];
     }
 }

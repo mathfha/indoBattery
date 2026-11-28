@@ -154,6 +154,7 @@ class WarrantyForm
                             ->numeric()
                             ->inputMode('numeric')
                             ->minValue(0)
+                            ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * max(0, (int) $get('unit_price'))))
                             ->default(0)
                             ->placeholder('0')
                             ->nullable()
