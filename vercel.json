@@ -12,6 +12,15 @@
     },
     "routes": [
         {
+            "src": "/(.*)",
+            "headers": {
+                "X-Frame-Options": "SAMEORIGIN",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "strict-origin-when-cross-origin"
+            },
+            "continue": true
+        },
+        {
             "src": "/$",
             "dest": "/api/index.php"
         },
@@ -36,7 +45,7 @@
         "APP_ROUTES_CACHE": "/tmp/routes.php",
         "APP_SERVICES_CACHE": "/tmp/services.php",
         "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
-        "CACHE_STORE": "array",
+        "CACHE_STORE": "database",
         "SESSION_DRIVER": "cookie",
         "LOG_CHANNEL": "stderr",
         "DB_CONNECTION": "pgsql"

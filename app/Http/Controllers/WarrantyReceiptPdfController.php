@@ -21,6 +21,11 @@ class WarrantyReceiptPdfController extends Controller
             'store' => config('indobattery.store'),
         ])->setPaper('a5', 'landscape');
 
-        return $pdf->stream("invoice-garansi-{$warranty->code}.pdf");
+        /** @var Response $response */
+        $response = $pdf->stream("invoice-garansi-{$warranty->code}.pdf");
+        $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+        $response->headers->set('Pragma', 'no-cache');
+
+        return $response;
     }
 }
