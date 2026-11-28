@@ -15,6 +15,13 @@
         <meta property="og:title" content="@yield('title', 'INDOBATTERY — Jual Aki Mobil, Motor & Antar Pasang 24 Jam Banjarmasin')">
         <meta property="og:description" content="@yield('meta_description', 'Toko aki mobil, motor, dan industri di Banjarmasin dengan layanan antar pasang 24 jam dan cek garansi.')">
         <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('images/storefront/storefront-exterior.webp') }}">
+        <meta property="og:image:alt" content="Toko aki INDOBATTERY Banjarmasin">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="@yield('title', 'INDOBATTERY — Jual Aki Mobil, Motor & Antar Pasang 24 Jam Banjarmasin')">
+        <meta name="twitter:description" content="@yield('meta_description', 'Toko aki mobil, motor, dan industri di Banjarmasin dengan layanan antar pasang 24 jam dan cek garansi.')">
+        <meta name="twitter:image" content="{{ asset('images/storefront/storefront-exterior.webp') }}">
+        <meta name="theme-color" content="#1D4ED8">
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo/indobattery-mark.svg') }}">
         <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>

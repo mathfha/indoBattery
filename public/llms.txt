@@ -1,0 +1,21 @@
+# INDOBATTERY
+
+> Toko aki mobil, motor, dan industri di Banjarmasin dengan layanan antar pasang 24 jam dan cek garansi online.
+
+## Tentang
+
+INDOBATTERY adalah toko aki fisik di Banjarmasin, Kalimantan Selatan. Menjual dan memasang aki mobil, motor, dan industri (UPS/genset), 100% original bergaransi resmi hingga 12 bulan. Melayani tukar tambah aki lama, cek aki digital gratis, dan antar pasang gratis 24 jam area Banjarmasin Kota.
+
+## Halaman utama
+
+- [Beranda](https://indobattery.id/): ringkasan layanan, kategori aki, ulasan, lokasi.
+- [Layanan & Produk](https://indobattery.id/produk): kategori aki mobil, motor, industri dan daftar layanan.
+- [Cek Garansi](https://indobattery.id/cek-garansi): cek status garansi aki dengan kode garansi.
+- [Profil & Lokasi](https://indobattery.id/profile): tentang toko, keunggulan, peta, jam buka.
+- [Ulasan](https://indobattery.id/ulasan): testimoni pelanggan.
+
+## Kontak
+
+- WhatsApp: https://wa.me/6282395128078
+- Alamat: Jalan Raya Banjar Indah Permai, Pemurus Dalam, Banjarmasin Selatan, Kalimantan Selatan 70248
+- Jam buka toko: setiap hari 09.00-18.00 (layanan antar pasang 24 jam)

@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin
 Disallow: /admin/*
 
-Sitemap: /sitemap.xml
+Sitemap: https://indobattery.id/sitemap.xml
