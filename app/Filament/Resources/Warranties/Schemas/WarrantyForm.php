@@ -242,6 +242,7 @@ class WarrantyForm
                             ->options([
                                 12 => 'Aki Kering (Garansi 1 Tahun / 12 bulan)',
                                 6 => 'Aki Basah (Garansi 6 Bulan)',
+                                3 => 'Aki Motor (Garansi 3 Bulan)',
                             ])
                             ->default(12)
                             ->required()

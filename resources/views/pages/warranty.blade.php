@@ -92,6 +92,9 @@
                         <div>
                             <dt>Kode garansi</dt>
                             <dd class="warranty-code">{{ $warrantyResult['code'] ?? strtoupper((string) ($submittedCode ?? $exampleCode)) }}</dd>
+                            <button type="button" class="action-button action-button--outline-blue mt-2" onclick="navigator.clipboard.writeText('{{ $warrantyResult['code'] ?? strtoupper((string) ($submittedCode ?? $exampleCode)) }}');this.textContent='Tersalin'">
+                                Salin kode
+                            </button>
                         </div>
                         <div>
                             <dt>Nama pelanggan</dt>

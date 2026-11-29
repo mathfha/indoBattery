@@ -11,12 +11,16 @@ use Illuminate\Support\Facades\Schema;
 
 class WarrantyPreviewController extends Controller
 {
-    public function show(): View
+    public function show(\Illuminate\Http\Request $request): View
     {
+        $submittedCode = trim((string) $request->query('code', ''));
+
         return view('pages.warranty', [
             'exampleCode' => config('indobattery.warranty.code'),
             'warrantyResult' => null,
             'notFound' => false,
+            'submittedCode' => $submittedCode,
+            'submittedPhone' => '',
         ]);
     }
 

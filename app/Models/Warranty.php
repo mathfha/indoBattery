@@ -345,8 +345,10 @@ class Warranty extends Model
         }
 
         $lines[] = '';
-        $lines[] = 'Cek Status Garansi Online:';
-        $lines[] = route('warranty');
+        $lines[] = 'Cek Status Garansi Online (kode otomatis terisi):';
+        $lines[] = route('warranty', ['code' => $this->code]);
+        $lines[] = '';
+        $lines[] = 'Atau salin kode garansi di atas lalu tempel di halaman Cek Garansi.';
         $lines[] = '';
         $lines[] = 'Simpan pesan + struk PDF ini sebagai bukti garansi resmi Anda.';
 
