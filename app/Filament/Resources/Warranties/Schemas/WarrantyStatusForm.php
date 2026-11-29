@@ -54,8 +54,8 @@ class WarrantyStatusForm
                         Select::make('warranty_months')
                             ->label('Lama Garansi')
                             ->options([
-                                12 => 'Aki Kering — Garansi 1 Tahun (12 bulan)',
-                                6 => 'Aki Basah — Garansi 6 Bulan',
+                                12 => 'Aki Kering (Garansi 1 Tahun / 12 bulan)',
+                                6 => 'Aki Basah (Garansi 6 Bulan)',
                             ])
                             ->required()
                             ->live()

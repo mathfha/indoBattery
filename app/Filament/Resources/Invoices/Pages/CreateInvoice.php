@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Invoices\Pages;
 
 use App\Filament\Resources\Invoices\InvoiceResource;
+use App\Filament\Resources\Warranties\Schemas\WarrantyForm;
+use App\Models\Warranty;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateInvoice extends CreateRecord
@@ -13,9 +15,13 @@ class CreateInvoice extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        if (! (auth()->user()?->isAdmin() ?? false)) {
-            unset($data['cost_price']);
-        }
+        $data = WarrantyForm::stripPriceFieldsForNonAdmin($data);
+
+        $data['code'] = Warranty::generateUniqueCode(
+            $data['purchase_date'] ?? null,
+            $data['expiry_date'] ?? null,
+            $data['license_plate'] ?? null,
+        );
 
         return $data;
     }

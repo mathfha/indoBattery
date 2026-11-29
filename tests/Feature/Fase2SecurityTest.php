@@ -62,27 +62,39 @@ class Fase2SecurityTest extends TestCase
 
         $teknisi = User::factory()->create(['role' => User::ROLE_TEKNISI]);
 
+        // Numeric sequential ID enumeration must return 404
+        $this->actingAs($teknisi)
+            ->get('/admin/invoices/'.$warranty->id)
+            ->assertNotFound();
+
         $editHtml = $this->actingAs($teknisi)
-            ->get('/admin/invoices/'.$warranty->id.'/edit')
+            ->get('/admin/invoices/'.$warranty->getRouteKey().'/edit')
             ->assertOk()
             ->getContent();
 
         $this->assertStringNotContainsString('1122334', $editHtml);
+        $this->assertStringNotContainsString('1650000', $editHtml);
+        $this->assertStringNotContainsString('1.650.000', $editHtml);
         $this->assertStringNotContainsString('cost_price', $editHtml);
+        $this->assertStringNotContainsString('unit_price', $editHtml);
 
         $viewHtml = $this->actingAs($teknisi)
-            ->get('/admin/invoices/'.$warranty->id)
+            ->get('/admin/invoices/'.$warranty->getRouteKey())
             ->assertOk()
             ->getContent();
 
         $this->assertStringNotContainsString('1122334', $viewHtml);
+        $this->assertStringNotContainsString('1650000', $viewHtml);
+        $this->assertStringNotContainsString('1.650.000', $viewHtml);
         $this->assertStringNotContainsString('cost_price', $viewHtml);
+        $this->assertStringNotContainsString('unit_price', $viewHtml);
 
-        // Selecting a product in CreateInvoice as teknisi should not populate cost_price in form state
+        // Selecting a product in CreateInvoice as teknisi should not populate cost_price or unit_price in form state
         Livewire::actingAs($teknisi)
             ->test(CreateInvoice::class)
             ->fillForm(['product_id' => $product->id])
-            ->assertSet('data.cost_price', null);
+            ->assertSet('data.cost_price', null)
+            ->assertSet('data.unit_price', null);
     }
 
     public function test_cost_price_refreshes_when_product_id_changes_on_warranty(): void

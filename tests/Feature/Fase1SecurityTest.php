@@ -138,7 +138,7 @@ class Fase1SecurityTest extends TestCase
         $this->assertTrue($admin->can('delete', $warranty));
 
         Livewire::actingAs($teknisi)
-            ->test(EditInvoice::class, ['record' => $warranty->getKey()])
+            ->test(EditInvoice::class, ['record' => $warranty->getRouteKey()])
             ->assertActionHidden('delete');
 
         Livewire::actingAs($teknisi)

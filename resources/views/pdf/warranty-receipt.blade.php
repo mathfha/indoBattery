@@ -8,7 +8,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>INVOICE {{ $warranty->code }} — {{ $store['name'] }}</title>
+    <title>INVOICE {{ $warranty->code }} | {{ $store['name'] }}</title>
     <style>
         @page {
             size: A5 landscape;

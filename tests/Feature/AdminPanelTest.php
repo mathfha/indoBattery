@@ -71,8 +71,11 @@ class AdminPanelTest extends TestCase
             'role' => User::ROLE_TEKNISI,
         ]);
 
-        $this->actingAs($teknisi)->get('/admin/invoices')->assertOk()->assertSee('Invoice &amp; Garansi', false);
-        $this->actingAs($teknisi)->get('/admin/invoices/create')->assertOk()->assertDontSee('Harga Modal (Rp)');
+        $this->actingAs($teknisi)->get('/admin/invoices')->assertOk()->assertSee('Garansi Aki')->assertDontSee('Rp ');
+        $this->actingAs($teknisi)->get('/admin/invoices/create')->assertOk()
+            ->assertDontSee('Harga Modal (Rp)')
+            ->assertDontSee('Harga Satuan (Rp)')
+            ->assertDontSee('Total (Rp)');
         $this->actingAs($teknisi)->get('/admin')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/warranties')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/products')->assertForbidden();
@@ -87,6 +90,10 @@ class AdminPanelTest extends TestCase
 
         $this->actingAs($admin)
             ->get('/admin/reviews/'.$review->id.'/edit')
+            ->assertNotFound();
+
+        $this->actingAs($admin)
+            ->get('/admin/reviews/'.$review->getRouteKey().'/edit')
             ->assertOk()
             ->assertSee($review->author);
 
@@ -158,7 +165,8 @@ class AdminPanelTest extends TestCase
 
         Livewire::actingAs($teknisi)
             ->test(CreateInvoice::class)
-            ->assertFormFieldIsDisabled('unit_price')
+            ->assertFormFieldIsHidden('unit_price')
+            ->assertFormFieldIsHidden('cost_price')
             ->assertFormFieldIsDisabled('product_name')
             ->assertFormFieldIsDisabled('brand')
             ->fillForm([

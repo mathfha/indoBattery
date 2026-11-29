@@ -20,6 +20,8 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
+    protected static ?string $recordRouteKeyName = 'uuid';
+
     protected static ?string $navigationLabel = 'Daftar Aki';
 
     protected static ?int $navigationSort = 3;

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Filament\Support\MoneyTextInput;
 use App\Models\Brand;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -36,29 +37,19 @@ class ProductForm
                             ->label('Nama Merek Baru')
                             ->required()
                             ->maxLength(255),
-                        TextInput::make('default_cost_price')
-                            ->label('Harga Modal Default (Rp)')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(0)
-                            ->default(0)
-                            ->prefix('Rp')
+                        MoneyTextInput::make('default_cost_price', 'Harga Modal Default (Rp)')
+                            ->placeholder('Contoh: 700.000')
                             ->required(),
-                        TextInput::make('default_selling_price')
-                            ->label('Harga Jual Default (Rp)')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(0)
-                            ->default(0)
-                            ->prefix('Rp')
+                        MoneyTextInput::make('default_selling_price', 'Harga Jual Default (Rp)')
+                            ->placeholder('Contoh: 850.000')
                             ->required(),
                     ])
                     ->createOptionUsing(static function (array $data): string {
                         $brand = Brand::query()->updateOrCreate(
                             ['name' => trim((string) $data['name'])],
                             [
-                                'default_cost_price' => (int) ($data['default_cost_price'] ?? 0),
-                                'default_selling_price' => (int) ($data['default_selling_price'] ?? 0),
+                                'default_cost_price' => MoneyTextInput::parse($data['default_cost_price'] ?? 0),
+                                'default_selling_price' => MoneyTextInput::parse($data['default_selling_price'] ?? 0),
                                 'is_active' => true,
                             ]
                         );
@@ -72,10 +63,10 @@ class ProductForm
 
                         $pricing = Brand::pricingForBrand((string) $state);
                         if ($pricing['cost_price'] > 0) {
-                            $set('cost_price', $pricing['cost_price']);
+                            $set('cost_price', MoneyTextInput::format($pricing['cost_price']));
                         }
                         if ($pricing['selling_price'] > 0) {
-                            $set('selling_price', $pricing['selling_price']);
+                            $set('selling_price', MoneyTextInput::format($pricing['selling_price']));
                         }
                     }),
                 Select::make('category')
@@ -87,21 +78,11 @@ class ProductForm
                     ])
                     ->default('Aki mobil')
                     ->required(),
-                TextInput::make('cost_price')
-                    ->label('Harga Modal per Aki (Rp)')
-                    ->numeric()
-                    ->inputMode('numeric')
-                    ->minValue(0)
-                    ->default(0)
-                    ->prefix('Rp')
+                MoneyTextInput::make('cost_price', 'Harga Modal per Aki (Rp)')
+                    ->placeholder('Contoh: 700.000')
                     ->required(),
-                TextInput::make('selling_price')
-                    ->label('Harga Jual per Aki (Rp)')
-                    ->numeric()
-                    ->inputMode('numeric')
-                    ->minValue(0)
-                    ->default(0)
-                    ->prefix('Rp')
+                MoneyTextInput::make('selling_price', 'Harga Jual per Aki (Rp)')
+                    ->placeholder('Contoh: 850.000')
                     ->required(),
             ]);
     }

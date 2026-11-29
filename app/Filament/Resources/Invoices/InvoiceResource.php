@@ -31,17 +31,19 @@ class InvoiceResource extends Resource
 {
     protected static ?string $model = Warranty::class;
 
+    protected static ?string $recordRouteKeyName = 'uuid';
+
     protected static ?string $slug = 'invoices';
 
     protected static ?string $navigationLabel = 'Invoice & Garansi';
-
-    protected static ?int $navigationSort = 1;
 
     protected static ?string $modelLabel = 'Invoice';
 
     protected static ?string $pluralModelLabel = 'Invoice & Garansi';
 
     protected static ?string $recordTitleAttribute = 'code';
+
+    protected static ?int $navigationSort = 1;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
@@ -70,6 +72,12 @@ class InvoiceResource extends Resource
                     ->label('Pembeli')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('customer_address')
+                    ->label('Alamat')
+                    ->placeholder('-')
+                    ->limit(30)
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('license_plate')
                     ->label('No. Polisi')
                     ->placeholder('-')
@@ -84,13 +92,14 @@ class InvoiceResource extends Resource
                     ->label('Total')
                     ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
                     ->sortable(),
-                TextColumn::make('profit')
-                    ->label('Laba')
-                    ->state(static fn (Warranty $record): int => $record->total_amount - ($record->cost_price * max(1, $record->qty)))
-                    ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
-                    ->badge()
-                    ->color(static fn (int $state): string => $state >= 0 ? 'success' : 'danger')
-                    ->visible(static fn (): bool => auth()->user()?->isAdmin() ?? false),
+                ...((auth()->user()?->isAdmin() ?? false) ? [
+                    TextColumn::make('profit')
+                        ->label('Laba')
+                        ->state(static fn (Warranty $record): int => ($record->unit_price - $record->cost_price) * max(1, $record->qty))
+                        ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
+                        ->badge()
+                        ->color(static fn (int $state): string => $state >= 0 ? 'success' : 'danger'),
+                ] : []),
                 TextColumn::make('warranty_status')
                     ->label('Garansi')
                     ->state(static fn (Warranty $record): string => $record->statusLabel())

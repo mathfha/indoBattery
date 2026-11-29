@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Warranties\Schemas;
 
+use App\Filament\Support\MoneyTextInput;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\Warranty;
@@ -19,21 +20,59 @@ use Filament\Schemas\Schema;
 
 class WarrantyForm
 {
+    /**
+     * Strip cost price field from Livewire form data for non-owner users.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function stripPriceFieldsForNonAdmin(array $data): array
+    {
+        if (! (auth()->user()?->isAdmin() ?? false)) {
+            unset($data['cost_price']);
+        }
+
+        return $data;
+    }
+
     public static function configure(Schema $schema): Schema
     {
+        $isAdmin = static fn (): bool => auth()->user()?->isAdmin() ?? false;
         $recalculateTotal = static function (Get $get, Set $set): void {
             $qty = max(1, (int) $get('qty'));
-            $price = max(0, (int) $get('unit_price'));
-            $discount = max(0, (int) $get('discount'));
-            $set('total_amount', max(0, ($qty * $price) - $discount));
+            $price = MoneyTextInput::parse($get('unit_price'));
+            $discount = MoneyTextInput::parse($get('discount'));
+
+            if ($price <= 0 && $discount <= 0) {
+                $set('total_amount', null);
+
+                return;
+            }
+
+            $total = max(0, ($qty * $price) - $discount);
+            $set('total_amount', number_format($total, 0, ',', '.'));
         };
 
-        $recalculateExpiry = static function (Get $get, Set $set): void {
+        $syncWarrantyCode = static function (Get $get, Set $set, ?Warranty $record = null): void {
+            if ($record !== null) {
+                return;
+            }
+
+            $set('code', Warranty::generateUniqueCode(
+                $get('purchase_date'),
+                $get('expiry_date'),
+                $get('license_plate'),
+            ));
+        };
+
+        $recalculateExpiry = static function (Get $get, Set $set, ?Warranty $record = null) use ($syncWarrantyCode): void {
             $purchase = $get('purchase_date');
             $months = (int) ($get('warranty_months') ?? 12);
             if ($purchase && $months > 0) {
                 $set('expiry_date', Carbon::parse($purchase)->addMonths($months)->toDateString());
             }
+
+            $syncWarrantyCode($get, $set, $record);
         };
 
         return $schema
@@ -54,11 +93,18 @@ class WarrantyForm
                         TextInput::make('license_plate')
                             ->label('No. Polisi')
                             ->placeholder('DA 1234 XX')
-                            ->maxLength(40),
+                            ->maxLength(40)
+                            ->live(onBlur: true)
+                            ->afterStateUpdated($syncWarrantyCode),
                         TextInput::make('vehicle')
                             ->label('Merk Kendaraan')
                             ->placeholder('Contoh: Toyota Avanza / Honda Vario')
                             ->maxLength(255),
+                        TextInput::make('customer_address')
+                            ->label('Alamat Pelanggan')
+                            ->placeholder('Contoh: Jl. Ahmad Yani Km. 5, Banjarmasin')
+                            ->maxLength(255)
+                            ->columnSpanFull(),
                     ]),
 
                 Section::make('Detail Barang & Harga (Invoice)')
@@ -72,13 +118,13 @@ class WarrantyForm
                                 ->orderBy('name')
                                 ->get()
                                 ->mapWithKeys(static fn (Product $p): array => [
-                                    $p->id => "{$p->name} — Rp ".number_format($p->selling_price, 0, ',', '.'),
+                                    $p->id => "{$p->name} (Rp ".number_format($p->selling_price, 0, ',', '.').')',
                                 ])
                                 ->all())
                             ->searchable()
-                            ->required(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
+                            ->required(static fn (): bool => ! $isAdmin())
                             ->live()
-                            ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateTotal, $recalculateExpiry): void {
+                            ->afterStateUpdated(static function ($state, Get $get, Set $set, ?Warranty $record = null) use ($isAdmin, $recalculateTotal, $recalculateExpiry): void {
                                 if (! $state) {
                                     return;
                                 }
@@ -90,20 +136,20 @@ class WarrantyForm
 
                                 $set('product_name', $product->name);
                                 $set('brand', $product->brand);
-                                if (auth()->user()?->isAdmin()) {
-                                    $set('cost_price', $product->cost_price);
+                                if ($isAdmin()) {
+                                    $set('cost_price', MoneyTextInput::format($product->cost_price));
                                 }
-                                $set('unit_price', $product->selling_price);
-                                $set('warranty_months', $product->default_warranty_months);
+                                $set('unit_price', MoneyTextInput::format($product->selling_price));
                                 $recalculateTotal($get, $set);
-                                $recalculateExpiry($get, $set);
+                                $set('warranty_months', $product->default_warranty_months);
+                                $recalculateExpiry($get, $set, $record);
                             })
                             ->helperText('Pilih aki dari Daftar Aki agar harga terisi otomatis saat disimpan.')
                             ->columnSpanFull(),
                         TextInput::make('product_name')
                             ->label('Nama Barang / Tipe Aki')
                             ->placeholder('Otomatis terisi saat pilih barang di atas')
-                            ->disabled(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
+                            ->disabled(static fn (): bool => ! $isAdmin())
                             ->dehydrated()
                             ->required()
                             ->maxLength(255),
@@ -111,21 +157,21 @@ class WarrantyForm
                             ->label('Merek Aki')
                             ->options(static fn (): array => Brand::optionsForSelect())
                             ->searchable()
-                            ->disabled(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
+                            ->disabled(static fn (): bool => ! $isAdmin())
                             ->dehydrated()
                             ->required()
                             ->live()
-                            ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateTotal): void {
-                                if (! $state || $get('product_id')) {
+                            ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($isAdmin, $recalculateTotal): void {
+                                if (! $state || $get('product_id') || ! $isAdmin()) {
                                     return;
                                 }
 
                                 $pricing = Brand::pricingForBrand((string) $state);
-                                if ($pricing['cost_price'] > 0 && (int) $get('cost_price') <= 0 && auth()->user()?->isAdmin()) {
-                                    $set('cost_price', $pricing['cost_price']);
+                                if ($pricing['cost_price'] > 0 && MoneyTextInput::parse($get('cost_price')) <= 0) {
+                                    $set('cost_price', MoneyTextInput::format($pricing['cost_price']));
                                 }
-                                if ($pricing['selling_price'] > 0 && (int) $get('unit_price') <= 0) {
-                                    $set('unit_price', $pricing['selling_price']);
+                                if ($pricing['selling_price'] > 0 && MoneyTextInput::parse($get('unit_price')) <= 0) {
+                                    $set('unit_price', MoneyTextInput::format($pricing['selling_price']));
                                     $recalculateTotal($get, $set);
                                 }
                             }),
@@ -138,48 +184,39 @@ class WarrantyForm
                             ->required()
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),
-                        ...((auth()->user()?->isAdmin() ?? false) ? [
-                            TextInput::make('cost_price')
-                                ->label('Harga Modal (Rp)')
-                                ->numeric()
-                                ->inputMode('numeric')
-                                ->minValue(0)
-                                ->default(0)
-                                ->prefix('Rp'),
+                        ...($isAdmin() ? [
+                            MoneyTextInput::make('cost_price', 'Harga Modal (Rp)')
+                                ->placeholder('Contoh: 700.000'),
+                            MoneyTextInput::make('unit_price', 'Harga Satuan (Rp)')
+                                ->placeholder('Contoh: 850.000')
+                                ->required()
+                                ->live(onBlur: true)
+                                ->afterStateUpdated($recalculateTotal),
+                            MoneyTextInput::make('discount', 'Potongan / Tukar Tambah (Opsional)')
+                                ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
+                                ->placeholder('Kosongkan jika tidak ada')
+                                ->nullable()
+                                ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                                ->live(onBlur: true)
+                                ->afterStateUpdated($recalculateTotal),
+                            MoneyTextInput::make('total_amount', 'Total (Rp)')
+                                ->placeholder('Otomatis terhitung')
+                                ->formatStateUsing(static function (mixed $state, Get $get): ?string {
+                                    if (blank($state)) {
+                                        return null;
+                                    }
+
+                                    $amount = MoneyTextInput::parse($state);
+                                    if ($amount <= 0 && MoneyTextInput::parse($get('unit_price')) <= 0) {
+                                        return null;
+                                    }
+
+                                    return number_format($amount, 0, ',', '.');
+                                })
+                                ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                                ->readOnly()
+                                ->columnSpanFull(),
                         ] : []),
-                        TextInput::make('unit_price')
-                            ->label('Harga Satuan (Rp)')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(0)
-                            ->default(0)
-                            ->prefix('Rp')
-                            ->disabled(static fn (): bool => ! (auth()->user()?->isAdmin() ?? false))
-                            ->dehydrated()
-                            ->required()
-                            ->live(onBlur: true)
-                            ->afterStateUpdated($recalculateTotal),
-                        TextInput::make('discount')
-                            ->label('Potongan / Tukar Tambah (Opsional)')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->minValue(0)
-                            ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * max(0, (int) $get('unit_price'))))
-                            ->default(0)
-                            ->placeholder('0')
-                            ->nullable()
-                            ->dehydrateStateUsing(static fn ($state): int => max(0, (int) ($state ?? 0)))
-                            ->prefix('Rp')
-                            ->live(onBlur: true)
-                            ->afterStateUpdated($recalculateTotal),
-                        TextInput::make('total_amount')
-                            ->label('Total (Rp)')
-                            ->numeric()
-                            ->inputMode('numeric')
-                            ->prefix('Rp')
-                            ->default(0)
-                            ->readOnly()
-                            ->columnSpanFull(),
                         Textarea::make('notes')
                             ->label('Catatan Teknisi')
                             ->rows(2)
@@ -198,13 +235,13 @@ class WarrantyForm
                             ->required()
                             ->unique(ignoreRecord: true)
                             ->maxLength(32)
-                            ->helperText('Otomatis dibuat sistem dan terkunci.')
+                            ->helperText('Otomatis: IB-[Beli][Akhir]-[Plat] dan terkunci.')
                             ->extraInputAttributes(['style' => 'font-family: ui-monospace, monospace; text-transform: uppercase;']),
                         Select::make('warranty_months')
                             ->label('Pilihan Garansi')
                             ->options([
-                                12 => 'Aki Kering — Garansi 1 Tahun (12 bulan)',
-                                6 => 'Aki Basah — Garansi 6 Bulan',
+                                12 => 'Aki Kering (Garansi 1 Tahun / 12 bulan)',
+                                6 => 'Aki Basah (Garansi 6 Bulan)',
                             ])
                             ->default(12)
                             ->required()
@@ -219,7 +256,9 @@ class WarrantyForm
                         DatePicker::make('expiry_date')
                             ->label('Berlaku Sampai')
                             ->default(today()->addMonths(12))
-                            ->required(),
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated($syncWarrantyCode),
                     ]),
             ]);
     }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Cek Status Garansi Aki Online — INDOBATTERY Banjarmasin')
+@section('title', 'Cek Status Garansi Aki Online | INDOBATTERY Banjarmasin')
 @section('meta_description', 'Cek status dan masa berlaku garansi resmi pembelian aki INDOBATTERY di Banjarmasin secara online dengan kode garansi.')
 
 @section('content')

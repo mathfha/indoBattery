@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'INDOBATTERY — Jual Aki Mobil, Motor & Antar Pasang 24 Jam Banjarmasin')
+@section('title', 'INDOBATTERY | Jual Aki Mobil, Motor & Antar Pasang 24 Jam Banjarmasin')
 @section('meta_description', 'Toko aki INDOBATTERY Banjarmasin buka setiap hari 09.00-18.00. Garansi resmi hingga 12 bulan, antar pasang gratis 24 jam area Banjarmasin Kota, dan terima tukar tambah aki lama.')
 
 @section('content')

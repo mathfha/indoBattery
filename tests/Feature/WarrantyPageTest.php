@@ -97,6 +97,9 @@ class WarrantyPageTest extends TestCase
             ->assertSee('Detail Barang');
         $this->actingAs($admin)
             ->get('/admin/invoices/'.$warranty->id.'/edit')
+            ->assertNotFound();
+        $this->actingAs($admin)
+            ->get('/admin/invoices/'.$warranty->getRouteKey().'/edit')
             ->assertOk()
             ->assertSee('IB-TEST-1234')
             ->assertSee('Share PDF ke WA');

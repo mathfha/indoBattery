@@ -11,22 +11,22 @@ class WarrantyPolicy
 {
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->isAdmin() || $user->isTeknisi();
     }
 
     public function view(User $user, Warranty $warranty): bool
     {
-        return true;
+        return $user->isAdmin() || $user->isTeknisi();
     }
 
     public function create(User $user): bool
     {
-        return true;
+        return $user->isAdmin() || $user->isTeknisi();
     }
 
     public function update(User $user, Warranty $warranty): bool
     {
-        return true;
+        return $user->isAdmin() || $user->isTeknisi();
     }
 
     public function delete(User $user, Warranty $warranty): bool

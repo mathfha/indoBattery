@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Invoices\Pages;
 
 use App\Filament\Resources\Invoices\InvoiceResource;
+use App\Filament\Resources\Warranties\Schemas\WarrantyForm;
 use App\Models\Warranty;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -19,11 +20,7 @@ class ViewInvoice extends ViewRecord
 
     protected function mutateFormDataBeforeFill(array $data): array
     {
-        if (! (auth()->user()?->isAdmin() ?? false)) {
-            unset($data['cost_price']);
-        }
-
-        return $data;
+        return WarrantyForm::stripPriceFieldsForNonAdmin($data);
     }
 
     protected function getHeaderActions(): array

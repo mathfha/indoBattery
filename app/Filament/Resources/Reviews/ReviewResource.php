@@ -18,6 +18,8 @@ class ReviewResource extends Resource
 {
     protected static ?string $model = Review::class;
 
+    protected static ?string $recordRouteKeyName = 'uuid';
+
     protected static ?string $navigationLabel = 'Ulasan Pelanggan';
 
     protected static ?int $navigationSort = 6;

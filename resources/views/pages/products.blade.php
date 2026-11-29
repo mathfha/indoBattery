@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan & Produk Aki Banjarmasin — INDOBATTERY')
+@section('title', 'Layanan & Produk Aki Banjarmasin | INDOBATTERY')
 @section('meta_description', 'Jual aki GS Astra, Yuasa, Delkor, Amaron, Varta, Furukawa, Solite, G-Force, Massiv XP, dan Faster bergaransi resmi hingga 12 bulan. Antar pasang gratis 24 jam Banjarmasin Kota dan terima tukar tambah aki lama.')
 
 @section('content')

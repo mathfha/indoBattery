@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\HasUuidRouteKey;
+use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -15,6 +18,7 @@ use Illuminate\Validation\ValidationException;
 
 class Warranty extends Model
 {
+    use HasUuidRouteKey;
     use SoftDeletes {
         restore as protected performSoftRestore;
     }
@@ -86,7 +90,12 @@ class Warranty extends Model
             }
 
             if (trim((string) $warranty->code) === '') {
-                $warranty->code = static::generateUniqueCode();
+                $warranty->code = static::generateUniqueCode(
+                    $warranty->purchase_date,
+                    $warranty->expiry_date,
+                    $warranty->license_plate,
+                    $warranty->exists ? $warranty->getKey() : null,
+                );
             }
 
             $warranty->code = strtoupper(trim((string) $warranty->code));
@@ -169,14 +178,61 @@ class Warranty extends Model
         return strtoupper(preg_replace('/[\s-]+/', '', $code) ?? '');
     }
 
-    public static function generateUniqueCode(): string
+    public static function encodeCompactDate(CarbonInterface|string|null $date = null, ?CarbonInterface $fallback = null): string
     {
+        $resolvedFallback = $fallback ?? today();
+
+        if ($date instanceof CarbonInterface) {
+            $carbon = $date;
+        } elseif (is_string($date) && trim($date) !== '') {
+            try {
+                $carbon = Carbon::parse($date);
+            } catch (\Throwable) {
+                $carbon = $resolvedFallback;
+            }
+        } else {
+            $carbon = $resolvedFallback;
+        }
+
+        $yearOffset = $carbon->year - 2020;
+        $yearCode = ($yearOffset >= 0 && $yearOffset <= 35)
+            ? strtoupper(base_convert((string) $yearOffset, 10, 36))
+            : $carbon->format('y');
+        $monthCode = strtoupper(base_convert((string) $carbon->month, 10, 36));
+        $dayCode = strtoupper(base_convert((string) $carbon->day, 10, 36));
+
+        return "{$yearCode}{$monthCode}{$dayCode}";
+    }
+
+    public static function generateUniqueCode(
+        CarbonInterface|string|null $purchaseDate = null,
+        CarbonInterface|string|null $expiryDate = null,
+        ?string $licensePlate = null,
+        ?int $ignoreId = null,
+    ): string {
+        $start = static::encodeCompactDate($purchaseDate, today());
+        $end = static::encodeCompactDate($expiryDate, today()->addMonths(12));
+        $cleanPlate = substr(strtoupper(preg_replace('/[^A-Za-z0-9]+/', '', (string) $licensePlate) ?? ''), 0, 10);
+
+        $attempt = 1;
         do {
-            $part1 = strtoupper(Str::random(4));
-            $part2 = strtoupper(Str::random(4));
-            $code = "IB-{$part1}-{$part2}";
+            if ($cleanPlate !== '') {
+                $suffix = $attempt === 1 ? '' : "-{$attempt}";
+                $code = "IB-{$start}{$end}-{$cleanPlate}{$suffix}";
+            } else {
+                $random = strtoupper(Str::random(4));
+                $code = "IB-{$start}{$end}-{$random}";
+            }
+
             $normalized = static::normalizeCode($code);
-        } while (Schema::hasTable('warranties') && static::withTrashed()->where('normalized_code', $normalized)->exists());
+            $attempt++;
+        } while (
+            Schema::hasTable('warranties')
+            && static::withTrashed()
+                ->where('normalized_code', $normalized)
+                ->when($ignoreId !== null, fn ($query) => $query->whereKeyNot($ignoreId))
+                ->exists()
+        );
 
         return $code;
     }
@@ -294,6 +350,16 @@ class Warranty extends Model
     {
         $phone = $this->normalizedWhatsappPhone();
         $query = '?text='.rawurlencode($this->whatsappMessageTemplate(true));
+
+        return $phone !== null
+            ? "https://wa.me/{$phone}{$query}"
+            : "https://wa.me/{$query}";
+    }
+
+    public function whatsappWarrantyUrl(): string
+    {
+        $phone = $this->normalizedWhatsappPhone();
+        $query = '?text='.rawurlencode($this->whatsappMessageTemplate(false));
 
         return $phone !== null
             ? "https://wa.me/{$phone}{$query}"

@@ -19,6 +19,8 @@ class WarrantyResource extends Resource
 {
     protected static ?string $model = Warranty::class;
 
+    protected static ?string $recordRouteKeyName = 'uuid';
+
     protected static bool $shouldRegisterNavigation = false;
 
     protected static ?string $navigationLabel = 'Garansi Aki';

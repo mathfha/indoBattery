@@ -11,12 +11,12 @@ return [
         'maps_embed_url' => 'https://maps.google.com/maps?q=-3.3462001%2C114.6224417&z=15&output=embed',
         'hours' => 'Setiap hari, 09.00-18.00 (Layanan tetap 24 jam)',
         'store_hours' => 'Setiap hari, 09.00-18.00',
-        'phone' => '+62 823-9512-8078',
-        'whatsapp_url' => 'https://wa.me/6282395128078?text=Halo%20INDOBATTERY%20Banjarmasin%2C%20saya%20mau%20tanya%20aki.',
-        'whatsapp_review_url' => 'https://wa.me/6282395128078?text=Halo%20INDOBATTERY%20Banjarmasin%2C%20saya%20mau%20kirim%20ulasan%20layanan.',
-        'facebook_url' => 'https://www.facebook.com/share/1AshkczgBm/?mibextid=wwXIfr',
-        'instagram_url' => 'https://www.instagram.com/indobattery/',
-        'tiktok_url' => 'https://www.tiktok.com/@indobattery',
+        'phone' => '+62 821 4881 6198',
+        'whatsapp_url' => 'https://wa.me/6282148816198?text=Halo%20INDOBATTERY%20Banjarmasin%2C%20saya%20mau%20tanya%20aki.',
+        'whatsapp_review_url' => 'https://wa.me/6282148816198?text=Halo%20INDOBATTERY%20Banjarmasin%2C%20saya%20mau%20kirim%20ulasan%20layanan.',
+        'facebook_url' => 'https://web.facebook.com/people/Indo-Battery/61587146365523/',
+        'instagram_url' => 'https://www.instagram.com/indobattery',
+        'tiktok_url' => 'https://www.tiktok.com/@indobattery?_r=1',
         'payments' => [
             ['name' => 'GPN', 'image' => 'images/payment/gpn.svg'],
             ['name' => 'Mastercard', 'image' => 'images/payment/mastercard.svg'],
@@ -160,32 +160,20 @@ return [
         'contact_heading' => 'Aki mendadak soak di Banjarmasin Kota? Antar pasang gratis 24 jam dan terima tukar tambah aki lama.',
         'intro_gallery' => [
             [
-                'image' => 'images/storefront/intro-print-check.webp',
-                'alt' => 'Teknisi INDOBATTERY mencetak hasil cek aki digital langsung di mobil pelanggan',
-            ],
-            [
-                'image' => 'images/storefront/intro-water-check.webp',
-                'alt' => 'Teknisi INDOBATTERY memeriksa dan menambah air aki di ruang mesin mobil',
-            ],
-            [
-                'image' => 'images/storefront/intro-charging.webp',
-                'alt' => 'Teknisi berseragam INDOBATTERY memeriksa tegangan dan mengisi daya aki di toko',
-            ],
-            [
-                'image' => 'images/storefront/intro-jumper.webp',
-                'alt' => 'Teknisi INDOBATTERY melakukan jumper aki kendaraan di lokasi pelanggan',
+                'image' => 'images/storefront/intro-car-m3.webp',
+                'alt' => 'Layanan pemasangan aki mobil di Banjarmasin dengan pelat INDOBATTERY',
             ],
             [
                 'image' => 'images/storefront/intro-service.webp',
                 'alt' => 'Mobil pelanggan dengan pelat INDOBATTERY dan perlengkapan cek aki Delkor',
             ],
             [
-                'image' => 'images/storefront/intro-technician.webp',
-                'alt' => 'Teknisi INDOBATTERY siap pasang aki mobil di lokasi pelanggan',
-            ],
-            [
                 'image' => 'images/storefront/intro-lounge.webp',
                 'alt' => 'Ruang tunggu pelanggan dan rak aki GS di toko INDOBATTERY',
+            ],
+            [
+                'image' => 'images/storefront/intro-technician.webp',
+                'alt' => 'Teknisi INDOBATTERY siap pasang aki mobil di lokasi pelanggan',
             ],
             [
                 'image' => 'images/storefront/intro-racks-fb.webp',
@@ -196,8 +184,16 @@ return [
                 'alt' => 'Rak aki Solite, G-Force, Massiv XP, dan air aki di toko INDOBATTERY',
             ],
             [
-                'image' => 'images/storefront/intro-car-m3.webp',
-                'alt' => 'Layanan pemasangan aki mobil di Banjarmasin dengan pelat INDOBATTERY',
+                'image' => 'images/storefront/intro-charging.webp',
+                'alt' => 'Teknisi berseragam INDOBATTERY memeriksa tegangan dan mengisi daya aki di toko',
+            ],
+            [
+                'image' => 'images/storefront/intro-jumper.webp',
+                'alt' => 'Teknisi INDOBATTERY melakukan jumper aki kendaraan di lokasi pelanggan',
+            ],
+            [
+                'image' => 'images/storefront/intro-print-check.webp',
+                'alt' => 'Teknisi INDOBATTERY mencetak hasil cek aki digital langsung di mobil pelanggan',
             ],
         ],
     ],
@@ -323,7 +319,7 @@ return [
         ],
     ],
     'warranty' => [
-        'code' => 'IB-7K4M-X9PQ',
+        'code' => 'IB-6AF7AF-DA1234IB',
         'customer_name' => 'Pelanggan Contoh',
         'product_name' => 'Aki mobil 12V 45Ah',
         'brand' => 'Merek Contoh',
