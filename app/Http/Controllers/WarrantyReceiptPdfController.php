@@ -22,7 +22,7 @@ class WarrantyReceiptPdfController extends Controller
         ])->setPaper('a5', 'landscape');
 
         /** @var Response $response */
-        $response = $pdf->stream("invoice-garansi-{$warranty->code}.pdf");
+        $response = $pdf->stream("INV-{$warranty->code}-{$warranty->purchase_date->format('Ymd')}.pdf");
         $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
         $response->headers->set('Pragma', 'no-cache');
 
