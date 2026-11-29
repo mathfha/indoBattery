@@ -19,6 +19,8 @@
 /node_modules
 /public/fonts-manifest.dev.json
 /public/hot
+/public/images/reviews/*
+!/public/images/reviews/review-*.webp
 /public/storage
 /storage/*.key
 /storage/pail
