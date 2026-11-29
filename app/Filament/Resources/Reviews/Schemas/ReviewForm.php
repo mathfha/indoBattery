@@ -55,6 +55,7 @@ class ReviewForm
                     ->label('Foto Bukti Ulasan')
                     ->disk('public_reviews')
                     ->directory('reviews')
+                    ->visibility('public')
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                     ->imageEditor()
                     ->deletable()

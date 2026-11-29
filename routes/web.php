@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\ReviewMediaController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WarrantyPreviewController;
 use App\Http\Controllers\WarrantyReceiptPdfController;
@@ -19,4 +20,7 @@ Route::get('/garansi/{code}/struk.pdf', WarrantyReceiptPdfController::class)
     ->middleware(['signed', 'throttle:10,1'])
     ->name('warranty.pdf');
 Route::get('/ulasan', ReviewController::class)->name('reviews');
+Route::get('/images/reviews/{filename}', ReviewMediaController::class)
+    ->where('filename', '[A-Za-z0-9._-]+')
+    ->name('reviews.media');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

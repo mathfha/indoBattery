@@ -9,7 +9,7 @@
     <div class="mt-9 grid gap-7 lg:grid-cols-[0.95fr_1.15fr] lg:items-center lg:gap-10">
         <figure class="relative overflow-hidden rounded-[12px] bg-ink">
             <img
-                class="aspect-[4/3] w-full object-cover object-[50%_20%] sm:aspect-[5/4] lg:aspect-[4/4]"
+                class="aspect-[4/3] w-full object-cover object-[50%_90%] sm:aspect-[5/4] lg:aspect-[4/4]"
                 src="{{ asset('images/storefront/intro-technician.webp') }}"
                 alt="Teknisi INDOBATTERY Banjarmasin siap melakukan pengecekan dan pemasangan aki"
                 width="800"

@@ -273,25 +273,41 @@
             margin: 2px 0 4px;
         }
 
-        .warranty-check-line {
-            font-size: 8px;
+        .warranty-check-table {
+            width: auto;
+            border-collapse: collapse;
+        }
+
+        .warranty-check-table td {
+            padding: 0 0 3px 0;
+            vertical-align: middle;
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 7.2px;
             color: #0D3B86;
             font-weight: 700;
-            line-height: 1.45;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .warranty-check-table td.chk-box-cell {
+            width: 11px;
+            padding-right: 3px;
+        }
+
+        .warranty-check-table td.chk-text-cell {
+            padding-right: 7px;
         }
 
         .checkbox {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border: 1.3px solid #0D3B86;
+            display: block;
+            width: 8.5px;
+            height: 8.5px;
+            border: 1.2px solid #0D3B86;
             border-radius: 2px;
             text-align: center;
-            line-height: 9px;
-            font-size: 8.5px;
+            line-height: 8px;
+            font-size: 7px;
             font-weight: 700;
-            margin-right: 4px;
-            vertical-align: middle;
         }
 
         .checkbox.is-checked {
@@ -299,19 +315,37 @@
             color: #FFFFFF;
         }
 
+        .code-row {
+            margin-top: 6px;
+            text-align: right;
+        }
+
         .code-pill {
             display: inline-block;
-            padding: 3px 10px;
+            padding: 4px 8px;
             border: 1.2px solid #0D3B86;
             background: #EFF6FF;
             color: #0D3B86;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 9pt;
+            font-family: 'DejaVu Sans Mono', monospace;
+            font-size: 8px;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            line-height: 1.15;
+            letter-spacing: 0.02em;
             border-radius: 4px;
-            margin-top: 4px;
             white-space: nowrap;
+        }
+
+        .code-label {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-weight: 700;
+            font-size: 7.8px;
+            letter-spacing: 0;
+        }
+
+        .code-value {
+            font-family: 'DejaVu Sans Mono', monospace;
+            font-weight: 700;
+            letter-spacing: 0.03em;
         }
 
         .footer-band {
@@ -459,30 +493,35 @@
 
             <table class="bottom-meta">
                 <tr>
-                    <td style="width: 62%; padding-right: 8px;">
+                    <td style="width: 61%; padding-right: 6px;">
                         <p class="thankyou-title">Terima Kasih</p>
                         <div class="thankyou-rule"></div>
-                        <div class="warranty-check-line">
-                            <span style="white-space: nowrap;">
-                                <span class="checkbox {{ $warranty->warranty_months === 12 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 12 ? '&#10003;' : '&nbsp;' !!}</span>Aki Kering (Garansi 1 Tahun)
-                            </span>
-                            &nbsp;
-                            <span style="white-space: nowrap;">
-                                <span class="checkbox {{ $warranty->warranty_months === 6 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 6 ? '&#10003;' : '&nbsp;' !!}</span>Aki Basah (Garansi 6 Bulan)
-                            </span>
-                            &nbsp;
-                            <span style="white-space: nowrap;">
-                                <span class="checkbox {{ $warranty->warranty_months === 3 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 3 ? '&#10003;' : '&nbsp;' !!}</span>Aki Motor (Garansi 3 Bulan)
-                            </span>
+                        <table class="warranty-check-table">
+                            <tr>
+                                <td class="chk-box-cell">
+                                    <span class="checkbox {{ $warranty->warranty_months === 12 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 12 ? '&#10003;' : '&nbsp;' !!}</span>
+                                </td>
+                                <td class="chk-text-cell">Aki Kering (Garansi 1 Tahun)</td>
+                                <td class="chk-box-cell">
+                                    <span class="checkbox {{ $warranty->warranty_months === 6 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 6 ? '&#10003;' : '&nbsp;' !!}</span>
+                                </td>
+                                <td class="chk-text-cell">Aki Basah (Garansi 6 Bulan)</td>
+                                <td class="chk-box-cell">
+                                    <span class="checkbox {{ $warranty->warranty_months === 3 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 3 ? '&#10003;' : '&nbsp;' !!}</span>
+                                </td>
+                                <td class="chk-text-cell" style="padding-right: 0;">Aki Motor (Garansi 3 Bulan)</td>
+                            </tr>
                             @if (! in_array($warranty->warranty_months, [3, 6, 12], true) && $warranty->warranty_months > 0)
-                                &nbsp;
-                                <span style="white-space: nowrap;">
-                                    <span class="checkbox is-checked">&#10003;</span>Garansi {{ $warranty->warranty_months }} Bulan
-                                </span>
+                                <tr>
+                                    <td class="chk-box-cell">
+                                        <span class="checkbox is-checked">&#10003;</span>
+                                    </td>
+                                    <td class="chk-text-cell" colspan="5">Garansi {{ $warranty->warranty_months }} Bulan</td>
+                                </tr>
                             @endif
-                        </div>
+                        </table>
                     </td>
-                    <td style="width: 38%; text-align: right;">
+                    <td style="width: 39%; text-align: right;">
                         <div>Banjarmasin, <strong>{{ $warranty->purchase_date->translatedFormat('d M Y') }}</strong></div>
                         @if ($warranty->isActive())
                             <div>Berlaku s/d <strong>{{ $warranty->expiry_date->translatedFormat('d M Y') }}</strong> (Aktif)</div>
@@ -491,9 +530,8 @@
                                 Garansi sudah tidak berlaku (habis {{ $warranty->expiry_date->translatedFormat('d M Y') }})
                             </div>
                         @endif
-                        <div style="margin-top: 2px;">
-                            <span style="font-size: 8pt; color: #555;">Kode Garansi:</span><br>
-                            <span class="code-pill">{{ $warranty->code }}</span>
+                        <div class="code-row">
+                            <span class="code-pill"><span class="code-label">Kode Garansi:</span> <span class="code-value">{{ $warranty->code }}</span></span>
                         </div>
                     </td>
                 </tr>

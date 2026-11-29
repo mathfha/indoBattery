@@ -66,6 +66,12 @@ class Review extends Model
             }
         });
 
+        static::saved(function (Review $review): void {
+            if (is_string($review->image) && $review->image !== '') {
+                static::persistUploadedMedia($review->image);
+            }
+        });
+
         static::deleted(function (Review $review): void {
             if (is_string($review->image) && $review->image !== '') {
                 static::deleteStoredImage($review->image);
@@ -124,13 +130,98 @@ class Review extends Model
         return 'images/'.ltrim($image, '/');
     }
 
-    protected static function deleteStoredImage(string $path): void
+    public static function normalizeReviewsDiskPath(?string $path): ?string
     {
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
         $diskPath = str_starts_with($path, 'images/')
             ? substr($path, strlen('images/'))
             : ltrim($path, '/');
 
         if ($diskPath === '' || ! str_starts_with($diskPath, 'reviews/') || str_contains($diskPath, '..')) {
+            return null;
+        }
+
+        return $diskPath;
+    }
+
+    /**
+     * Persist uploaded review image bytes in database so files survive redeploy or split public_html roots.
+     */
+    public static function persistUploadedMedia(?string $image): void
+    {
+        $diskPath = static::normalizeReviewsDiskPath($image);
+        if ($diskPath === null || ! Schema::hasTable('review_media')) {
+            return;
+        }
+
+        try {
+            $disk = Storage::disk('public_reviews');
+            if (! $disk->exists($diskPath)) {
+                return;
+            }
+
+            $bytes = $disk->get($diskPath);
+            if (! is_string($bytes) || $bytes === '') {
+                return;
+            }
+
+            $mime = ReviewMedia::detectSafeImageMime($bytes);
+            if ($mime === null) {
+                return;
+            }
+
+            ReviewMedia::query()->updateOrCreate(
+                ['path' => $diskPath],
+                [
+                    'mime_type' => $mime,
+                    'size' => strlen($bytes),
+                    'data_base64' => base64_encode($bytes),
+                ],
+            );
+        } catch (\Throwable) {
+            // Do not block review save if mirror sync fails transiently.
+        }
+    }
+
+    /**
+     * Restore a database-backed review photo onto the local disk when missing (e.g. after redeploy).
+     */
+    public static function restoreMissingLocalMedia(?string $image): void
+    {
+        $diskPath = static::normalizeReviewsDiskPath($image);
+        if ($diskPath === null) {
+            return;
+        }
+
+        try {
+            $disk = Storage::disk('public_reviews');
+            if ($disk->exists($diskPath) || ! Schema::hasTable('review_media')) {
+                return;
+            }
+
+            $media = ReviewMedia::query()->where('path', $diskPath)->first();
+            if ($media === null) {
+                return;
+            }
+
+            $bytes = base64_decode($media->data_base64, true);
+            if (! is_string($bytes) || $bytes === '') {
+                return;
+            }
+
+            $disk->put($diskPath, $bytes, ['visibility' => 'public']);
+        } catch (\Throwable) {
+            // Keep form hydration resilient even on read-only disks.
+        }
+    }
+
+    protected static function deleteStoredImage(string $path): void
+    {
+        $diskPath = static::normalizeReviewsDiskPath($path);
+        if ($diskPath === null) {
             return;
         }
 
@@ -140,6 +231,14 @@ class Review extends Model
             }
         } catch (\Throwable) {
             // Silently ignore Flysystem errors during cleanup.
+        }
+
+        try {
+            if (Schema::hasTable('review_media')) {
+                ReviewMedia::query()->where('path', $diskPath)->delete();
+            }
+        } catch (\Throwable) {
+            // Silently ignore DB cleanup errors.
         }
     }
 }

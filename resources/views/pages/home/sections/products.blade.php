@@ -8,7 +8,7 @@
     <img
         class="products-photo-placeholder"
         src="{{ asset('images/products/products-showcase-hd.webp') }}"
-        alt="Gabungan foto stok rak aki Furukawa Battery, Solite, Faster, G-Force, Massiv XP, GS Calcium, GS Sealed MF motor, Delkor Commercial, dan pengecekan aki digital INDOBATTERY"
+        alt="Gabungan foto stok rak aki Furukawa Battery, pengecekan aki bersama pelanggan, serta produk GS Calcium, GS Sealed MF motor, dan Delkor Commercial"
         width="1200"
         height="1200"
         loading="lazy"

@@ -24,6 +24,8 @@ class ReviewsTable
                 ImageColumn::make('image')
                     ->label('Foto')
                     ->disk('public_reviews')
+                    ->visibility('public')
+                    ->checkFileExistence(false)
                     ->square(),
                 TextColumn::make('author')
                     ->label('Pelanggan')

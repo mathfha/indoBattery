@@ -161,11 +161,15 @@ return [
         'intro_gallery' => [
             [
                 'image' => 'images/storefront/intro-car-m3.webp',
-                'alt' => 'Layanan pemasangan aki mobil di Banjarmasin dengan pelat INDOBATTERY',
+                'alt' => 'Teknisi INDOBATTERY bersama mobil BMW M3 pelanggan di Banjarmasin',
             ],
             [
                 'image' => 'images/storefront/intro-service.webp',
                 'alt' => 'Mobil pelanggan dengan pelat INDOBATTERY dan perlengkapan cek aki Delkor',
+            ],
+            [
+                'image' => 'images/storefront/intro-customer-warranty.webp',
+                'alt' => 'Teknisi INDOBATTERY melayani konsultasi dan pencatatan garansi langsung bersama pelanggan di toko',
             ],
             [
                 'image' => 'images/storefront/intro-lounge.webp',
@@ -176,20 +180,24 @@ return [
                 'alt' => 'Teknisi INDOBATTERY siap pasang aki mobil di lokasi pelanggan',
             ],
             [
-                'image' => 'images/storefront/intro-racks-fb.webp',
-                'alt' => 'Rak stok aki Furukawa Battery dan aki motor di toko INDOBATTERY',
+                'image' => 'images/storefront/intro-roadside-xpander.webp',
+                'alt' => 'Teknisi INDOBATTERY memasang aki mobil Mitsubishi Xpander di tepi jalan Banjarmasin',
             ],
             [
-                'image' => 'images/storefront/intro-racks-solite.webp',
-                'alt' => 'Rak aki Solite, G-Force, Massiv XP, dan air aki di toko INDOBATTERY',
+                'image' => 'images/storefront/intro-install-mercedes.webp',
+                'alt' => 'Teknisi INDOBATTERY mengganti aki mobil Mercedes-Benz di lokasi pelanggan',
+            ],
+            [
+                'image' => 'images/storefront/intro-night-veloz.webp',
+                'alt' => 'Layanan antar pasang aki 24 jam malam hari pada mobil Toyota Veloz di Banjarmasin',
             ],
             [
                 'image' => 'images/storefront/intro-charging.webp',
                 'alt' => 'Teknisi berseragam INDOBATTERY memeriksa tegangan dan mengisi daya aki di toko',
             ],
             [
-                'image' => 'images/storefront/intro-jumper.webp',
-                'alt' => 'Teknisi INDOBATTERY melakukan jumper aki kendaraan di lokasi pelanggan',
+                'image' => 'images/storefront/intro-install-bmw.webp',
+                'alt' => 'Teknisi INDOBATTERY memasang aki mobil BMW di rumah pelanggan',
             ],
             [
                 'image' => 'images/storefront/intro-print-check.webp',
@@ -202,13 +210,13 @@ return [
             'name' => 'Perawatan aki berkala',
             'description' => 'Pemeriksaan tegangan aki, terminal, dan kebersihan kepala aki.',
             'image' => 'images/service/perawatan-aki.webp',
-            'image_alt' => 'Teknisi bersarung tangan memeriksa terminal aki mobil dengan multimeter digital',
+            'image_alt' => 'Teknisi INDOBATTERY memeriksa dan mengisi air aki Furukawa Battery di toko',
         ],
         [
             'name' => 'Layanan antar pasang 24 jam',
             'description' => 'Antar pasang aki gratis 24 jam untuk area Banjarmasin Kota dan sekitarnya sesuai ketersediaan teknisi.',
             'image' => 'images/service/antar-pasang-24-jam.webp',
-            'image_alt' => 'Teknisi memasang aki baru di ruang mesin mobil pada malam hari di bawah lampu kerja',
+            'image_alt' => 'Teknisi berseragam INDOBATTERY memasang aki baru pada mobil Toyota Veloz di malam hari',
         ],
         [
             'name' => 'Strum aki',
