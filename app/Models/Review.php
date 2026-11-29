@@ -16,6 +16,7 @@ class Review extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'uuid',
         'author',
         'rating',
         'area',
@@ -42,6 +43,12 @@ class Review extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (Review $review): void {
+            if (empty($review->uuid)) {
+                $review->uuid = (string) \Illuminate\Support\Str::uuid();
+            }
+        });
+
         static::saving(function (Review $review): void {
             if (trim((string) $review->area) === '') {
                 $review->area = 'Google Maps';

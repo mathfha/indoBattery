@@ -283,7 +283,7 @@
             </div>
 
             <div class="ib-title-divider">
-                <div class="ib-title-pill">INVOICE & GARANSI</div>
+                <div class="ib-title-pill">INVOICE &amp; GARANSI</div>
             </div>
 
             <div class="ib-inv-grid">

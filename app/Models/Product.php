@@ -15,6 +15,7 @@ class Product extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'uuid',
         'sku',
         'name',
         'brand',
@@ -42,6 +43,12 @@ class Product extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (Product $product): void {
+            if (empty($product->uuid)) {
+                $product->uuid = (string) \Illuminate\Support\Str::uuid();
+            }
+        });
+
         static::saving(function (Product $product): void {
             if (filled($product->brand) && ((int) $product->cost_price <= 0 || (int) $product->selling_price <= 0)) {
                 $pricing = Brand::pricingForBrand((string) $product->brand);

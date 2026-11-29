@@ -42,6 +42,7 @@ class Warranty extends Model
      * @var list<string>
      */
     protected $fillable = [
+        'uuid',
         'code',
         'normalized_code',
         'customer_name',
@@ -84,6 +85,12 @@ class Warranty extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (Warranty $warranty): void {
+            if (empty($warranty->uuid)) {
+                $warranty->uuid = (string) \Illuminate\Support\Str::uuid();
+            }
+        });
+
         static::saving(function (Warranty $warranty): void {
             if ($warranty->exists && $warranty->isDirty('code')) {
                 $warranty->code = (string) $warranty->getOriginal('code');
