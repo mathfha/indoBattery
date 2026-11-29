@@ -217,7 +217,13 @@
                 return;
             }
 
-            // Fallback di desktop / HTTP non-localhost: unduh PDF + buka WhatsApp teks
+            // Android: kirim teks + tautan PDF lewat WhatsApp (tanpa unduh terpisah)
+            if (isAndroid && fallbackWaUrl) {
+                window.open(fallbackWaUrl, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            // Fallback desktop / HTTP non-localhost: unduh PDF + buka WhatsApp teks
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
             link.download = fileName;
