@@ -207,7 +207,8 @@
             const fileName = `struk-garansi-${code}.pdf`;
             const file = new File([blob], fileName, { type: 'application/pdf' });
 
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            const isAndroid = /Android/i.test(navigator.userAgent || '');
+            if (!isAndroid && navigator.canShare && navigator.canShare({ files: [file] })) {
                 await navigator.share({
                     title: `Struk Garansi ${code}`,
                     text: messageText,
