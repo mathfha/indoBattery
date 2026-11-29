@@ -467,7 +467,11 @@
                             <span style="white-space: nowrap;">
                                 <span class="checkbox {{ $warranty->warranty_months === 6 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 6 ? '&#10003;' : '&nbsp;' !!}</span>Aki Basah (Garansi 6 Bulan)
                             </span>
-                            @if (! in_array($warranty->warranty_months, [6, 12], true) && $warranty->warranty_months > 0)
+                            &nbsp;
+                            <span style="white-space: nowrap;">
+                                <span class="checkbox {{ $warranty->warranty_months === 3 ? 'is-checked' : '' }}">{!! $warranty->warranty_months === 3 ? '&#10003;' : '&nbsp;' !!}</span>Aki Motor (Garansi 3 Bulan)
+                            </span>
+                            @if (! in_array($warranty->warranty_months, [3, 6, 12], true) && $warranty->warranty_months > 0)
                                 &nbsp;
                                 <span style="white-space: nowrap;">
                                     <span class="checkbox is-checked">&#10003;</span>Garansi {{ $warranty->warranty_months }} Bulan

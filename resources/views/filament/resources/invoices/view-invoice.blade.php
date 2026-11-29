@@ -363,7 +363,15 @@
                             </span>
                             <span>Aki Basah (Garansi 6 Bulan)</span>
                         </span>
-                        @if (! in_array($warranty->warranty_months, [6, 12], true) && $warranty->warranty_months > 0)
+                        <span style="display: inline-flex; align-items: center; gap: 5px;">
+                            <span style="display: inline-flex; width: 15px; height: 15px; align-items: center; justify-content: center; border: 1.5px solid #0D3B86; border-radius: 3px; background: {{ $warranty->warranty_months === 3 ? '#0D3B86' : '#FFFFFF' }}; color: #FFFFFF;">
+                                @if ($warranty->warranty_months === 3)
+                                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                @endif
+                            </span>
+                            <span>Aki Motor (Garansi 3 Bulan)</span>
+                        </span>
+                        @if (! in_array($warranty->warranty_months, [3, 6, 12], true) && $warranty->warranty_months > 0)
                             <span style="display: inline-flex; align-items: center; gap: 5px;">
                                 <span style="display: inline-flex; width: 15px; height: 15px; align-items: center; justify-content: center; border: 1.5px solid #0D3B86; border-radius: 3px; background: #0D3B86; color: #FFFFFF;">
                                     <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
