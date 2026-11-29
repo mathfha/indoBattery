@@ -301,14 +301,17 @@
 
         .code-pill {
             display: inline-block;
-            padding: 2px 8px;
+            padding: 3px 10px;
             border: 1.2px solid #0D3B86;
             background: #EFF6FF;
             color: #0D3B86;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9pt;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             border-radius: 4px;
-            margin-top: 3px;
+            margin-top: 4px;
+            white-space: nowrap;
         }
 
         .footer-band {
@@ -488,7 +491,10 @@
                                 Garansi sudah tidak berlaku (habis {{ $warranty->expiry_date->translatedFormat('d M Y') }})
                             </div>
                         @endif
-                        <div>Kode Cek Garansi: <span class="code-pill">{{ $warranty->code }}</span></div>
+                        <div style="margin-top: 2px;">
+                            <span style="font-size: 8pt; color: #555;">Kode Garansi:</span><br>
+                            <span class="code-pill">{{ $warranty->code }}</span>
+                        </div>
                     </td>
                 </tr>
             </table>
