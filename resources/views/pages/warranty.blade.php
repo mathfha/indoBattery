@@ -26,7 +26,7 @@
                     aria-describedby="code-hint @if ($errors->has('code')) code-error @endif"
                     required
                 >
-                <p id="code-hint" class="form-hint">Format kode di struk: <code class="warranty-code">{{ $exampleCode }}</code></p>
+                <p id="code-hint" class="form-hint">Format kode garansi: <code class="warranty-code">{{ $exampleCode }}</code> (lihat struk/kartu garansi).</p>
 
                 @error('code')
                     <p id="code-error" class="form-error" role="alert">{{ $message }}</p>
@@ -40,11 +40,11 @@
                     inputmode="numeric"
                     maxlength="20"
                     value="{{ old('phone', $submittedPhone ?? '') }}"
-                    placeholder="cth: 7890"
+                    placeholder="Contoh: 7890"
                     autocomplete="off"
                     aria-describedby="phone-hint @if ($errors->has('phone')) phone-error @endif"
                 >
-                <p id="phone-hint" class="form-hint">Opsional untuk cek status; wajib cocok untuk mengunduh struk PDF.</p>
+                <p id="phone-hint" class="form-hint">Opsional untuk cek status. Wajib diisi dan cocok untuk mengunduh struk PDF.</p>
 
                 @error('phone')
                     <p id="phone-error" class="form-error" role="alert">{{ $message }}</p>
