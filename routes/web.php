@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BuildAssetController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
@@ -23,4 +24,7 @@ Route::get('/ulasan', ReviewController::class)->name('reviews');
 Route::get('/images/reviews/{filename}', ReviewMediaController::class)
     ->where('filename', '[A-Za-z0-9._-]+')
     ->name('reviews.media');
+Route::get('/build/assets/{filename}', BuildAssetController::class)
+    ->where('filename', '[A-Za-z0-9._-]+')
+    ->name('build.assets');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

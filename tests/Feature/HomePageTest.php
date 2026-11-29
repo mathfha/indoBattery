@@ -295,4 +295,20 @@ class HomePageTest extends TestCase
         $this->get('/cek-garansi')->assertSee('contour-pattern', false);
         $this->get('/ulasan')->assertSee('contour-pattern', false);
     }
+
+    public function test_build_asset_fallback_serves_compiled_css_and_blocks_unsafe_paths(): void
+    {
+        $manifest = json_decode((string) file_get_contents(public_path('build/manifest.json')), true);
+        $cssFile = basename((string) ($manifest['resources/css/app.css']['file'] ?? ''));
+        $this->assertNotSame('', $cssFile);
+
+        $this->get('/build/assets/'.$cssFile)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'text/css; charset=utf-8')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+
+        $this->get('/build/assets/..%2F..%2F.env')->assertNotFound();
+        $this->get('/build/assets/index.php')->assertNotFound();
+        $this->get('/build/assets/nonexistent.css')->assertNotFound();
+    }
 }
