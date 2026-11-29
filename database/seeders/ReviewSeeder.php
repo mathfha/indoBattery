@@ -17,7 +17,7 @@ class ReviewSeeder extends Seeder
                 $image = substr($image, strlen('images/'));
             }
 
-            Review::query()->updateOrCreate(
+            Review::query()->firstOrCreate(
                 [
                     'author' => $item['author'],
                     'comment' => $item['comment'],

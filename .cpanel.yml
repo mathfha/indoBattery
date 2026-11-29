@@ -1,8 +1,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/indobatt/public_html/
-    - /bin/cp -R public/. $DEPLOYPATH
+    - /bin/cp -Rf public/. $DEPLOYPATH
     - php artisan migrate --force
     - php artisan db:seed --class=ReviewSeeder --force
-    - php artisan config:cache
     - php artisan optimize
