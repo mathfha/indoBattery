@@ -119,7 +119,7 @@ class WarrantyPageTest extends TestCase
 
         $this->get('/produk')
             ->assertOk()
-            ->assertSee('Tanya via WhatsApp')
-            ->assertSee('Aki%20mobil');
+            ->assertDontSee('Tanya via WhatsApp')
+            ->assertSee('Chat WhatsApp');
     }
 }

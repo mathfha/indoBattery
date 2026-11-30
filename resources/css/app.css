@@ -412,10 +412,6 @@
 }
 
 .header-chat {
-    display: inline-flex;
-    min-height: 46px;
-    padding-inline: 16px;
-    font-size: 0.9rem;
     white-space: nowrap;
 }
 
@@ -1300,25 +1296,13 @@
     }
 
     .brand-logo {
-        gap: 3px;
-        font-size: 0.96rem;
+        gap: 4px;
+        font-size: clamp(1.15rem, 5.2vw, 1.35rem);
     }
 
     .site-footer .brand-logo {
         gap: 5px;
         font-size: 1.5rem;
-    }
-
-    .header-chat {
-        gap: 4px;
-        min-height: 44px;
-        padding-inline: 9px;
-        font-size: 0.72rem;
-    }
-
-    .header-chat svg {
-        width: 14px;
-        height: 14px;
     }
 
     .menu-open {

@@ -184,6 +184,7 @@ class HomePageTest extends TestCase
             ->assertSee('Aki mobil')
             ->assertSee('Aki motor')
             ->assertSee('Aki industri')
+            ->assertDontSee('Tanya via WhatsApp')
             ->assertSee('images/products/aki-mobil.webp')
             ->assertSee('images/products/aki-motor.webp')
             ->assertSee('images/products/aki-industri.webp')

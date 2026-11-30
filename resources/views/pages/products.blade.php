@@ -36,13 +36,7 @@
     <x-section class="product-section" bg="surface-alt" aria-labelledby="category-heading">
         <h2 id="category-heading">Kategori aki</h2>
         <div class="product-grid">
-            @php
-                $whatsappBase = strtok($site['store']['whatsapp_url'], '?') ?: $site['store']['whatsapp_url'];
-            @endphp
             @foreach ($site['categories'] as $category)
-                @php
-                    $categoryWhatsappUrl = $whatsappBase.'?text='.rawurlencode('Halo INDOBATTERY Banjarmasin, saya mau tanya '.$category['name'].'.');
-                @endphp
                 <article class="product-card">
                     <img
                         @class(['product-card__image--dummy' => $category['is_dummy']])
@@ -58,15 +52,6 @@
                         @if ($category['is_dummy'])
                             <p>FOTO DUMMY</p>
                         @endif
-                        <a
-                            class="action-button action-button--whatsapp mt-1 gap-2"
-                            href="{{ $categoryWhatsappUrl }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <x-whatsapp-icon size="h-5 w-5" />
-                            <span>Tanya via WhatsApp</span>
-                        </a>
                     </div>
                 </article>
             @endforeach
