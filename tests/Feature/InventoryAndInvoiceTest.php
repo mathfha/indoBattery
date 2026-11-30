@@ -149,4 +149,29 @@ class InventoryAndInvoiceTest extends TestCase
         $this->actingAs($admin)->get('/admin/invoices/'.$warranty->id)->assertNotFound();
         $this->actingAs($admin)->get('/admin/invoices/'.$warranty->getRouteKey())->assertOk()->assertSee('Powering Your Journey')->assertSee('INVOICE &amp; GARANSI', false)->assertSee($warranty->code);
     }
+
+    public function test_adding_a_custom_brand_keeps_all_default_brands_in_dropdown_options(): void
+    {
+        Brand::query()->create([
+            'name' => 'SPAREPART',
+            'default_cost_price' => 50000,
+            'default_selling_price' => 85000,
+            'is_active' => true,
+        ]);
+
+        Brand::query()->create([
+            'name' => 'Varta',
+            'default_cost_price' => 0,
+            'default_selling_price' => 0,
+            'is_active' => false,
+        ]);
+
+        $options = Brand::optionsForSelect();
+
+        $this->assertArrayHasKey('SPAREPART', $options);
+        $this->assertArrayHasKey('GS Astra', $options);
+        $this->assertArrayHasKey('Delkor', $options);
+        $this->assertArrayHasKey('Yuasa', $options);
+        $this->assertArrayNotHasKey('Varta', $options);
+    }
 }

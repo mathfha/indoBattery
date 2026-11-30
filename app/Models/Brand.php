@@ -36,21 +36,47 @@ class Brand extends Model
      */
     public static function optionsForSelect(): array
     {
-        if (Schema::hasTable('brands')) {
-            $dbBrands = static::query()
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->pluck('name', 'name')
-                ->all();
+        $defaultBrands = collect(config('indobattery.brands', []))
+            ->pluck('name', 'name')
+            ->all();
 
-            if ($dbBrands !== []) {
-                return $dbBrands;
+        if (! Schema::hasTable('brands')) {
+            ksort($defaultBrands, SORT_NATURAL | SORT_FLAG_CASE);
+
+            return $defaultBrands;
+        }
+
+        $inactiveKeys = static::query()
+            ->where('is_active', false)
+            ->pluck('name')
+            ->map(static fn (string $name): string => mb_strtolower(trim($name)))
+            ->all();
+
+        $merged = [];
+        foreach ($defaultBrands as $name) {
+            $normalized = mb_strtolower(trim((string) $name));
+            if ($normalized !== '' && ! in_array($normalized, $inactiveKeys, true)) {
+                $merged[$normalized] = (string) $name;
             }
         }
 
-        return collect(config('indobattery.brands', []))
-            ->pluck('name', 'name')
+        $dbBrands = static::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->pluck('name')
             ->all();
+
+        foreach ($dbBrands as $name) {
+            $trimmed = trim((string) $name);
+            if ($trimmed !== '') {
+                $merged[mb_strtolower($trimmed)] = $trimmed;
+            }
+        }
+
+        $options = array_combine($merged, $merged) ?: [];
+        ksort($options, SORT_NATURAL | SORT_FLAG_CASE);
+
+        return $options;
     }
 
     /**
