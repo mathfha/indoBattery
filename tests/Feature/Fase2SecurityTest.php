@@ -73,10 +73,10 @@ class Fase2SecurityTest extends TestCase
             ->getContent();
 
         $this->assertStringNotContainsString('1122334', $editHtml);
-        $this->assertStringNotContainsString('1650000', $editHtml);
-        $this->assertStringNotContainsString('1.650.000', $editHtml);
+        $this->assertStringNotContainsString('1.122.334', $editHtml);
         $this->assertStringNotContainsString('cost_price', $editHtml);
-        $this->assertStringNotContainsString('unit_price', $editHtml);
+        $this->assertStringContainsString('1.650.000', $editHtml);
+        $this->assertStringContainsString('Potongan / Tukar Tambah', $editHtml);
 
         $viewHtml = $this->actingAs($teknisi)
             ->get('/admin/invoices/'.$warranty->getRouteKey())
@@ -84,17 +84,16 @@ class Fase2SecurityTest extends TestCase
             ->getContent();
 
         $this->assertStringNotContainsString('1122334', $viewHtml);
-        $this->assertStringNotContainsString('1650000', $viewHtml);
-        $this->assertStringNotContainsString('1.650.000', $viewHtml);
+        $this->assertStringNotContainsString('1.122.334', $viewHtml);
         $this->assertStringNotContainsString('cost_price', $viewHtml);
-        $this->assertStringNotContainsString('unit_price', $viewHtml);
+        $this->assertStringContainsString('1.650.000', $viewHtml);
 
-        // Selecting a product in CreateInvoice as teknisi should not populate cost_price or unit_price in form state
+        // Selecting a product in CreateInvoice as teknisi populates unit_price/total_amount, but NEVER cost_price
         Livewire::actingAs($teknisi)
             ->test(CreateInvoice::class)
             ->fillForm(['product_id' => $product->id])
             ->assertSet('data.cost_price', null)
-            ->assertSet('data.unit_price', null);
+            ->assertSet('data.unit_price', 1650000);
     }
 
     public function test_cost_price_refreshes_when_product_id_changes_on_warranty(): void

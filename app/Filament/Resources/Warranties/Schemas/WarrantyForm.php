@@ -187,36 +187,38 @@ class WarrantyForm
                         ...($isAdmin() ? [
                             MoneyTextInput::make('cost_price', 'Harga Modal (Rp)')
                                 ->placeholder('Contoh: 700.000'),
-                            MoneyTextInput::make('unit_price', 'Harga Satuan (Rp)')
-                                ->placeholder('Contoh: 850.000')
-                                ->required()
-                                ->live(onBlur: true)
-                                ->afterStateUpdated($recalculateTotal),
-                            MoneyTextInput::make('discount', 'Potongan / Tukar Tambah (Opsional)')
-                                ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
-                                ->placeholder('Kosongkan jika tidak ada')
-                                ->nullable()
-                                ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
-                                ->live(onBlur: true)
-                                ->afterStateUpdated($recalculateTotal),
-                            MoneyTextInput::make('total_amount', 'Total (Rp)')
-                                ->placeholder('Otomatis terhitung')
-                                ->formatStateUsing(static function (mixed $state, Get $get): ?string {
-                                    if (blank($state)) {
-                                        return null;
-                                    }
-
-                                    $amount = MoneyTextInput::parse($state);
-                                    if ($amount <= 0 && MoneyTextInput::parse($get('unit_price')) <= 0) {
-                                        return null;
-                                    }
-
-                                    return number_format($amount, 0, ',', '.');
-                                })
-                                ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
-                                ->readOnly()
-                                ->columnSpanFull(),
                         ] : []),
+                        MoneyTextInput::make('unit_price', 'Harga Satuan (Rp)')
+                            ->placeholder('Contoh: 850.000')
+                            ->disabled(static fn (): bool => ! $isAdmin())
+                            ->dehydrated()
+                            ->required()
+                            ->live(onBlur: true)
+                            ->afterStateUpdated($recalculateTotal),
+                        MoneyTextInput::make('discount', 'Potongan / Tukar Tambah (Opsional)')
+                            ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
+                            ->placeholder('Kosongkan jika tidak ada')
+                            ->nullable()
+                            ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                            ->live(onBlur: true)
+                            ->afterStateUpdated($recalculateTotal),
+                        MoneyTextInput::make('total_amount', 'Total (Rp)')
+                            ->placeholder('Otomatis terhitung')
+                            ->formatStateUsing(static function (mixed $state, Get $get): ?string {
+                                if (blank($state)) {
+                                    return null;
+                                }
+
+                                $amount = MoneyTextInput::parse($state);
+                                if ($amount <= 0 && MoneyTextInput::parse($get('unit_price')) <= 0) {
+                                    return null;
+                                }
+
+                                return number_format($amount, 0, ',', '.');
+                            })
+                            ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                            ->readOnly()
+                            ->columnSpan(static fn (): int|string => $isAdmin() ? 'full' : 1),
                         Textarea::make('notes')
                             ->label('Catatan Teknisi')
                             ->rows(2)

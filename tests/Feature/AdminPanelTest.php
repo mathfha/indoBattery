@@ -71,11 +71,14 @@ class AdminPanelTest extends TestCase
             'role' => User::ROLE_TEKNISI,
         ]);
 
-        $this->actingAs($teknisi)->get('/admin/invoices')->assertOk()->assertSee('Garansi Aki')->assertDontSee('Rp ');
+        $this->actingAs($teknisi)->get('/admin/invoices')->assertOk()
+            ->assertSee('Invoice &amp; Garansi', false)
+            ->assertDontSee('Laba');
         $this->actingAs($teknisi)->get('/admin/invoices/create')->assertOk()
             ->assertDontSee('Harga Modal (Rp)')
-            ->assertDontSee('Harga Satuan (Rp)')
-            ->assertDontSee('Total (Rp)');
+            ->assertSee('Harga Satuan (Rp)')
+            ->assertSee('Potongan / Tukar Tambah (Opsional)')
+            ->assertSee('Total (Rp)');
         $this->actingAs($teknisi)->get('/admin')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/warranties')->assertRedirect('/admin/invoices');
         $this->actingAs($teknisi)->get('/admin/products')->assertForbidden();
@@ -165,20 +168,24 @@ class AdminPanelTest extends TestCase
 
         Livewire::actingAs($teknisi)
             ->test(CreateInvoice::class)
-            ->assertFormFieldIsHidden('unit_price')
-            ->assertFormFieldIsHidden('cost_price')
+            ->assertFormFieldDoesNotExist('cost_price')
+            ->assertFormFieldIsDisabled('unit_price')
+            ->assertFormFieldIsEnabled('discount')
             ->assertFormFieldIsDisabled('product_name')
             ->assertFormFieldIsDisabled('brand')
             ->fillForm([
                 'customer_name' => 'Pelanggan Teknisi',
                 'product_id' => $product->id,
                 'qty' => 1,
+                'discount' => 150000,
             ])
             ->call('create')
             ->assertHasNoFormErrors();
 
         $warranty = Warranty::query()->where('customer_name', 'Pelanggan Teknisi')->firstOrFail();
         $this->assertSame(950000, $warranty->unit_price);
+        $this->assertSame(150000, $warranty->discount);
+        $this->assertSame(800000, $warranty->total_amount);
 
         $this->actingAs($teknisi);
         $this->expectException(ValidationException::class);
