@@ -112,10 +112,12 @@ class WarrantyPageTest extends TestCase
         $this->assertStringStartsWith('%PDF-', $pdfResponse->getContent());
 
         $this->assertStringNotContainsString('/struk.pdf', $warranty->whatsappMessageTemplate(false));
+        $this->assertStringContainsString('Kunjungi website resmi kami: https://indobattery.id/', $warranty->whatsappMessageTemplate(false));
         $waUrl = $warranty->whatsappReceiptUrl();
         $this->assertStringStartsWith('https://wa.me/6281234567890?text=', $waUrl);
         $this->assertStringContainsString('IB-TEST-1234', urldecode($waUrl));
         $this->assertStringContainsString('/garansi/IB-TEST-1234/struk.pdf', urldecode($waUrl));
+        $this->assertStringContainsString('Kunjungi website resmi kami: https://indobattery.id/', urldecode($waUrl));
 
         $this->get('/produk')
             ->assertOk()

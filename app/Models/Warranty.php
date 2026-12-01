@@ -350,6 +350,8 @@ class Warranty extends Model
         $lines[] = '';
         $lines[] = 'Atau salin kode garansi di atas lalu tempel di halaman Cek Garansi.';
         $lines[] = '';
+        $lines[] = 'Kunjungi website resmi kami: https://indobattery.id/';
+        $lines[] = '';
         $lines[] = 'Simpan pesan + struk PDF ini sebagai bukti garansi resmi Anda.';
 
         return implode("\n", $lines);
