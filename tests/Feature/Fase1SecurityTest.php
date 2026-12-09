@@ -154,7 +154,7 @@ class Fase1SecurityTest extends TestCase
         $this->assertNotSoftDeleted('warranties', ['id' => $warranty->id]);
     }
 
-    public function test_teknisi_unit_price_is_forced_to_product_price_and_discount_cannot_exceed_subtotal(): void
+    public function test_teknisi_unit_price_defaults_to_product_price_can_be_modified_and_discount_cannot_exceed_subtotal(): void
     {
         $product = Product::query()->create([
             'sku' => 'TEST-PRICE-01',
@@ -171,19 +171,32 @@ class Fase1SecurityTest extends TestCase
         $teknisi = User::factory()->create(['role' => User::ROLE_TEKNISI]);
         $this->actingAs($teknisi);
 
-        $warranty = Warranty::query()->create([
+        $defaultPriceWarranty = Warranty::query()->create([
             'code' => 'IB-PRC-0001',
-            'customer_name' => 'Tampering User',
+            'customer_name' => 'Default Price User',
             'product_id' => $product->id,
             'qty' => 2,
-            'unit_price' => 1,
             'discount' => 100000,
             'purchase_date' => today(),
             'expiry_date' => today()->addMonths(12),
         ]);
 
-        $this->assertSame(980000, $warranty->unit_price);
-        $this->assertSame((2 * 980000) - 100000, $warranty->total_amount);
+        $this->assertSame(980000, $defaultPriceWarranty->unit_price);
+        $this->assertSame((2 * 980000) - 100000, $defaultPriceWarranty->total_amount);
+
+        $customPriceWarranty = Warranty::query()->create([
+            'code' => 'IB-PRC-0003',
+            'customer_name' => 'Custom Price User',
+            'product_id' => $product->id,
+            'qty' => 2,
+            'unit_price' => 950000,
+            'discount' => 150000,
+            'purchase_date' => today(),
+            'expiry_date' => today()->addMonths(12),
+        ]);
+
+        $this->assertSame(950000, $customPriceWarranty->unit_price);
+        $this->assertSame((2 * 950000) - 150000, $customPriceWarranty->total_amount);
 
         $this->expectException(ValidationException::class);
 

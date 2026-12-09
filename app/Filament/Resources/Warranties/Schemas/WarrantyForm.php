@@ -9,6 +9,8 @@ use App\Models\Brand;
 use App\Models\Product;
 use App\Models\Warranty;
 use Carbon\Carbon;
+use Closure;
+use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -20,6 +22,18 @@ use Filament\Schemas\Schema;
 
 class WarrantyForm
 {
+    /**
+     * @var list<int>
+     */
+    public const DISCOUNT_PRESETS = [
+        25000,
+        50000,
+        100000,
+        150000,
+        200000,
+        300000,
+    ];
+
     /**
      * Strip cost price field from Livewire form data for non-owner users.
      *
@@ -144,7 +158,7 @@ class WarrantyForm
                                 $set('warranty_months', $product->default_warranty_months);
                                 $recalculateExpiry($get, $set, $record);
                             })
-                            ->helperText('Pilih aki dari Daftar Aki agar harga terisi otomatis saat disimpan.')
+                            ->helperText('Pilih aki dari Daftar Aki agar harga satuan terisi otomatis (tetap bisa diubah manual).')
                             ->columnSpanFull(),
                         TextInput::make('product_name')
                             ->label('Nama Barang / Tipe Aki')
@@ -190,18 +204,21 @@ class WarrantyForm
                         ] : []),
                         MoneyTextInput::make('unit_price', 'Harga Satuan (Rp)')
                             ->placeholder('Contoh: 850.000')
-                            ->disabled(static fn (): bool => ! $isAdmin())
-                            ->dehydrated()
+                            ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
                             ->required()
                             ->live(onBlur: true)
                             ->afterStateUpdated($recalculateTotal),
                         MoneyTextInput::make('discount', 'Potongan / Tukar Tambah (Opsional)')
                             ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
-                            ->placeholder('Kosongkan jika tidak ada')
+                            ->placeholder('Pilih nominal di bawah atau ketik manual')
                             ->nullable()
                             ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
                             ->live(onBlur: true)
-                            ->afterStateUpdated($recalculateTotal),
+                            ->afterStateUpdated($recalculateTotal)
+                            ->belowContent(
+                                Schema::start(self::discountPresetActions($recalculateTotal))
+                                    ->extraAttributes(['style' => 'gap: 0.375rem;'])
+                            ),
                         MoneyTextInput::make('total_amount', 'Total (Rp)')
                             ->placeholder('Otomatis terhitung')
                             ->formatStateUsing(static function (mixed $state, Get $get): ?string {
@@ -264,5 +281,41 @@ class WarrantyForm
                             ->afterStateUpdated($syncWarrantyCode),
                     ]),
             ]);
+    }
+
+    /**
+     * @return list<Action>
+     */
+    private static function discountPresetActions(Closure $recalculateTotal): array
+    {
+        $actions = [];
+
+        foreach (self::DISCOUNT_PRESETS as $preset) {
+            $actions[] = Action::make('discount_preset_'.$preset)
+                ->label('Rp '.number_format($preset, 0, ',', '.'))
+                ->badge()
+                ->color(static fn (Get $get): string => MoneyTextInput::parse($get('discount')) === $preset ? 'primary' : 'gray')
+                ->action(static function (Get $get, Set $set) use ($preset, $recalculateTotal): void {
+                    if (MoneyTextInput::parse($get('discount')) === $preset) {
+                        $set('discount', null);
+                    } else {
+                        $set('discount', MoneyTextInput::format($preset));
+                    }
+
+                    $recalculateTotal($get, $set);
+                });
+        }
+
+        $actions[] = Action::make('discount_clear')
+            ->label('Reset')
+            ->badge()
+            ->color('danger')
+            ->visible(static fn (Get $get): bool => MoneyTextInput::parse($get('discount')) > 0)
+            ->action(static function (Get $get, Set $set) use ($recalculateTotal): void {
+                $set('discount', null);
+                $recalculateTotal($get, $set);
+            });
+
+        return $actions;
     }
 }

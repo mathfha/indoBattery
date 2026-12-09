@@ -87,7 +87,7 @@ class Warranty extends Model
     {
         static::creating(function (Warranty $warranty): void {
             if (empty($warranty->uuid)) {
-                $warranty->uuid = (string) \Illuminate\Support\Str::uuid();
+                $warranty->uuid = (string) Str::uuid();
             }
         });
 
@@ -126,7 +126,6 @@ class Warranty extends Model
                     if ($user instanceof User && ! $user->isAdmin()) {
                         $warranty->product_name = $product->name;
                         $warranty->brand = $product->brand;
-                        $warranty->unit_price = $product->selling_price;
                     } else {
                         if (trim((string) $warranty->product_name) === '') {
                             $warranty->product_name = $product->name;
@@ -134,9 +133,10 @@ class Warranty extends Model
                         if (trim((string) $warranty->brand) === '') {
                             $warranty->brand = $product->brand;
                         }
-                        if ((int) ($warranty->unit_price ?? 0) <= 0) {
-                            $warranty->unit_price = $product->selling_price;
-                        }
+                    }
+
+                    if ((int) ($warranty->unit_price ?? 0) <= 0) {
+                        $warranty->unit_price = $product->selling_price;
                     }
 
                     if ($warranty->isDirty('product_id') || (int) ($warranty->cost_price ?? 0) <= 0) {
@@ -148,10 +148,7 @@ class Warranty extends Model
                 if ((int) ($warranty->cost_price ?? 0) <= 0 && $pricing['cost_price'] > 0) {
                     $warranty->cost_price = $pricing['cost_price'];
                 }
-                $user = auth()->user();
-                if ($user instanceof User && ! $user->isAdmin() && $pricing['selling_price'] > 0) {
-                    $warranty->unit_price = $pricing['selling_price'];
-                } elseif ((int) ($warranty->unit_price ?? 0) <= 0 && $pricing['selling_price'] > 0) {
+                if ((int) ($warranty->unit_price ?? 0) <= 0 && $pricing['selling_price'] > 0) {
                     $warranty->unit_price = $pricing['selling_price'];
                 }
             }

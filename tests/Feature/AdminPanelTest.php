@@ -10,6 +10,7 @@ use App\Models\Review;
 use App\Models\User;
 use App\Models\Warranty;
 use Database\Seeders\ReviewSeeder;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -150,7 +151,7 @@ class AdminPanelTest extends TestCase
             ->assertDontSee('Budi Santoso');
     }
 
-    public function test_teknisi_must_select_product_and_cannot_input_unit_price_manually(): void
+    public function test_teknisi_must_select_product_and_can_modify_unit_price_and_discount_presets_or_manual(): void
     {
         $product = Product::query()->create([
             'sku' => 'LOCK-PRICE-01',
@@ -169,7 +170,7 @@ class AdminPanelTest extends TestCase
         Livewire::actingAs($teknisi)
             ->test(CreateInvoice::class)
             ->assertFormFieldDoesNotExist('cost_price')
-            ->assertFormFieldIsDisabled('unit_price')
+            ->assertFormFieldIsEnabled('unit_price')
             ->assertFormFieldIsEnabled('discount')
             ->assertFormFieldIsDisabled('product_name')
             ->assertFormFieldIsDisabled('brand')
@@ -177,14 +178,29 @@ class AdminPanelTest extends TestCase
                 'customer_name' => 'Pelanggan Teknisi',
                 'product_id' => $product->id,
                 'qty' => 1,
-                'discount' => 150000,
             ])
+            ->assertSet('data.unit_price', 950000)
+            ->callAction(TestAction::make('discount_preset_100000')->schemaComponent('discount'))
+            ->assertSet('data.discount', 100000)
+            ->assertSet('data.total_amount', 850000)
+            ->callAction(TestAction::make('discount_clear')->schemaComponent('discount'))
+            ->assertSet('data.discount', null)
+            ->assertSet('data.total_amount', 950000)
+            ->callAction(TestAction::make('discount_preset_150000')->schemaComponent('discount'))
+            ->assertSet('data.discount', 150000)
+            ->assertSet('data.total_amount', 800000)
+            ->fillForm([
+                'unit_price' => 920000,
+                'discount' => 120000,
+            ])
+            ->assertSet('data.total_amount', 800000)
             ->call('create')
             ->assertHasNoFormErrors();
 
         $warranty = Warranty::query()->where('customer_name', 'Pelanggan Teknisi')->firstOrFail();
-        $this->assertSame(950000, $warranty->unit_price);
-        $this->assertSame(150000, $warranty->discount);
+        $this->assertSame(700000, $warranty->cost_price);
+        $this->assertSame(920000, $warranty->unit_price);
+        $this->assertSame(120000, $warranty->discount);
         $this->assertSame(800000, $warranty->total_amount);
 
         $this->actingAs($teknisi);
