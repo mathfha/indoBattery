@@ -2,6 +2,8 @@
     @php
         /** @var \App\Models\Warranty $warranty */
         $warranty = $this->getRecord();
+        $warranty->loadMissing('items');
+        $additionalItems = $warranty->items;
         $store = config('indobattery.store');
     @endphp
 
@@ -319,7 +321,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="text-align: center; height: 96px;">1</td>
+                                <td style="text-align: center; {{ $additionalItems->isEmpty() ? 'height: 96px;' : '' }}">1</td>
                                 <td>
                                     <strong>{{ $warranty->product_name }}</strong><br>
                                     <span style="font-size: 11px; color: #475569;">Merek: {{ $warranty->brand }}@if (filled($warranty->vehicle)) &middot; {{ $warranty->vehicle }}@endif</span>
@@ -330,8 +332,23 @@
                                 <td style="text-align: center;">{{ $warranty->qty }}</td>
                                 <td style="text-align: right;">Rp {{ number_format($warranty->unit_price, 0, ',', '.') }}</td>
                                 <td style="text-align: right;">Rp {{ number_format($warranty->discount, 0, ',', '.') }}</td>
-                                <td style="text-align: right;"><strong>Rp {{ number_format($warranty->total_amount, 0, ',', '.') }}</strong></td>
+                                <td style="text-align: right;"><strong>Rp {{ number_format($warranty->mainItemTotalAmount(), 0, ',', '.') }}</strong></td>
                             </tr>
+                            @foreach ($additionalItems as $item)
+                                <tr>
+                                    <td style="text-align: center;">{{ $loop->iteration + 1 }}</td>
+                                    <td>
+                                        <strong>{{ $item->product_name }}</strong>
+                                        @if (filled($item->brand))
+                                            <br><span style="font-size: 11px; color: #475569;">Merek: {{ $item->brand }}</span>
+                                        @endif
+                                    </td>
+                                    <td style="text-align: center;">{{ $item->qty }}</td>
+                                    <td style="text-align: right;">Rp {{ number_format($item->unit_price, 0, ',', '.') }}</td>
+                                    <td style="text-align: right;">Rp {{ number_format($item->discount, 0, ',', '.') }}</td>
+                                    <td style="text-align: right;"><strong>Rp {{ number_format($item->total_amount, 0, ',', '.') }}</strong></td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

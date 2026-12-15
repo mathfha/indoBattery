@@ -47,6 +47,11 @@ class InvoiceResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->with('items');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return WarrantyForm::configure($schema);
@@ -84,9 +89,13 @@ class InvoiceResource extends Resource
                     ->searchable(),
                 TextColumn::make('product_name')
                     ->label('Nama Barang')
+                    ->description(static fn (Warranty $record): ?string => $record->items->isNotEmpty()
+                        ? '+'.$record->items->count().' barang lain'
+                        : null)
                     ->searchable(),
                 TextColumn::make('qty')
                     ->label('QTY')
+                    ->state(static fn (Warranty $record): int => $record->totalQty())
                     ->numeric(),
                 TextColumn::make('total_amount')
                     ->label('Total')
@@ -95,7 +104,7 @@ class InvoiceResource extends Resource
                 ...((auth()->user()?->isAdmin() ?? false) ? [
                     TextColumn::make('profit')
                         ->label('Laba')
-                        ->state(static fn (Warranty $record): int => ($record->unit_price - $record->cost_price) * max(1, $record->qty))
+                        ->state(static fn (Warranty $record): int => $record->totalProfit())
                         ->formatStateUsing(static fn (int $state): string => 'Rp '.number_format($state, 0, ',', '.'))
                         ->badge()
                         ->color(static fn (int $state): string => $state >= 0 ? 'success' : 'danger'),

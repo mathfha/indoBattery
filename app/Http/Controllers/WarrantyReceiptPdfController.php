@@ -16,6 +16,8 @@ class WarrantyReceiptPdfController extends Controller
 
         abort_if($warranty === null, 404);
 
+        $warranty->loadMissing('items');
+
         $pdf = Pdf::loadView('pdf.warranty-receipt', [
             'warranty' => $warranty,
             'store' => config('indobattery.store'),

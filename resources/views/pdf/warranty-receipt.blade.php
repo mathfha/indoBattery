@@ -1,4 +1,5 @@
 @php
+    $additionalItems = $warranty->relationLoaded('items') ? $warranty->items : $warranty->items()->get();
     $logoPath = public_path('images/logo/indobattery-invoice-logo.png');
     $watermarkPath = public_path('images/logo/indobattery-invoice-watermark.png');
     $logoDataUri = is_file($logoPath) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logoPath)) : null;
@@ -214,6 +215,11 @@
 
         .items-row td {
             height: 62px;
+        }
+
+        .items-row-compact td {
+            height: auto;
+            padding: 5px 7px;
         }
 
         .text-center {
@@ -464,7 +470,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="items-row">
+                        <tr class="{{ $additionalItems->isEmpty() ? 'items-row' : 'items-row-compact' }}">
                             <td class="text-center">1</td>
                             <td>
                                 <strong>{{ $warranty->product_name }}</strong><br>
@@ -476,8 +482,23 @@
                             <td class="text-center">{{ $warranty->qty }}</td>
                             <td class="text-right">Rp {{ number_format($warranty->unit_price, 0, ',', '.') }}</td>
                             <td class="text-right">Rp {{ number_format($warranty->discount, 0, ',', '.') }}</td>
-                            <td class="text-right"><strong>Rp {{ number_format($warranty->total_amount, 0, ',', '.') }}</strong></td>
+                            <td class="text-right"><strong>Rp {{ number_format($warranty->mainItemTotalAmount(), 0, ',', '.') }}</strong></td>
                         </tr>
+                        @foreach ($additionalItems as $item)
+                            <tr class="items-row-compact">
+                                <td class="text-center">{{ $loop->iteration + 1 }}</td>
+                                <td>
+                                    <strong>{{ $item->product_name }}</strong>
+                                    @if (filled($item->brand))
+                                        <br><span style="font-size: 8px; color: #475569;">Merek: {{ $item->brand }}</span>
+                                    @endif
+                                </td>
+                                <td class="text-center">{{ $item->qty }}</td>
+                                <td class="text-right">Rp {{ number_format($item->unit_price, 0, ',', '.') }}</td>
+                                <td class="text-right">Rp {{ number_format($item->discount, 0, ',', '.') }}</td>
+                                <td class="text-right"><strong>Rp {{ number_format($item->total_amount, 0, ',', '.') }}</strong></td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>

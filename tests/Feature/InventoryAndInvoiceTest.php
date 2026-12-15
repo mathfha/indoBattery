@@ -174,4 +174,116 @@ class InventoryAndInvoiceTest extends TestCase
         $this->assertArrayHasKey('Yuasa', $options);
         $this->assertArrayNotHasKey('Varta', $options);
     }
+
+    public function test_invoice_supports_additional_non_warranty_items_and_keeps_warranty_on_main_battery(): void
+    {
+        $mainBattery = Product::query()->create([
+            'sku' => 'NS60-MAIN',
+            'name' => 'GS Astra NS60 12V 45Ah',
+            'brand' => 'GS Astra',
+            'category' => 'Aki mobil',
+            'cost_price' => 700000,
+            'selling_price' => 950000,
+            'default_warranty_months' => 12,
+            'stock' => 5,
+            'is_active' => true,
+        ]);
+
+        $extraProduct = Product::query()->create([
+            'sku' => 'AIR-AKI-1L',
+            'name' => 'Air Aki Zuur 1L',
+            'brand' => 'Yuasa',
+            'category' => 'Aksesoris',
+            'cost_price' => 15000,
+            'selling_price' => 25000,
+            'default_warranty_months' => 0,
+            'stock' => 20,
+            'is_active' => true,
+        ]);
+
+        $warranty = Warranty::query()->create([
+            'customer_name' => 'Budi Santoso',
+            'phone' => '081234567890',
+            'product_id' => $mainBattery->id,
+            'qty' => 1,
+            'discount' => 50000,
+            'warranty_months' => 12,
+            'purchase_date' => today(),
+            'expiry_date' => today()->addMonths(12),
+        ]);
+
+        // Tambah barang dari katalog (2 x 25.000 = 50.000)
+        $catalogItem = $warranty->items()->create([
+            'product_id' => $extraProduct->id,
+            'qty' => 2,
+        ]);
+
+        // Tambah barang/jasa manual (1 x 75.000 - 10.000 = 65.000)
+        $manualItem = $warranty->items()->create([
+            'product_name' => 'Terminal Aki Kuningan + Jasa Pasang',
+            'qty' => 1,
+            'cost_price' => 30000,
+            'unit_price' => 75000,
+            'discount' => 10000,
+        ]);
+
+        $warranty->refresh()->load('items');
+
+        $this->assertSame('Air Aki Zuur 1L', $catalogItem->product_name);
+        $this->assertSame(15000, $catalogItem->cost_price);
+        $this->assertSame(50000, $catalogItem->total_amount);
+        $this->assertSame(65000, $manualItem->total_amount);
+
+        // Grand total: (950.000 - 50.000) + 50.000 + 65.000 = 1.015.000
+        $this->assertSame(900000, $warranty->mainItemTotalAmount());
+        $this->assertSame(1015000, $warranty->total_amount);
+        $this->assertSame(4, $warranty->totalQty());
+        // Profit: (950k-700k)*1 + (25k-15k)*2 + (75k-30k)*1 = 250k + 20k + 45k = 315k
+        $this->assertSame(315000, $warranty->totalProfit());
+
+        // Admin view & PDF menampilkan semua barang + grand total
+        $admin = User::factory()->create([
+            'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
+        ]);
+
+        $this->actingAs($admin)->get('/admin/invoices')
+            ->assertOk()
+            ->assertSee('+2 barang lain')
+            ->assertSee('Rp 1.015.000');
+
+        $this->actingAs($admin)->get('/admin/invoices/'.$warranty->getRouteKey())
+            ->assertOk()
+            ->assertSee('GS Astra NS60 12V 45Ah')
+            ->assertSee('Air Aki Zuur 1L')
+            ->assertSee('Terminal Aki Kuningan + Jasa Pasang')
+            ->assertSee('Rp 900.000')
+            ->assertSee('Rp 1.015.000');
+
+        $pdfHtml = view('pdf.warranty-receipt', [
+            'warranty' => $warranty,
+            'store' => config('indobattery.store'),
+        ])->render();
+        $this->assertStringContainsString('Air Aki Zuur 1L', $pdfHtml);
+        $this->assertStringContainsString('Terminal Aki Kuningan + Jasa Pasang', $pdfHtml);
+        $this->assertStringContainsString('Rp 1.015.000', $pdfHtml);
+
+        // Teknisi tidak boleh melihat cost_price barang tambahan di HTML/Livewire snapshot
+        $teknisi = User::factory()->create(['role' => User::ROLE_TEKNISI]);
+        $editHtml = $this->actingAs($teknisi)
+            ->get('/admin/invoices/'.$warranty->getRouteKey().'/edit')
+            ->assertOk()
+            ->getContent();
+        $this->assertStringNotContainsString('cost_price', (string) $editHtml);
+
+        // Cek garansi publik tetap hanya menampilkan aki utama
+        $this->post('/cek-garansi', ['code' => $warranty->code])
+            ->assertOk()
+            ->assertSee('GS Astra NS60 12V 45Ah')
+            ->assertDontSee('Terminal Aki Kuningan + Jasa Pasang');
+
+        // Hapus satu barang tambahan -> grand total terhitung ulang otomatis
+        $manualItem->delete();
+        $this->assertSame(950000, $warranty->fresh()->total_amount);
+    }
 }

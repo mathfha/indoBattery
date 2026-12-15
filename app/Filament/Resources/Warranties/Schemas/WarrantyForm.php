@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Closure;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -44,6 +45,14 @@ class WarrantyForm
     {
         if (! (auth()->user()?->isAdmin() ?? false)) {
             unset($data['cost_price']);
+
+            if (isset($data['items']) && is_array($data['items'])) {
+                foreach ($data['items'] as $key => $item) {
+                    if (is_array($item)) {
+                        unset($data['items'][$key]['cost_price']);
+                    }
+                }
+            }
         }
 
         return $data;
@@ -52,19 +61,63 @@ class WarrantyForm
     public static function configure(Schema $schema): Schema
     {
         $isAdmin = static fn (): bool => auth()->user()?->isAdmin() ?? false;
-        $recalculateTotal = static function (Get $get, Set $set): void {
+        $computeAdditionalItemsTotal = static function (mixed $items): int {
+            if (! is_array($items)) {
+                return 0;
+            }
+
+            $sum = 0;
+            foreach ($items as $item) {
+                if (! is_array($item)) {
+                    continue;
+                }
+
+                $itemQty = max(1, (int) ($item['qty'] ?? 1));
+                $itemPrice = MoneyTextInput::parse($item['unit_price'] ?? 0);
+                $itemDiscount = MoneyTextInput::parse($item['discount'] ?? 0);
+                $sum += max(0, ($itemQty * $itemPrice) - $itemDiscount);
+            }
+
+            return $sum;
+        };
+
+        $recalculateTotal = static function (Get $get, Set $set) use ($computeAdditionalItemsTotal): void {
             $qty = max(1, (int) $get('qty'));
             $price = MoneyTextInput::parse($get('unit_price'));
             $discount = MoneyTextInput::parse($get('discount'));
+            $additionalTotal = $computeAdditionalItemsTotal($get('items'));
 
-            if ($price <= 0 && $discount <= 0) {
+            if ($price <= 0 && $discount <= 0 && $additionalTotal <= 0) {
                 $set('total_amount', null);
 
                 return;
             }
 
-            $total = max(0, ($qty * $price) - $discount);
+            $total = max(0, ($qty * $price) - $discount) + $additionalTotal;
             $set('total_amount', number_format($total, 0, ',', '.'));
+        };
+
+        $recalculateItemRow = static function (Get $get, Set $set) use ($computeAdditionalItemsTotal): void {
+            $itemQty = max(1, (int) $get('qty'));
+            $itemPrice = MoneyTextInput::parse($get('unit_price'));
+            $itemDiscount = MoneyTextInput::parse($get('discount'));
+            $itemTotal = max(0, ($itemQty * $itemPrice) - $itemDiscount);
+
+            $set('total_amount', $itemPrice > 0 || $itemDiscount > 0 ? number_format($itemTotal, 0, ',', '.') : null);
+
+            $mainQty = max(1, (int) $get('../../qty'));
+            $mainPrice = MoneyTextInput::parse($get('../../unit_price'));
+            $mainDiscount = MoneyTextInput::parse($get('../../discount'));
+            $additionalTotal = $computeAdditionalItemsTotal($get('../../items'));
+
+            if ($mainPrice <= 0 && $mainDiscount <= 0 && $additionalTotal <= 0) {
+                $set('../../total_amount', null);
+
+                return;
+            }
+
+            $grandTotal = max(0, ($mainQty * $mainPrice) - $mainDiscount) + $additionalTotal;
+            $set('../../total_amount', number_format($grandTotal, 0, ',', '.'));
         };
 
         $syncWarrantyCode = static function (Get $get, Set $set, ?Warranty $record = null): void {
@@ -240,6 +293,102 @@ class WarrantyForm
                             ->label('Catatan Teknisi')
                             ->rows(2)
                             ->columnSpanFull(),
+                    ]),
+
+                Section::make('Barang Tambahan (Opsional · Tanpa Garansi)')
+                    ->description('Tambahkan barang lain (aki tambahan, terminal, air aki, jasa pasang, dll.) ke invoice yang sama. Garansi tetap hanya berlaku untuk aki utama di atas.')
+                    ->columnSpanFull()
+                    ->collapsible()
+                    ->schema([
+                        Repeater::make('items')
+                            ->label('')
+                            ->relationship('items')
+                            ->defaultItems(0)
+                            ->addActionLabel('+ Tambah Barang Lain')
+                            ->reorderable(false)
+                            ->columns(2)
+                            ->live()
+                            ->afterStateUpdated($recalculateTotal)
+                            ->mutateRelationshipDataBeforeFillUsing(static fn (array $data): array => self::stripPriceFieldsForNonAdmin($data))
+                            ->mutateRelationshipDataBeforeCreateUsing(static fn (array $data): array => self::stripPriceFieldsForNonAdmin($data))
+                            ->mutateRelationshipDataBeforeSaveUsing(static fn (array $data): array => self::stripPriceFieldsForNonAdmin($data))
+                            ->schema([
+                                Select::make('product_id')
+                                    ->label('Pilih dari Daftar Produk (Opsional)')
+                                    ->options(static fn (): array => Product::query()
+                                        ->where('is_active', true)
+                                        ->orderBy('name')
+                                        ->get()
+                                        ->mapWithKeys(static fn (Product $p): array => [
+                                            $p->id => "{$p->name} (Rp ".number_format($p->selling_price, 0, ',', '.').')',
+                                        ])
+                                        ->all())
+                                    ->searchable()
+                                    ->nullable()
+                                    ->live()
+                                    ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($isAdmin, $recalculateItemRow): void {
+                                        if (! $state) {
+                                            return;
+                                        }
+
+                                        $product = Product::query()->find($state);
+                                        if ($product === null) {
+                                            return;
+                                        }
+
+                                        $set('product_name', $product->name);
+                                        $set('brand', $product->brand);
+                                        if ($isAdmin()) {
+                                            $set('cost_price', MoneyTextInput::format($product->cost_price));
+                                        }
+                                        $set('unit_price', MoneyTextInput::format($product->selling_price));
+                                        $recalculateItemRow($get, $set);
+                                    })
+                                    ->helperText('Kosongkan jika ingin mengetik nama barang/jasa secara manual.')
+                                    ->columnSpanFull(),
+                                TextInput::make('product_name')
+                                    ->label('Nama Barang / Jasa')
+                                    ->placeholder('Contoh: Terminal Aki / Air Aki / Jasa Pasang')
+                                    ->required()
+                                    ->maxLength(255),
+                                TextInput::make('brand')
+                                    ->label('Merek (Opsional)')
+                                    ->placeholder('Opsional')
+                                    ->maxLength(100),
+                                TextInput::make('qty')
+                                    ->label('QTY')
+                                    ->numeric()
+                                    ->inputMode('numeric')
+                                    ->minValue(1)
+                                    ->default(1)
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated($recalculateItemRow),
+                                ...($isAdmin() ? [
+                                    MoneyTextInput::make('cost_price', 'Harga Modal (Rp)')
+                                        ->placeholder('Opsional')
+                                        ->nullable()
+                                        ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state)),
+                                ] : []),
+                                MoneyTextInput::make('unit_price', 'Harga Satuan (Rp)')
+                                    ->placeholder('Contoh: 50.000')
+                                    ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated($recalculateItemRow),
+                                MoneyTextInput::make('discount', 'Potongan (Opsional)')
+                                    ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
+                                    ->placeholder('0')
+                                    ->nullable()
+                                    ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated($recalculateItemRow),
+                                MoneyTextInput::make('total_amount', 'Subtotal (Rp)')
+                                    ->placeholder('Otomatis terhitung')
+                                    ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
+                                    ->readOnly()
+                                    ->columnSpanFull(),
+                            ]),
                     ]),
 
                 Section::make('Garansi Resmi')

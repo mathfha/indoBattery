@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -167,7 +168,10 @@ class Warranty extends Model
             $warranty->qty = $qty;
             $warranty->unit_price = $unitPrice;
             $warranty->discount = $discount;
-            $warranty->total_amount = max(0, $subtotal - $discount);
+            $additionalTotal = ($warranty->exists && Schema::hasTable('warranty_items'))
+                ? (int) $warranty->items()->sum('total_amount')
+                : 0;
+            $warranty->total_amount = max(0, $subtotal - $discount) + $additionalTotal;
             $warranty->warranty_months = (int) ($warranty->warranty_months ?? 12);
         });
     }
@@ -175,6 +179,63 @@ class Warranty extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(WarrantyItem::class);
+    }
+
+    public function mainItemTotalAmount(): int
+    {
+        return max(0, (max(1, (int) $this->qty) * max(0, (int) $this->unit_price)) - max(0, (int) $this->discount));
+    }
+
+    public function additionalItemsTotalAmount(): int
+    {
+        if (! Schema::hasTable('warranty_items')) {
+            return 0;
+        }
+
+        if ($this->relationLoaded('items')) {
+            return (int) $this->items->sum('total_amount');
+        }
+
+        return (int) $this->items()->sum('total_amount');
+    }
+
+    public function syncTotalAmount(): void
+    {
+        if (! $this->exists) {
+            return;
+        }
+
+        $total = $this->mainItemTotalAmount() + (int) $this->items()->sum('total_amount');
+        static::query()->whereKey($this->getKey())->update(['total_amount' => $total]);
+        $this->total_amount = $total;
+    }
+
+    public function totalQty(): int
+    {
+        $extraQty = $this->relationLoaded('items')
+            ? (int) $this->items->sum('qty')
+            : (Schema::hasTable('warranty_items') ? (int) $this->items()->sum('qty') : 0);
+
+        return max(1, (int) $this->qty) + $extraQty;
+    }
+
+    public function totalProfit(): int
+    {
+        $mainProfit = ((int) $this->unit_price - (int) $this->cost_price) * max(1, (int) $this->qty);
+        $items = $this->relationLoaded('items')
+            ? $this->items
+            : (Schema::hasTable('warranty_items') ? $this->items()->get() : collect());
+
+        $extraProfit = (int) $items->sum(
+            static fn (WarrantyItem $item): int => ((int) $item->unit_price - (int) $item->cost_price) * max(1, (int) $item->qty),
+        );
+
+        return $mainProfit + $extraProfit;
     }
 
     public static function normalizeCode(string $code): string
