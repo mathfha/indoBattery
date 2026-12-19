@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Invoices\Pages\CreateInvoice;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\User;
 use App\Models\Warranty;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
@@ -327,5 +329,49 @@ class InventoryAndInvoiceTest extends TestCase
             'qty' => 1,
             'unit_price' => 50000,
         ]);
+    }
+
+    public function test_invoice_discount_validation_uses_indonesian_message_and_disables_presets_above_subtotal(): void
+    {
+        $product = Product::query()->create([
+            'sku' => 'AKI-MTR-150',
+            'name' => 'Yuasa YTZ5S',
+            'brand' => 'Yuasa',
+            'category' => 'Aki motor',
+            'cost_price' => 110000,
+            'selling_price' => 150000,
+            'default_warranty_months' => 3,
+            'stock' => 10,
+            'is_active' => true,
+        ]);
+
+        $admin = User::factory()->create([
+            'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
+        ]);
+
+        $this->assertNotSame(
+            'validation.max.numeric',
+            __('validation.max.numeric', ['attribute' => 'Potongan', 'max' => 150000], 'id'),
+        );
+
+        Livewire::actingAs($admin)
+            ->test(CreateInvoice::class)
+            ->fillForm([
+                'customer_name' => 'Test Validasi Potongan',
+                'product_id' => $product->id,
+                'qty' => 1,
+                'unit_price' => 150000,
+            ])
+            ->assertActionEnabled(TestAction::make('discount_preset_100000')->schemaComponent('discount'))
+            ->assertActionDisabled(TestAction::make('discount_preset_200000')->schemaComponent('discount'))
+            ->assertActionDisabled(TestAction::make('discount_preset_300000')->schemaComponent('discount'))
+            ->fillForm([
+                'discount' => 200000,
+            ])
+            ->call('create')
+            ->assertHasFormErrors(['discount' => 'max'])
+            ->assertSee('Potongan tidak boleh melebihi subtotal harga.')
+            ->assertDontSee('validation.max.numeric');
     }
 }

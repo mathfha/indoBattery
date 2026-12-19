@@ -258,6 +258,9 @@ class WarrantyForm
                             ->afterStateUpdated($recalculateTotal),
                         MoneyTextInput::make('discount', 'Potongan / Tukar Tambah (Opsional)')
                             ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
+                            ->validationMessages([
+                                'max' => 'Potongan tidak boleh melebihi subtotal harga.',
+                            ])
                             ->placeholder('Pilih nominal di bawah atau ketik manual')
                             ->nullable()
                             ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
@@ -358,6 +361,9 @@ class WarrantyForm
                                     ->afterStateUpdated($recalculateItemRow),
                                 MoneyTextInput::make('discount', 'Potongan (Opsional)')
                                     ->maxValue(static fn (Get $get): int => max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price'))))
+                                    ->validationMessages([
+                                        'max' => 'Potongan tidak boleh melebihi subtotal harga.',
+                                    ])
                                     ->placeholder('0')
                                     ->nullable()
                                     ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
@@ -423,6 +429,15 @@ class WarrantyForm
                 ->label('Rp '.number_format($preset, 0, ',', '.'))
                 ->badge()
                 ->color(static fn (Get $get): string => MoneyTextInput::parse($get('discount')) === $preset ? 'primary' : 'gray')
+                ->disabled(static function (Get $get) use ($preset): bool {
+                    if (MoneyTextInput::parse($get('discount')) === $preset) {
+                        return false;
+                    }
+
+                    $subtotal = max(0, max(1, (int) $get('qty')) * MoneyTextInput::parse($get('unit_price')));
+
+                    return $subtotal < $preset;
+                })
                 ->action(static function (Get $get, Set $set) use ($preset, $recalculateTotal): void {
                     if (MoneyTextInput::parse($get('discount')) === $preset) {
                         $set('discount', null);
