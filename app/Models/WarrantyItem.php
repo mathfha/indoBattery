@@ -55,22 +55,30 @@ class WarrantyItem extends Model
     protected static function booted(): void
     {
         static::saving(function (WarrantyItem $item): void {
-            if ($item->product_id !== null) {
-                $product = Product::query()->find($item->product_id);
-                if ($product !== null) {
-                    if (trim((string) $item->product_name) === '') {
-                        $item->product_name = $product->name;
-                    }
-                    if (trim((string) $item->brand) === '') {
-                        $item->brand = $product->brand;
-                    }
-                    if ((int) ($item->unit_price ?? 0) <= 0) {
-                        $item->unit_price = $product->selling_price;
-                    }
-                    if ($item->isDirty('product_id') || (int) ($item->cost_price ?? 0) <= 0) {
-                        $item->cost_price = $product->cost_price;
-                    }
-                }
+            if ($item->product_id === null) {
+                throw ValidationException::withMessages([
+                    'product_id' => 'Wajib memilih barang dari Daftar Aki & Barang.',
+                ]);
+            }
+
+            $product = Product::query()->find($item->product_id);
+            if ($product === null) {
+                throw ValidationException::withMessages([
+                    'product_id' => 'Barang yang dipilih tidak ditemukan di Daftar Aki & Barang.',
+                ]);
+            }
+
+            $item->product_name = $product->name;
+            $item->brand = $product->brand;
+
+            if (! $item->exists || $item->isDirty('product_id') || (int) $item->getOriginal('cost_price') <= 0) {
+                $item->cost_price = max(0, (int) $product->cost_price);
+            } else {
+                $item->cost_price = max(0, (int) $item->getOriginal('cost_price'));
+            }
+
+            if ((int) ($item->unit_price ?? 0) <= 0) {
+                $item->unit_price = $product->selling_price;
             }
 
             $qty = max(1, (int) ($item->qty ?? 1));
@@ -85,7 +93,6 @@ class WarrantyItem extends Model
             }
 
             $item->qty = $qty;
-            $item->cost_price = max(0, (int) ($item->cost_price ?? 0));
             $item->unit_price = $unitPrice;
             $item->discount = $discount;
             $item->total_amount = max(0, $subtotal - $discount);

@@ -6,8 +6,10 @@ namespace App\Filament\Resources\Products\Schemas;
 
 use App\Filament\Support\MoneyTextInput;
 use App\Models\Brand;
+use App\Models\Product;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 
@@ -15,22 +17,26 @@ class ProductForm
 {
     public static function configure(Schema $schema): Schema
     {
-        $categoryOptions = collect(config('indobattery.categories', []))
-            ->pluck('name', 'name')
-            ->all();
-
         return $schema
             ->components([
+                Select::make('category')
+                    ->label('Kategori')
+                    ->options(static fn (): array => Product::categoryOptions())
+                    ->default('Aki mobil')
+                    ->required()
+                    ->live(),
                 TextInput::make('name')
                     ->label('Nama Barang / Tipe Aki')
-                    ->placeholder('Contoh: GS Astra NS60 12V 45Ah')
+                    ->placeholder('Contoh: GS Astra NS60 12V 45Ah / Terminal Aki / Air Aki')
                     ->required()
                     ->maxLength(255),
                 Select::make('brand')
                     ->label('Merek (Otomatis Isi Harga Modal & Jual)')
                     ->options(static fn (): array => Brand::optionsForSelect())
                     ->searchable()
-                    ->required()
+                    ->nullable()
+                    ->required(static fn (Get $get): bool => Product::isBatteryCategory((string) $get('category')))
+                    ->helperText('Wajib diisi untuk aki; opsional untuk barang tambahan / jasa.')
                     ->live()
                     ->createOptionForm([
                         TextInput::make('name')
@@ -69,19 +75,10 @@ class ProductForm
                             $set('selling_price', MoneyTextInput::format($pricing['selling_price']));
                         }
                     }),
-                Select::make('category')
-                    ->label('Kategori')
-                    ->options($categoryOptions ?: [
-                        'Aki mobil' => 'Aki mobil',
-                        'Aki motor' => 'Aki motor',
-                        'Aki industri' => 'Aki industri',
-                    ])
-                    ->default('Aki mobil')
-                    ->required(),
-                MoneyTextInput::make('cost_price', 'Harga Modal per Aki (Rp)')
+                MoneyTextInput::make('cost_price', 'Harga Modal (Rp)')
                     ->placeholder('Contoh: 700.000')
                     ->required(),
-                MoneyTextInput::make('selling_price', 'Harga Jual per Aki (Rp)')
+                MoneyTextInput::make('selling_price', 'Harga Jual (Rp)')
                     ->placeholder('Contoh: 850.000')
                     ->required(),
             ]);

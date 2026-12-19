@@ -117,7 +117,7 @@ class Warranty extends Model
 
             if ($user instanceof User && ! $user->isAdmin() && $warranty->product_id === null) {
                 throw ValidationException::withMessages([
-                    'product_id' => 'Teknisi wajib memilih barang dari Daftar Aki.',
+                    'product_id' => 'Teknisi wajib memilih barang dari Daftar Aki & Barang.',
                 ]);
             }
 

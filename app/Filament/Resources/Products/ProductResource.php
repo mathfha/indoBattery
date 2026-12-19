@@ -22,13 +22,13 @@ class ProductResource extends Resource
 
     protected static ?string $recordRouteKeyName = 'uuid';
 
-    protected static ?string $navigationLabel = 'Daftar Aki';
+    protected static ?string $navigationLabel = 'Daftar Aki & Barang';
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $modelLabel = 'Aki';
+    protected static ?string $modelLabel = 'Aki / Barang';
 
-    protected static ?string $pluralModelLabel = 'Daftar Aki';
+    protected static ?string $pluralModelLabel = 'Daftar Aki & Barang';
 
     protected static ?string $recordTitleAttribute = 'name';
 

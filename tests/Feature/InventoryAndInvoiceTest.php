@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\User;
 use App\Models\Warranty;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class InventoryAndInvoiceTest extends TestCase
@@ -99,7 +102,8 @@ class InventoryAndInvoiceTest extends TestCase
             ->assertDontSee('- Keluar');
         $this->actingAs($admin)->get('/admin/products/create')
             ->assertOk()
-            ->assertSee('Harga Modal per Aki')
+            ->assertSee('Harga Modal (Rp)')
+            ->assertSee('Harga Jual (Rp)')
             ->assertDontSee('Stok Awal');
 
         $this->actingAs($guest)->get('/admin/products')->assertForbidden();
@@ -175,8 +179,33 @@ class InventoryAndInvoiceTest extends TestCase
         $this->assertArrayNotHasKey('Varta', $options);
     }
 
-    public function test_invoice_supports_additional_non_warranty_items_and_keeps_warranty_on_main_battery(): void
+    public function test_owner_can_add_non_battery_items_in_products_and_invoice_only_selects_from_catalog(): void
     {
+        $admin = User::factory()->create([
+            'email' => 'idb@rifki.com',
+            'role' => User::ROLE_ADMIN,
+        ]);
+
+        // Owner tambah barang non-aki (tanpa merek) beserta harga modal & harga jual di Daftar Aki & Barang
+        Livewire::actingAs($admin)
+            ->test(CreateProduct::class)
+            ->fillForm([
+                'category' => Product::CATEGORY_ACCESSORY,
+                'name' => 'Terminal Aki Kuningan',
+                'brand' => null,
+                'cost_price' => 31234,
+                'selling_price' => 75000,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $terminal = Product::query()->where('name', 'Terminal Aki Kuningan')->firstOrFail();
+        $this->assertNull($terminal->brand);
+        $this->assertSame(Product::CATEGORY_ACCESSORY, $terminal->category);
+        $this->assertSame(31234, $terminal->cost_price);
+        $this->assertSame(75000, $terminal->selling_price);
+        $this->assertSame(0, $terminal->default_warranty_months);
+
         $mainBattery = Product::query()->create([
             'sku' => 'NS60-MAIN',
             'name' => 'GS Astra NS60 12V 45Ah',
@@ -193,8 +222,8 @@ class InventoryAndInvoiceTest extends TestCase
             'sku' => 'AIR-AKI-1L',
             'name' => 'Air Aki Zuur 1L',
             'brand' => 'Yuasa',
-            'category' => 'Aksesoris',
-            'cost_price' => 15000,
+            'category' => Product::CATEGORY_ACCESSORY,
+            'cost_price' => 14321,
             'selling_price' => 25000,
             'default_warranty_months' => 0,
             'stock' => 20,
@@ -212,41 +241,39 @@ class InventoryAndInvoiceTest extends TestCase
             'expiry_date' => today()->addMonths(12),
         ]);
 
-        // Tambah barang dari katalog (2 x 25.000 = 50.000)
+        // Tambah barang tambahan dari Daftar Aki & Barang (2 x 25.000 = 50.000)
         $catalogItem = $warranty->items()->create([
             'product_id' => $extraProduct->id,
             'qty' => 2,
         ]);
 
-        // Tambah barang/jasa manual (1 x 75.000 - 10.000 = 65.000)
-        $manualItem = $warranty->items()->create([
-            'product_name' => 'Terminal Aki Kuningan + Jasa Pasang',
+        // Tambah barang non-aki tanpa merek dari Daftar Aki & Barang (1 x 75.000 - 10.000 = 65.000)
+        $terminalItem = $warranty->items()->create([
+            'product_id' => $terminal->id,
             'qty' => 1,
-            'cost_price' => 30000,
-            'unit_price' => 75000,
             'discount' => 10000,
         ]);
 
         $warranty->refresh()->load('items');
 
         $this->assertSame('Air Aki Zuur 1L', $catalogItem->product_name);
-        $this->assertSame(15000, $catalogItem->cost_price);
+        $this->assertSame(14321, $catalogItem->cost_price);
         $this->assertSame(50000, $catalogItem->total_amount);
-        $this->assertSame(65000, $manualItem->total_amount);
+
+        $this->assertSame('Terminal Aki Kuningan', $terminalItem->product_name);
+        $this->assertNull($terminalItem->brand);
+        $this->assertSame(31234, $terminalItem->cost_price);
+        $this->assertSame(75000, $terminalItem->unit_price);
+        $this->assertSame(65000, $terminalItem->total_amount);
 
         // Grand total: (950.000 - 50.000) + 50.000 + 65.000 = 1.015.000
         $this->assertSame(900000, $warranty->mainItemTotalAmount());
         $this->assertSame(1015000, $warranty->total_amount);
         $this->assertSame(4, $warranty->totalQty());
-        // Profit: (950k-700k)*1 + (25k-15k)*2 + (75k-30k)*1 = 250k + 20k + 45k = 315k
-        $this->assertSame(315000, $warranty->totalProfit());
+        // Profit: (950k-700k)*1 + (25k-14321)*2 + (75k-31234)*1 = 250000 + 21358 + 43766 = 315124
+        $this->assertSame(315124, $warranty->totalProfit());
 
         // Admin view & PDF menampilkan semua barang + grand total
-        $admin = User::factory()->create([
-            'email' => 'idb@rifki.com',
-            'role' => User::ROLE_ADMIN,
-        ]);
-
         $this->actingAs($admin)->get('/admin/invoices')
             ->assertOk()
             ->assertSee('+2 barang lain')
@@ -256,7 +283,7 @@ class InventoryAndInvoiceTest extends TestCase
             ->assertOk()
             ->assertSee('GS Astra NS60 12V 45Ah')
             ->assertSee('Air Aki Zuur 1L')
-            ->assertSee('Terminal Aki Kuningan + Jasa Pasang')
+            ->assertSee('Terminal Aki Kuningan')
             ->assertSee('Rp 900.000')
             ->assertSee('Rp 1.015.000');
 
@@ -265,25 +292,40 @@ class InventoryAndInvoiceTest extends TestCase
             'store' => config('indobattery.store'),
         ])->render();
         $this->assertStringContainsString('Air Aki Zuur 1L', $pdfHtml);
-        $this->assertStringContainsString('Terminal Aki Kuningan + Jasa Pasang', $pdfHtml);
+        $this->assertStringContainsString('Terminal Aki Kuningan', $pdfHtml);
         $this->assertStringContainsString('Rp 1.015.000', $pdfHtml);
 
-        // Teknisi tidak boleh melihat cost_price barang tambahan di HTML/Livewire snapshot
+        // Teknisi tidak boleh akses Daftar Aki & Barang dan tidak boleh melihat cost_price di Invoice
         $teknisi = User::factory()->create(['role' => User::ROLE_TEKNISI]);
+        $this->actingAs($teknisi)->get('/admin/products')->assertForbidden();
+        $this->actingAs($teknisi)->get('/admin/products/create')->assertForbidden();
+
         $editHtml = $this->actingAs($teknisi)
             ->get('/admin/invoices/'.$warranty->getRouteKey().'/edit')
             ->assertOk()
             ->getContent();
         $this->assertStringNotContainsString('cost_price', (string) $editHtml);
+        $this->assertStringNotContainsString('31234', (string) $editHtml);
+        $this->assertStringNotContainsString('31.234', (string) $editHtml);
+        $this->assertStringNotContainsString('14321', (string) $editHtml);
+        $this->assertStringNotContainsString('14.321', (string) $editHtml);
 
         // Cek garansi publik tetap hanya menampilkan aki utama
         $this->post('/cek-garansi', ['code' => $warranty->code])
             ->assertOk()
             ->assertSee('GS Astra NS60 12V 45Ah')
-            ->assertDontSee('Terminal Aki Kuningan + Jasa Pasang');
+            ->assertDontSee('Terminal Aki Kuningan');
 
         // Hapus satu barang tambahan -> grand total terhitung ulang otomatis
-        $manualItem->delete();
+        $terminalItem->delete();
         $this->assertSame(950000, $warranty->fresh()->total_amount);
+
+        // Menambah item invoice tanpa memilih dari Daftar Aki & Barang ditolak
+        $this->expectException(ValidationException::class);
+        $warranty->items()->create([
+            'product_name' => 'Barang Liar',
+            'qty' => 1,
+            'unit_price' => 50000,
+        ]);
     }
 }

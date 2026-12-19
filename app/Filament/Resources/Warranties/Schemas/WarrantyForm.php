@@ -180,14 +180,7 @@ class WarrantyForm
                     ->schema([
                         Select::make('product_id')
                             ->label('Pilih Barang (Otomatis Isi Harga)')
-                            ->options(static fn (): array => Product::query()
-                                ->where('is_active', true)
-                                ->orderBy('name')
-                                ->get()
-                                ->mapWithKeys(static fn (Product $p): array => [
-                                    $p->id => "{$p->name} (Rp ".number_format($p->selling_price, 0, ',', '.').')',
-                                ])
-                                ->all())
+                            ->options(static fn (): array => Product::activeOptionsForSelect())
                             ->searchable()
                             ->required(static fn (): bool => ! $isAdmin())
                             ->live()
@@ -208,10 +201,12 @@ class WarrantyForm
                                 }
                                 $set('unit_price', MoneyTextInput::format($product->selling_price));
                                 $recalculateTotal($get, $set);
-                                $set('warranty_months', $product->default_warranty_months);
-                                $recalculateExpiry($get, $set, $record);
+                                if ($product->default_warranty_months > 0) {
+                                    $set('warranty_months', $product->default_warranty_months);
+                                    $recalculateExpiry($get, $set, $record);
+                                }
                             })
-                            ->helperText('Pilih aki dari Daftar Aki agar harga satuan terisi otomatis (tetap bisa diubah manual).')
+                            ->helperText('Pilih aki dari Daftar Aki & Barang agar harga satuan terisi otomatis (tetap bisa diubah manual).')
                             ->columnSpanFull(),
                         TextInput::make('product_name')
                             ->label('Nama Barang / Tipe Aki')
@@ -296,12 +291,12 @@ class WarrantyForm
                     ]),
 
                 Section::make('Barang Tambahan (Opsional · Tanpa Garansi)')
-                    ->description('Tambahkan barang lain (aki tambahan, terminal, air aki, jasa pasang, dll.) ke invoice yang sama. Garansi tetap hanya berlaku untuk aki utama di atas.')
+                    ->description('Pilih barang tambahan dari Daftar Aki & Barang (tanpa garansi). Untuk menambah barang baru beserta harga modal & jual, tambahkan lewat menu Daftar Aki & Barang.')
                     ->columnSpanFull()
                     ->collapsible()
                     ->schema([
                         Repeater::make('items')
-                            ->label('')
+                            ->hiddenLabel()
                             ->relationship('items')
                             ->defaultItems(0)
                             ->addActionLabel('+ Tambah Barang Lain')
@@ -309,24 +304,29 @@ class WarrantyForm
                             ->columns(2)
                             ->live()
                             ->afterStateUpdated($recalculateTotal)
-                            ->mutateRelationshipDataBeforeFillUsing(static fn (array $data): array => self::stripPriceFieldsForNonAdmin($data))
-                            ->mutateRelationshipDataBeforeCreateUsing(static fn (array $data): array => self::stripPriceFieldsForNonAdmin($data))
-                            ->mutateRelationshipDataBeforeSaveUsing(static fn (array $data): array => self::stripPriceFieldsForNonAdmin($data))
+                            ->mutateRelationshipDataBeforeFillUsing(static function (array $data): array {
+                                unset($data['cost_price']);
+
+                                return $data;
+                            })
+                            ->mutateRelationshipDataBeforeCreateUsing(static function (array $data): array {
+                                unset($data['cost_price']);
+
+                                return $data;
+                            })
+                            ->mutateRelationshipDataBeforeSaveUsing(static function (array $data): array {
+                                unset($data['cost_price']);
+
+                                return $data;
+                            })
                             ->schema([
                                 Select::make('product_id')
-                                    ->label('Pilih dari Daftar Produk (Opsional)')
-                                    ->options(static fn (): array => Product::query()
-                                        ->where('is_active', true)
-                                        ->orderBy('name')
-                                        ->get()
-                                        ->mapWithKeys(static fn (Product $p): array => [
-                                            $p->id => "{$p->name} (Rp ".number_format($p->selling_price, 0, ',', '.').')',
-                                        ])
-                                        ->all())
+                                    ->label('Pilih Barang (Daftar Aki & Barang)')
+                                    ->options(static fn (): array => Product::activeOptionsForSelect())
                                     ->searchable()
-                                    ->nullable()
+                                    ->required()
                                     ->live()
-                                    ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($isAdmin, $recalculateItemRow): void {
+                                    ->afterStateUpdated(static function ($state, Get $get, Set $set) use ($recalculateItemRow): void {
                                         if (! $state) {
                                             return;
                                         }
@@ -336,25 +336,11 @@ class WarrantyForm
                                             return;
                                         }
 
-                                        $set('product_name', $product->name);
-                                        $set('brand', $product->brand);
-                                        if ($isAdmin()) {
-                                            $set('cost_price', MoneyTextInput::format($product->cost_price));
-                                        }
                                         $set('unit_price', MoneyTextInput::format($product->selling_price));
                                         $recalculateItemRow($get, $set);
                                     })
-                                    ->helperText('Kosongkan jika ingin mengetik nama barang/jasa secara manual.')
+                                    ->helperText('Harga satuan terisi otomatis dari Daftar Aki & Barang.')
                                     ->columnSpanFull(),
-                                TextInput::make('product_name')
-                                    ->label('Nama Barang / Jasa')
-                                    ->placeholder('Contoh: Terminal Aki / Air Aki / Jasa Pasang')
-                                    ->required()
-                                    ->maxLength(255),
-                                TextInput::make('brand')
-                                    ->label('Merek (Opsional)')
-                                    ->placeholder('Opsional')
-                                    ->maxLength(100),
                                 TextInput::make('qty')
                                     ->label('QTY')
                                     ->numeric()
@@ -364,14 +350,8 @@ class WarrantyForm
                                     ->required()
                                     ->live(onBlur: true)
                                     ->afterStateUpdated($recalculateItemRow),
-                                ...($isAdmin() ? [
-                                    MoneyTextInput::make('cost_price', 'Harga Modal (Rp)')
-                                        ->placeholder('Opsional')
-                                        ->nullable()
-                                        ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state)),
-                                ] : []),
                                 MoneyTextInput::make('unit_price', 'Harga Satuan (Rp)')
-                                    ->placeholder('Contoh: 50.000')
+                                    ->placeholder('Otomatis terisi saat pilih barang')
                                     ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
                                     ->required()
                                     ->live(onBlur: true)
@@ -386,8 +366,7 @@ class WarrantyForm
                                 MoneyTextInput::make('total_amount', 'Subtotal (Rp)')
                                     ->placeholder('Otomatis terhitung')
                                     ->dehydrateStateUsing(static fn (mixed $state): int => MoneyTextInput::parse($state))
-                                    ->readOnly()
-                                    ->columnSpanFull(),
+                                    ->readOnly(),
                             ]),
                     ]),
 
